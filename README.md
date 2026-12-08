@@ -17,6 +17,7 @@ Retro player skins for Spotify: Deck, Wheel, Recorder, Jukebox, 1-Bit, Chunky Pi
 On a computer the login screen shows a QR code, and Settings → *Open on another device* shows one inside the app. Scan it with the phone camera.
 
 ## Changelog
+- **2.3** - Retro PC skin (beige case, Win95-style windows, floppy-disk helper "Floppy" with 10 disk colours and metal or black shutter, red turbo button, chrome sticker, level meter with wave or needle style); DJ Retro PC (twin floppy decks) and DJ Retro PC rig (two monitors with the computer as mixer between); level meter window
 - **2.2** - DJ Chunky Pixel: twin pixel-art turntables over scrolling pixel scenery, shell-coloured plinths, clear vinyl in a contrasting colour on see-through shells, arcade prompts (PRESS START / PRESS PLAY); new Brown shell with yellow and orange buttons
 - **2.1** - Chunky Pixel skin: see-through 16-bit handheld (portrait) and console (landscape) with circuit board, pixel scenery, pixel cover art, menu-style playlist; 15 shell colours, see-through or solid; coloured D-pads; 1-Bit gets Purple, Mint and Baby blue
 - **2.0** - DJ Recorder and DJ 1-Bit skins; faster scratching (seeks while you drag, no waiting on release, browser player seeks directly); colour sets for 1-Bit (9) and Recorder (4); small cover window on Recorder, 1-Bit and Jukebox (Cover Flow) with Album art / Motion switch; set BPM + Camelot key by hand per song; detect BPM with the microphone; terminal: `bpm 124 8A`, `bpm b 126 9A`, `listen`

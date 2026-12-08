@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="en">
 <head>
@@ -69,7 +70,7 @@ body.framed #artside .al{font:11px Georgia,serif;opacity:.7}
 #artside .afr,#artside .amat{display:contents}
 body.framed #artside .afr,body.framed #artside .amat{display:block}
 .skin{display:none}
-body[data-skin=deck] #sk-deck,body[data-skin=wheel] #sk-wheel,body[data-skin=rec] #sk-rec,body[data-skin=juke] #sk-juke,body[data-skin=bit] #sk-bit,body[data-skin=pix] #sk-pix,body[data-skin=hifi] #sk-hifi,body[data-skin=car] #sk-car,body[data-skin=vert] #sk-vert,body[data-skin=wall] #sk-wall,body[data-skin=reel] #sk-reel,body[data-skin=cass] #sk-cass,body[data-skin=djtt] #sk-djtt,body[data-skin=djcd] #sk-djcd,body[data-skin=djtape] #sk-djtape,body[data-skin=djrec] #sk-djrec,body[data-skin=djbit] #sk-djbit,body[data-skin=djpix] #sk-djpix,body[data-skin=term] #sk-term,body[data-skin=termdj] #sk-termdj{display:flex}
+body[data-skin=deck] #sk-deck,body[data-skin=wheel] #sk-wheel,body[data-skin=rec] #sk-rec,body[data-skin=juke] #sk-juke,body[data-skin=bit] #sk-bit,body[data-skin=pix] #sk-pix,body[data-skin=hifi] #sk-hifi,body[data-skin=car] #sk-car,body[data-skin=vert] #sk-vert,body[data-skin=wall] #sk-wall,body[data-skin=reel] #sk-reel,body[data-skin=cass] #sk-cass,body[data-skin=djtt] #sk-djtt,body[data-skin=djcd] #sk-djcd,body[data-skin=djtape] #sk-djtape,body[data-skin=djrec] #sk-djrec,body[data-skin=djbit] #sk-djbit,body[data-skin=djpix] #sk-djpix,body[data-skin=term] #sk-term,body[data-skin=termdj] #sk-termdj,body[data-skin=pc] #sk-pc,body[data-skin=djpc] #sk-djpc,body[data-skin=djpcr] #sk-djpcr{display:flex}
 .skin.col{flex-direction:column;width:min(100%,460px);height:100%;max-height:900px;padding:60px 0 12px;gap:8px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 .skin.center>:first-child{margin-top:auto}.skin.center>:last-child{margin-bottom:auto}
 .fab{position:fixed;top:calc(env(safe-area-inset-top) + 10px);width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);border:0;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:5;cursor:pointer;color:#fff}
@@ -845,6 +846,245 @@ body:is([data-acc=ow],[data-acc=rw]) :is(#sk-hifi,#sk-vert,#sk-reel,#sk-wall,#sk
 .slist .trk.cur{color:var(--accent)}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translate(-50%,20px);background:#2a2d33;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:30;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+/* ---------- RETRO PC (90s desktop tribute) + DJ Retro PC ---------- */
+body[data-skin=pc]{background:radial-gradient(ellipse at 50% 35%,#3d3832,#17140f 72%)}
+body[data-skin=djpc]{background:#008080}
+#sk-pc{--cs1:#efe6cf;--cs2:#d8cdb0;--cs3:#ab9f82;--cst:#5b5240;--dsk:#008080;width:100%;height:100%;padding:54px 8px 8px;flex-direction:column;align-items:center;overflow:hidden}
+.w95,.w95b,.pcbtns button,.pctask{font:11px/1.2 Tahoma,"MS Sans Serif","Segoe UI",Verdana,sans-serif;color:#000}
+.w95{background:#c0c0c0;padding:3px;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px #808080,inset 2px 2px #fff;display:flex;flex-direction:column;min-width:0;min-height:0}
+.w95t{height:18px;flex:none;display:flex;align-items:center;gap:4px;padding:0 2px 0 3px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:700;white-space:nowrap;overflow:hidden}
+.w95t>span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.w95t .ico{width:14px;text-align:center;font-size:11px}
+.w95x{display:flex;gap:2px;margin-left:auto;flex:none}
+.w95x i{width:16px;height:14px;background:#c0c0c0;color:#000;font:700 9px/13px Tahoma,sans-serif;font-style:normal;text-align:center;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
+.w95x i.x{margin-left:2px}
+.w95m{display:flex;gap:1px;padding:2px 1px 1px;flex:none}
+.w95m span{padding:1px 6px;cursor:pointer;user-select:none}
+.w95m span:hover,.w95m span:active{background:#000080;color:#fff}
+.w95in{box-shadow:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a;padding:2px}
+.w95b,.pcbtns button{background:#c0c0c0;border:0;border-radius:0;cursor:pointer;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;display:flex;align-items:center;justify-content:center;gap:3px;color:#000}
+.w95b:active,.w95b.on,.pcbtns button:active,.pcbtns button.on{box-shadow:inset 1px 1px #0a0a0a,inset -1px -1px #fff,inset 2px 2px #808080,inset -2px -2px #dfdfdf}
+.pcbtns button.on{background:repeating-conic-gradient(#c0c0c0 0 25%,#fff 0 50%) 0 0/2px 2px}
+.fico{display:inline-block;width:12px;height:12px;flex:none;border-radius:1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.55);background:linear-gradient(var(--fls,#c4c9cf),var(--fls,#c4c9cf)) 3px 1px/6px 4px no-repeat,linear-gradient(#f6f4ec,#f6f4ec) 2px 6px/8px 5px no-repeat,var(--fl,#c8262b)}
+
+.pcrig{position:relative;width:min(100%,460px);flex:1;min-height:0;max-height:900px;display:flex;flex-direction:column;align-items:center}
+.pcmonw{width:100%;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center}
+.pcmon{width:100%;flex:1;min-height:0;display:flex;flex-direction:column;background:linear-gradient(170deg,var(--cs1),var(--cs2) 70%,var(--cs3));border-radius:16px 16px 10px 10px;padding:12px 12px 0;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.18),0 14px 30px rgba(0,0,0,.55)}
+.pcscr{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:var(--dsk);border-radius:12px/16px;overflow:hidden;box-shadow:0 0 0 3px #26241f,0 0 0 5px rgba(0,0,0,.22),inset 0 0 40px rgba(0,0,0,.45)}
+.pcscr::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:6;background:repeating-linear-gradient(rgba(0,0,0,.07) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 28% 8%,rgba(255,255,255,.13),rgba(255,255,255,0) 42%),radial-gradient(ellipse at 50% 50%,transparent 62%,rgba(0,0,0,.32))}
+.pcdesk{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:6px}
+.pcplay{flex:none}
+.pccol{display:flex;flex-direction:column;gap:6px;flex:none;min-width:0}
+.pcvub{display:flex;gap:4px;padding:4px 3px 3px}
+.pcwv{flex:1;position:relative;height:var(--vuh,60px);padding:0;background:#000}
+.pcwv canvas{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);display:block}
+.pcvm{display:none}.vu-needle .pcvm{display:block}.vu-needle .pcwv{display:none}
+.pcvub{cursor:pointer}
+.pcvm{flex:1;position:relative;height:var(--vuh,60px);padding:0;background:linear-gradient(#fffbea,#efe3bd)}
+.pcvm canvas{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);display:block}
+.pcvm span{position:absolute;left:7px;bottom:4px;font:700 9px Tahoma,sans-serif;color:#333}
+.vu-off .pcvu{display:none}
+.pclib{flex:1;min-height:92px}
+.pcmb{height:28px;flex:none;display:flex;align-items:center;gap:8px;padding:0 6px;color:var(--cst);font:italic 800 12px/1 Verdana,sans-serif;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.pcmb small{font:700 8px system-ui,sans-serif;letter-spacing:.18em;opacity:.75}
+.pcmb .sp{flex:1}
+.pcknob{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--cs1),var(--cs3));box-shadow:0 1px 1px rgba(0,0,0,.4)}
+.pcled{display:inline-block;width:6px;height:6px;border-radius:50%;background:#2b3a2b;box-shadow:inset 0 1px 1px rgba(0,0,0,.6);flex:none}
+.pcled.g{background:#39ff5a;box-shadow:0 0 5px #39ff5a}
+.pcled.g2.on{background:#39ff5a;box-shadow:0 0 5px #39ff5a}
+.pcled.a.on{background:#ffb020;box-shadow:0 0 5px #ffb020}
+.pcled.y.on{background:#ffe03a;box-shadow:0 0 5px #ffe03a}
+.pcneck{width:44%;height:8px;flex:none;background:linear-gradient(var(--cs3),var(--cs2));border-radius:0 0 4px 4px}
+.pcbase{display:none}
+
+/* the computer: desktop case under the monitor (portrait), tower beside it (landscape) */
+.pccase{width:104%;flex:none;display:grid;grid-template-columns:1.3fr 1fr;grid-template-areas:"cd panel" "fdd panel" "foot panel";gap:5px 10px;padding:8px 10px;background:linear-gradient(var(--cs1),var(--cs2) 60%,var(--cs3));border-radius:6px;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.2),0 14px 26px rgba(0,0,0,.6);color:var(--cst);font:700 7px/1 system-ui,sans-serif;letter-spacing:.12em}
+.pcbay{height:26px;border-radius:2px;background:linear-gradient(var(--cs2),var(--cs1));box-shadow:inset 0 0 0 1px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.4);display:flex;align-items:center;gap:6px;padding:0 6px;position:relative;min-width:0}
+.pcbay>span{white-space:nowrap}
+.pccd{grid-area:cd}
+.pccd .tray{flex:1;height:8px;border-radius:2px;background:linear-gradient(var(--cs3),var(--cs1));box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.pcfdd{grid-area:fdd}
+.pcslot{position:relative;flex:1;height:6px;background:#1b1a17;border-radius:3px;box-shadow:0 1px 0 rgba(255,255,255,.4)}
+.pcdisk{position:absolute;left:12%;right:12%;top:1.5px;height:3px;border-radius:1px;background:var(--fl,#c8262b);transform-origin:50% 0;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.pc-ej .pcdisk{transform:translateY(6px) scaleY(2.6)}
+.pcej{width:16px;height:9px;border:0;border-radius:2px;background:linear-gradient(var(--cs1),var(--cs3));box-shadow:0 1px 1px rgba(0,0,0,.35);cursor:pointer;padding:0;flex:none}
+.pcej:active{transform:translateY(1px)}
+.pcfoot{grid-area:foot;display:flex;align-items:center;gap:8px;min-height:0}
+.pcvent{flex:1;align-self:stretch;min-height:12px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 2px,transparent 2px 6px);border-radius:2px;opacity:.7}
+.pcstk{flex:none;transform:rotate(-3deg);padding:3px 7px 4px;border-radius:4px;background:linear-gradient(135deg,#f7f9fb 0%,#9ea7b1 20%,#fbfcfd 38%,#7c8691 56%,#eef1f4 74%,#a9b2bc 100%);box-shadow:0 0 0 1px #5d646c,inset 0 0 0 1px rgba(255,255,255,.7),0 2px 3px rgba(0,0,0,.35);color:#8c1020;text-align:center;line-height:1;text-shadow:0 1px 0 rgba(255,255,255,.7);letter-spacing:0}
+.pcstk i{display:block;font:italic 700 9px Georgia,serif}
+.pcstk b{display:block;font:900 10px/1.1 Verdana,sans-serif;letter-spacing:.06em}
+.pcpanel{grid-area:panel;display:flex;flex-direction:column;gap:6px;justify-content:center;min-width:0}
+.pcseg{display:flex;align-items:baseline;gap:4px;padding:3px 6px;background:#1a0504;border-radius:3px;box-shadow:inset 0 2px 4px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.4);cursor:pointer;color:#ff3424;text-shadow:0 0 6px rgba(255,52,36,.8);min-width:0}
+.pcseg b{font:400 27px/.85 'VT323',monospace;letter-spacing:.06em;font-weight:400}
+.pcseg small{font:700 7px system-ui,sans-serif;letter-spacing:.14em;opacity:.8}
+.pcseg i{margin-left:auto;font:400 18px/1 'VT323',monospace;font-style:normal;color:#ffb020;text-shadow:0 0 5px rgba(255,176,32,.7)}
+.pcleds{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pcleds span{display:flex;gap:3px;align-items:center}
+.pcbt{display:flex;gap:6px;align-items:flex-end}
+.pcbk{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;user-select:none}
+.pcbk button{border:0;cursor:pointer;padding:0;border-radius:2px;background:linear-gradient(var(--cs1),var(--cs3));box-shadow:0 2px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.5);width:24px;height:13px}
+.pcbk:active button{transform:translateY(1px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.pcbk .turbo{width:30px;background:linear-gradient(#ff5a48,#c3150c);box-shadow:0 2px 0 #6a0904,inset 0 1px 0 rgba(255,255,255,.45)}
+.pcbk.pwrk{margin-left:auto}
+.pcbk .pwr{width:28px;height:24px;border-radius:3px}
+
+/* the screen contents */
+.pcpb{padding:4px;display:flex;flex-direction:column;gap:5px}
+.pctop{display:flex;gap:6px;min-width:0}
+.pccovf{flex:none;width:var(--cov,84px);height:var(--cov,84px);background:#000;cursor:pointer;box-sizing:border-box}
+.pccov{width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+#sk-pc.av-off .pccovf{display:none}
+.pclcd{flex:1;min-width:0;background:#000;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:4px 7px;font:12px/1.25 Tahoma,sans-serif;overflow:hidden}
+.pclcd .tm{font:400 30px/.9 'VT323',monospace;color:#3cff3c;text-shadow:0 0 6px rgba(60,255,60,.5)}
+.pclcd .tm small{font-size:17px;color:#1f9c1f;margin-left:6px}
+.pclcd .tt{color:#fff;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pclcd .ta{color:#c8c8c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+#sk-pc .bprog{height:16px;margin:0;border:0;background:#fff;padding:3px;box-sizing:border-box;box-shadow:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a}
+#sk-pc .bprog .pfill{background:repeating-linear-gradient(90deg,#000080 0 7px,transparent 7px 9px);border:0}
+.pcbtns{display:flex;gap:3px}
+.pcbtns button{flex:1;height:26px;min-width:0;padding:0}
+.pcbtns button svg{width:12px;height:12px;fill:#000}
+.pcvol{display:flex;align-items:center;gap:6px;font-size:11px;white-space:nowrap}
+#sk-pc .vol{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:20px;background:transparent;cursor:pointer;margin:0}
+#sk-pc .vol::-webkit-slider-runnable-track{height:4px;background:#fff;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff,inset 2px 2px #0a0a0a}
+#sk-pc .vol::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:20px;margin-top:-8px;background:#c0c0c0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
+#sk-pc .vol::-moz-range-thumb{width:11px;height:20px;border:0;border-radius:0;background:#c0c0c0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff}
+#sk-pc .vol::-moz-range-track{height:4px;background:#fff}
+.pclb{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px;padding:4px}
+.pcsel{width:100%;font:11px Tahoma,sans-serif;background:#fff;color:#000;border:0;padding:3px;border-radius:0;box-shadow:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a}
+.pclist{flex:1;min-height:0;overflow:auto;background:#fff;color:#000;font:11px/1.4 Tahoma,sans-serif;padding:3px}
+.pclist .trk{padding:1px 4px;gap:6px}
+.pclist .no{min-width:2em;text-align:right;color:#555}
+.pclist .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pclist .a,.pclist .d{color:#555}
+.pclist .trk.cur{background:#000080;color:#fff}
+.pclist .trk.cur .no,.pclist .trk.cur .d,.pclist .trk.cur .a{color:#fff}
+.pcstat{padding:2px 5px;font:11px Tahoma,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pctask{height:28px;flex:none;display:flex;align-items:center;gap:4px;padding:2px 3px;background:#c0c0c0;box-shadow:inset 0 1px #dfdfdf,inset 0 2px #fff;position:relative;z-index:2}
+.pcstart{height:22px;padding:0 6px;font-weight:700}
+.pctb{flex:0 1 150px;min-width:0;height:22px;justify-content:flex-start!important;padding:0 6px;white-space:nowrap;overflow:hidden}
+.pctray{margin-left:auto;height:22px;display:flex;align-items:center;gap:6px;padding:0 8px;box-shadow:inset -1px -1px #fff,inset 1px 1px #808080;white-space:nowrap}
+
+/* Floppy the helper */
+.pchelp{position:absolute;right:4px;bottom:30px;z-index:5;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
+.pchelp>*{pointer-events:auto}
+.pcflop{width:84px;height:94px;cursor:pointer;display:block;touch-action:manipulation}
+.pcbub{display:none;position:relative;max-width:min(240px,72vw);margin:0 16px 8px 0;padding:8px 18px 8px 10px;background:#ffffe1;border:1px solid #000;border-radius:8px;box-shadow:2px 2px 0 rgba(0,0,0,.3);font:11px/1.4 Tahoma,sans-serif;color:#000}
+.pcbub.show{display:block}
+.pcbub::before,.pcbub::after{content:'';position:absolute;right:20px;border:9px solid transparent;border-bottom:0}
+.pcbub::before{bottom:-9px;border-top-color:#000}
+.pcbub::after{bottom:-7.5px;right:21px;border-width:8px 8px 0;border-top-color:#ffffe1}
+.pcbub .bb{display:flex;gap:4px;margin-top:7px;flex-wrap:wrap}
+.pcbub .bb:empty{display:none}
+.pcbub .bb button{height:22px;padding:0 10px}
+.pcbub .bx{position:absolute;top:3px;right:5px;cursor:pointer;font:700 11px Tahoma,sans-serif;line-height:1}
+.nohelp .pchelp{display:none}
+
+@media (orientation:portrait) and (max-height:700px){.pcvu{--vuh:44px}.pcplay{--cov:68px}.pclcd .tm{font-size:26px}}
+@media (orientation:landscape) and (min-width:640px){
+  #sk-pc{padding:56px 12px 10px}
+  .pcrig{width:100%;max-width:1400px;max-height:none;flex-direction:row;align-items:stretch;justify-content:center;gap:16px}
+  .pcmonw{flex:1 1 auto;width:auto;max-width:calc((100dvh - 110px)*1.6)}
+  .pcmon{border-radius:16px}
+  .pcneck{width:22%;height:12px;border-radius:0}
+  .pcbase{display:block;width:46%;height:9px;flex:none;border-radius:6px 6px 3px 3px;background:linear-gradient(var(--cs1),var(--cs3));box-shadow:0 8px 14px rgba(0,0,0,.5)}
+  .pccase{width:clamp(140px,17vw,210px);grid-template-columns:1fr;grid-template-rows:auto auto auto 1fr;grid-template-areas:"cd" "fdd" "panel" "foot";align-content:stretch;border-radius:8px;padding:12px 10px;gap:8px}
+  .pcfoot{flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding-top:4px}
+  .pcvent{width:100%;flex:1}
+  .pcdesk{flex-direction:row;align-items:stretch}
+  .pccol{flex:0 0 min(56%,420px);align-self:flex-start}
+  .pcplay{--cov:72px}
+  .pclib{flex:1;min-height:0}
+}
+@media (orientation:landscape) and (min-width:640px) and (min-height:640px){.pcmonw{flex:0 1 calc((100dvh - 110px)*1.3);max-width:none}.pcvu{--vuh:110px}.pcflop{width:100px;height:112px}.pcplay{--cov:120px}.pclcd .tm{font-size:38px}.pcbtns button{height:30px}}
+@media (orientation:landscape) and (max-height:430px){.pcmb{height:20px}.pcmon{padding:8px 8px 0}.pcdesk{padding:4px;gap:4px}.pcpb{gap:3px;padding:2px 3px}.pcplay{--cov:58px}.pclcd .tm{font-size:24px}.pcbtns button{height:22px}.pcvol{display:none}.w95m{display:none}.pcvu{display:none}.pccase{padding:8px 8px;gap:5px}.pcbay{height:22px}.pcflop{width:60px;height:66px}}
+
+/* DJ Retro PC: two CD Player windows and a volume control on the desktop */
+#sk-djpc{--dktxt:#000;--dkbtn:#c0c0c0;--dklcd:#3cff3c;--dkacc:#000080;--dkgo:#000080;padding-bottom:40px}
+#sk-djpc .dwin.w95{padding:3px}
+#sk-djpc .dk,#sk-djpc .mx{color:#000;font-family:Tahoma,Verdana,sans-serif}
+#sk-djpc .dkhead,#sk-djpc .mxtitle{font:700 10px Tahoma,Verdana,sans-serif;letter-spacing:.02em}
+#sk-djpc .dktag{background:#000080;color:#fff;border-radius:0}
+#sk-djpc .dk-b .dktag{background:#808080;opacity:1}
+#sk-djpc .dkviz,#sk-djpc .dklcd,#sk-djpc .dkbpmlcd{border:2px solid;border-color:#808080 #fff #fff #808080;border-radius:0;box-shadow:inset 1px 1px #0a0a0a}
+#sk-djpc .dklcd,#sk-djpc .dkbpmlcd{background:#000;text-shadow:none}
+#sk-djpc .dkbtns button,#sk-djpc .tapb{background:#c0c0c0;border:0;border-radius:0;color:#000;font:700 10px Tahoma,Verdana,sans-serif;letter-spacing:0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
+#sk-djpc .dkbtns button:active,#sk-djpc .tapb:active{background:#c0c0c0;color:#000;box-shadow:inset 1px 1px #0a0a0a,inset -1px -1px #fff,inset 2px 2px #808080,inset -2px -2px #dfdfdf}
+#sk-djpc .dkbtns .go{color:#000080}
+#sk-djpc .dkbtns svg{fill:currentColor}
+#sk-djpc .mxtitle .palchip{background:#c0c0c0;border:0;border-radius:0;color:#000;text-shadow:none;font:11px Tahoma,sans-serif;letter-spacing:0;text-transform:none;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
+#sk-djpc .mxm{background:#000}
+#sk-djpc .mknob i{background:radial-gradient(circle at 50% 35%,#fff,#a0a0a0);border:1px solid #404040;box-shadow:none}
+#sk-djpc .mknob i::after{background:#000080}
+#sk-djpc .mknob{font:9px Tahoma,sans-serif;letter-spacing:0}
+#sk-djpc .pitch{accent-color:#000080}
+#sk-djpc .xf::-webkit-slider-runnable-track,#sk-djpc .mxf::-webkit-slider-runnable-track{background:#fff;border:1px solid;border-color:#808080 #fff #fff #808080;border-radius:0}
+#sk-djpc .xf::-webkit-slider-thumb,#sk-djpc .mxf::-webkit-slider-thumb{background:#c0c0c0;border:0;border-radius:0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
+#sk-djpc .xf::-moz-range-thumb,#sk-djpc .mxf::-moz-range-thumb{background:#c0c0c0;border:1px solid #000;border-radius:0}
+#sk-djpcr .dwin.w95{padding:3px}
+#sk-djpcr .dk,#sk-djpcr .mx{color:#000;font-family:Tahoma,Verdana,sans-serif}
+#sk-djpcr .dkhead,#sk-djpcr .mxtitle{font:700 10px Tahoma,Verdana,sans-serif;letter-spacing:.02em}
+#sk-djpcr .dktag{background:#000080;color:#fff;border-radius:0}
+#sk-djpcr .dk-b .dktag{background:#808080;opacity:1}
+#sk-djpcr .dkviz,#sk-djpcr .dklcd,#sk-djpcr .dkbpmlcd{border:2px solid;border-color:#808080 #fff #fff #808080;border-radius:0;box-shadow:inset 1px 1px #0a0a0a}
+#sk-djpcr .dklcd,#sk-djpcr .dkbpmlcd{background:#000;text-shadow:none}
+#sk-djpcr .dkbtns button,#sk-djpcr .tapb{background:#c0c0c0;border:0;border-radius:0;color:#000;font:700 10px Tahoma,Verdana,sans-serif;letter-spacing:0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
+#sk-djpcr .dkbtns button:active,#sk-djpcr .tapb:active{background:#c0c0c0;color:#000;box-shadow:inset 1px 1px #0a0a0a,inset -1px -1px #fff,inset 2px 2px #808080,inset -2px -2px #dfdfdf}
+#sk-djpcr .dkbtns .go{color:#000080}
+#sk-djpcr .dkbtns svg{fill:currentColor}
+#sk-djpcr .mxtitle .palchip{background:#c0c0c0;border:0;border-radius:0;color:#000;text-shadow:none;font:11px Tahoma,sans-serif;letter-spacing:0;text-transform:none;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
+#sk-djpcr .mxm{background:#000}
+#sk-djpcr .mknob i{background:radial-gradient(circle at 50% 35%,#fff,#a0a0a0);border:1px solid #404040;box-shadow:none}
+#sk-djpcr .mknob i::after{background:#000080}
+#sk-djpcr .mknob{font:9px Tahoma,sans-serif;letter-spacing:0}
+#sk-djpcr .pitch{accent-color:#000080}
+#sk-djpcr .xf::-webkit-slider-runnable-track,#sk-djpcr .mxf::-webkit-slider-runnable-track{background:#fff;border:1px solid;border-color:#808080 #fff #fff #808080;border-radius:0}
+#sk-djpcr .xf::-webkit-slider-thumb,#sk-djpcr .mxf::-webkit-slider-thumb{background:#c0c0c0;border:0;border-radius:0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
+#sk-djpcr .xf::-moz-range-thumb,#sk-djpcr .mxf::-moz-range-thumb{background:#c0c0c0;border:1px solid #000;border-radius:0}
+body[data-skin=djpcr]{background:radial-gradient(ellipse at 50% 35%,#3d3832,#17140f 72%)}
+#sk-djpcr{--cs1:#efe6cf;--cs2:#d8cdb0;--cs3:#ab9f82;--cst:#5b5240;--dsk:#008080;--dktxt:#000;--dkbtn:#c0c0c0;--dklcd:#3cff3c;--dkacc:#000080;--dkgo:#000080;padding-left:8px;padding-right:8px}
+#sk-djpcr .djrig.pcdj{max-width:460px;gap:6px;align-items:center}
+#sk-djpcr .pcmonw{flex:none;width:100%}
+#sk-djpcr .pcmon,#sk-djpcr .pcscr{flex:none}
+#sk-djpcr .pcdesk{padding:6px}
+#sk-djpcr .pcdesk .dwin{display:flex;flex-direction:column}
+#sk-djpcr .dwin>.dk{background:none;border:0;box-shadow:none;border-radius:0}
+#sk-djpcr .pcbase{display:block;width:46%;height:8px;flex:none;border-radius:6px 6px 3px 3px;background:linear-gradient(var(--cs1),var(--cs3));box-shadow:0 8px 14px rgba(0,0,0,.5)}
+#sk-djpcr .pcmonw:first-child .pcbase{display:none}
+#sk-djpcr .pccase.pcmix{width:100%;grid-template-columns:1.25fr 1fr;grid-template-areas:"cd panel" "fdd panel" "mx mx" "foot foot";margin:2px 0}
+#sk-djpcr .pcmix .mx{grid-area:mx;width:auto;max-height:none;background:linear-gradient(rgba(0,0,0,.07),rgba(0,0,0,.02));border:0;border-radius:4px;box-shadow:inset 0 1px 3px rgba(0,0,0,.3),0 1px 0 rgba(255,255,255,.4);color:var(--cst);padding:8px 10px}
+#sk-djpcr .pcmix .mxtitle{color:var(--cst);font:700 8px system-ui,sans-serif;letter-spacing:.16em}
+#sk-djpcr .pcmix .mknob{color:var(--cst)}
+#sk-djpcr .pcmix .mxx{color:var(--cst);font:700 9px system-ui,sans-serif}
+#sk-djpcr .pcfoot{min-height:22px}
+#sk-djpcr .pchelp{right:4px;bottom:30px}
+@media (orientation:landscape) and (min-width:640px){
+  #sk-djpcr{padding:56px 10px 10px}
+  #sk-djpcr .djrig.pcdj{max-width:1600px;flex-direction:row;align-items:stretch;gap:12px}
+  #sk-djpcr .pcmonw{flex:1 1 0;min-width:0;width:auto}
+  #sk-djpcr .pcmon{flex:1;min-height:0;border-radius:16px}
+  #sk-djpcr .pcscr{flex:1;min-height:0}
+  #sk-djpcr .pcdesk{min-height:0;overflow:hidden}
+  #sk-djpcr .pcdesk .dwin{flex:1;min-height:0}
+  #sk-djpcr .dwin>.dk{flex:1;min-height:0}
+  #sk-djpcr .pcmonw:first-child .pcbase{display:block}
+  #sk-djpcr .pcneck{width:22%;height:12px;border-radius:0}
+  #sk-djpcr .pccase.pcmix{width:clamp(170px,17vw,230px);margin:0;grid-template-columns:1fr;grid-template-rows:auto auto auto 1fr auto;grid-template-areas:"cd" "fdd" "panel" "mx" "foot";border-radius:8px;padding:12px 10px;gap:8px;align-content:stretch}
+  #sk-djpcr .pcmix .mx{flex-direction:column;justify-content:space-between;min-height:0}
+  #sk-djpcr .pcfoot{flex-direction:column;gap:8px}
+  #sk-djpcr .pcvent{width:100%;min-height:24px}
+}
+#sk-djpcr .pccase.pcmix>*{min-width:0}
+#sk-djpcr .djrig.pcdj{margin-block:auto}
+@media (orientation:landscape) and (max-height:390px){#sk-djpcr{padding-top:50px;padding-bottom:4px}#sk-djpcr .pcmb,#sk-djpcr .pcneck,#sk-djpcr .pcbase,#sk-djpcr .pcmix .mxtitle,#sk-djpcr .pcmix .pcfdd{display:none!important}#sk-djpcr .pcmon{padding:6px;border-radius:12px}#sk-djpcr .pcmix .mxch{max-height:84px}#sk-djpcr .pccase.pcmix{grid-template-rows:auto 1fr;grid-template-areas:"panel" "mx";padding:6px}#sk-djpcr .w95t{height:16px}#sk-djpcr .dk{padding:4px}#sk-djpcr .dkbtns button,#sk-djpcr .tapb{min-height:30px;height:30px}#sk-djpcr .pcflop{width:44px;height:50px}#sk-djpcr .pchelp{bottom:0;right:0}}
+@media (orientation:landscape) and (min-width:640px){#sk-djpcr .pcmix .pcbk button{width:20px}#sk-djpcr .pcmix .pcbk .turbo{width:26px}#sk-djpcr .pcmix .pcbk .pwr{width:24px;height:20px}#sk-djpcr .pcmix .pcbt{gap:4px}}
+@media (orientation:landscape) and (max-height:500px){#sk-djpcr .dkwave,#sk-djpcr .pitch,#sk-djpcr .dkhead{display:none}#sk-djpcr .dk{grid-template-columns:46% 1fr;gap:6px;padding:6px;align-items:center}#sk-djpcr .pcneck,#sk-djpcr .pcbase{height:6px}#sk-djpcr .pcmix .mxch{max-height:110px}#sk-djpcr .pcfoot{display:none}#sk-djpcr .pccase.pcmix{grid-template-rows:auto auto 1fr;grid-template-areas:"fdd" "panel" "mx";padding:8px;gap:6px}#sk-djpcr .pcmix .mx{padding:6px}#sk-djpcr .pctask{display:none}#sk-djpcr .pcmb{height:18px}#sk-djpcr .pcmon{padding:8px 8px 0}#sk-djpcr .pcdesk{padding:3px}#sk-djpcr .pchelp{bottom:2px}#sk-djpcr .pcflop{width:54px;height:60px}#sk-djpcr .pcleds,#sk-djpcr .pccd{display:none}#sk-djpcr .pcfoot .pcvent{display:none}}
+#sk-djpc .pctask{position:fixed;left:0;right:0;bottom:0;z-index:4}
+#sk-djpc .pchelp{position:fixed;right:118px;bottom:2px}
+#sk-djpc .pcflop{width:62px;height:68px}
+#sk-djpc .pcbub{margin-bottom:4px}
+@media (max-width:520px){#sk-djpc .pchelp{right:96px}}
 </style>
 </head>
 <body data-skin="deck">
@@ -1093,6 +1333,61 @@ body:is([data-acc=ow],[data-acc=rw]) :is(#sk-hifi,#sk-vert,#sk-reel,#sk-wall,#sk
     </div>
   </div>
 
+  <!-- RETRO PC -->
+  <div id="sk-pc" class="skin">
+    <div class="pcrig">
+      <div class="pcmonw">
+        <div class="pcmon">
+          <div class="pcscr">
+            <div class="pcdesk">
+              <div class="pccol">
+              <div class="w95 pcplay">
+                <div class="w95t"><span class="ico">♪</span><span>RetroSpin - CD Player</span><span class="w95x"><i>_</i><i>□</i><i class="x">×</i></span></div>
+                <div class="w95m"><span data-act="pcdisk">Disk</span><span data-act="pcview">View</span><span data-act="pchelp">Help</span></div>
+                <div class="pcpb">
+                  <div class="pctop">
+                    <div class="pccovf w95in" data-act="pcview" title="Cover: Art / Motion / hidden"><canvas class="avc pccov"></canvas></div>
+                    <div class="pclcd w95in"><div class="tm"><span data-bind="time">0:00</span><small data-bind="trackno" data-fmt="t"></small></div><div class="tt" data-bind="title"></div><div class="ta" data-bind="artist"></div></div>
+                  </div>
+                  <div class="bprog pcprog" title="Drag or tap to jump"><div class="pfill"></div></div>
+                  <div class="pcbtns"><button data-act="prev" data-ico="prev" title="Previous"></button><button data-act="toggle" data-bind="ppicon" title="Play / pause"></button><button data-act="stop" data-ico="stop" title="Stop"></button><button data-act="next" data-ico="next" title="Next"></button><button data-act="shuf" title="Shuffle">Rnd</button><button data-act="rep" title="Repeat">Rep</button></div>
+                  <div class="pcvol"><span>Volume</span><input type="range" class="vol" min="0" max="100" value="50" title="Volume"><span data-bind="remainneg"></span></div>
+                </div>
+              </div>
+              <div class="w95 pcvu">
+                <div class="w95t"><span class="ico">♫</span><span>Level Meter</span><span class="w95x"><i class="x" data-act="pcvux" title="Hide (Settings brings it back)">×</i></span></div>
+                <div class="pcvub" data-act="pcvum" title="Tap: sound wave / needles"><div class="pcwv w95in"><canvas class="pcwave"></canvas></div><div class="pcvm w95in"><canvas class="vu"></canvas><span>L</span></div><div class="pcvm w95in"><canvas class="vu"></canvas><span>R</span></div></div>
+              </div>
+              </div>
+              <div class="w95 pclib">
+                <div class="w95t"><span class="ico">▤</span><span>C:\MUSIC - Library</span><span class="w95x"><i>_</i><i>□</i><i class="x">×</i></span></div>
+                <div class="pclb">
+                  <select class="src pcsel"></select>
+                  <div class="tlist pclist w95in"></div>
+                  <div class="tfoot pcstat w95in"></div>
+                </div>
+              </div>
+            </div>
+            <div class="pctask"><button class="w95b pcstart" data-act="pcstart" title="Start: settings"><i class="fico"></i>Start</button><span class="w95b on pctb"><span class="ico">♪</span>&nbsp;RetroSpin</span><span class="pctray"><i class="fico"></i><b data-bind="clock"></b></span></div>
+            <div class="pchelp"><div class="pcbub"><span class="bx" data-act="pcbubx" title="Close">×</span><div class="bt"></div><div class="bb"></div></div><canvas class="pcflop" data-act="pctip" title="Floppy - tap for a tip"></canvas></div>
+          </div>
+          <div class="pcmb"><span>RetroSpin</span><small>SVGA 14"</small><span class="sp"></span><i class="pcknob"></i><i class="pcknob"></i><i class="pcled g"></i></div>
+        </div>
+        <div class="pcneck"></div><div class="pcbase"></div>
+      </div>
+      <div class="pccase">
+        <div class="pcbay pccd"><span>CD-ROM 4X</span><div class="tray"></div><i class="pcled a pcl-cd"></i><button class="pcej" data-act="pccd" title="CD-ROM"></button></div>
+        <div class="pcbay pcfdd"><span>3½"</span><div class="pcslot"><i class="pcdisk"></i></div><i class="pcled g2 pcl-fd"></i><button class="pcej" data-act="pceject" title="Eject: swap the floppy colour"></button></div>
+        <div class="pcpanel">
+          <div class="pcseg" data-act="pcbpm" title="BPM - tap to set it by hand"><b class="pcsegv">---</b><small>BPM</small><i class="pckey"></i></div>
+          <div class="pcleds"><span><i class="pcled g"></i>POWER</span><span><i class="pcled a pcl-hdd"></i>HDD</span><span><i class="pcled y pcl-tb on"></i>TURBO</span></div>
+          <div class="pcbt"><div class="pcbk" data-act="pctap" title="Tap along to the beat to set the BPM"><button aria-label="Tap"></button>TAP</div><div class="pcbk" data-act="prev" title="Reset: previous song"><button aria-label="Reset"></button>RESET</div><div class="pcbk" data-act="pcturbo" title="Turbo: next song"><button class="turbo" aria-label="Turbo"></button>TURBO</div><div class="pcbk pwrk" data-act="toggle" title="Power: play / pause"><button class="pwr" aria-label="Power"></button>POWER</div></div>
+        </div>
+        <div class="pcfoot"><div class="pcstk"><i>Moron</i><b>OUTSIDE</b></div><div class="pcvent"></div></div>
+      </div>
+    </div>
+  </div>
+
   <!-- HI-FI -->
   <div id="sk-hifi" class="skin col center">
     <div class="hunit">
@@ -1199,6 +1494,8 @@ body:is([data-acc=ow],[data-acc=rw]) :is(#sk-hifi,#sk-vert,#sk-reel,#sk-wall,#sk
 
   <!-- DJ 1-BIT -->
   <div id="sk-djbit" class="skin dj"><div class="djrig"><div class="dwin"><div class="btitle"><i class="bclose"></i><span>Deck A</span></div><div class="dk dk-a"><div class="dkviz"><canvas></canvas></div><div class="dkside"><div class="dkhead"><span class="dktag">A ON AIR</span><span class="badges"><b class="bpm"></b><b class="key"></b></span></div><div class="dklcd"><div class="dkt"></div><div class="dka"></div><div class="dktime"></div><canvas class="dkwave"></canvas></div><div class="dktempo"><div class="dkbpmlcd" data-act="bpmwhy" title="Tap: set BPM / key, or see where it comes from" style="cursor:pointer"><b class="bpmv">---.-</b><small>BPM</small><span class="pv"></span></div><button class="tapb" data-act="tap" title="Tap along to the beat to set the BPM">TAP</button><input type="range" min="-8" max="8" step="0.1" value="0" class="pitch" title="Pitch / tempo (display only)"></div><div class="dkbtns"><button data-act="prev" data-ico="prev"></button><button class="go" data-act="toggle" data-bind="ppicon"></button><button data-act="next" data-ico="next"></button></div></div></div></div><div class="dwin mxw"><div class="btitle"><i class="bclose"></i><span>Mixer</span></div><div class="mx"><div class="mxtitle">MIXER<button class="palchip" data-act="pal" data-skin="djbit" title="Change colours"></button></div><div class="mxknobs"><span class="mknob"><i></i>HI</span><span class="mknob"><i></i>HI</span><span class="mknob"><i></i>MID</span><span class="mknob"><i></i>MID</span><span class="mknob"><i></i>LOW</span><span class="mknob"><i></i>LOW</span></div><div class="mxch"><canvas class="mxm" data-ch="a"></canvas><input type="range" class="mxf vol" min="0" max="100" value="50" title="Channel A = volume"><input type="range" class="mxf mxfb" min="0" max="100" value="80" title="Channel B"><canvas class="mxm" data-ch="b"></canvas></div><div class="mxx"><span>A</span><input type="range" class="xf" min="0" max="100" value="0" title="Crossfader - slide fully to B to start the next track"><span>B</span></div></div></div><div class="dwin"><div class="btitle"><i class="bclose"></i><span>Deck B</span></div><div class="dk dk-b"><div class="dkviz"><canvas></canvas></div><div class="dkside"><div class="dkhead"><span class="dktag">B NEXT</span><span class="badges"><b class="bpm"></b><b class="key"></b></span></div><div class="dklcd"><div class="dkt"></div><div class="dka"></div><div class="dktime"></div><canvas class="dkwave"></canvas></div><div class="dktempo"><div class="dkbpmlcd" data-act="bpmwhy" title="Tap: set BPM / key, or see where it comes from" style="cursor:pointer"><b class="bpmv">---.-</b><small>BPM</small><span class="pv"></span></div><button class="tapb" data-act="tap" title="Tap along to the beat to set the BPM">TAP</button><input type="range" min="-8" max="8" step="0.1" value="0" class="pitch" title="Pitch / tempo (display only)"></div><div class="dkbtns"><button class="go" data-act="next">Play B</button></div></div></div></div></div></div>
+  <div id="sk-djpc" class="skin dj"><div class="djrig"><div class="dwin w95"><div class="w95t"><span class="ico">♪</span><span>Deck A - CD Player</span><span class="w95x"><i>_</i><i>□</i><i class="x">×</i></span></div><div class="dk dk-a"><div class="dkviz"><canvas></canvas></div><div class="dkside"><div class="dkhead"><span class="dktag">A · ON AIR</span><span class="badges"><b class="bpm"></b><b class="key"></b></span></div><div class="dklcd"><div class="dkt"></div><div class="dka"></div><div class="dktime"></div><canvas class="dkwave"></canvas></div><div class="dktempo"><div class="dkbpmlcd" data-act="bpmwhy" title="Tap: set BPM / key, or see where it comes from" style="cursor:pointer"><b class="bpmv">---.-</b><small>BPM</small><span class="pv"></span></div><button class="tapb" data-act="tap" title="Tap along to the beat to set the BPM">TAP</button><input type="range" min="-8" max="8" step="0.1" value="0" class="pitch" title="Pitch / tempo (display only)"></div><div class="dkbtns"><button data-act="prev" data-ico="rew" title="Back"></button><button class="go" data-act="toggle" data-bind="ppicon" title="Play / pause"></button><button data-act="stop" data-ico="stop" title="Stop"></button><button data-act="next" data-ico="ffw" title="Next"></button></div></div></div></div><div class="dwin w95 mxw"><div class="w95t"><span class="ico">♫</span><span>Volume Control</span><span class="w95x"><i class="x">×</i></span></div><div class="mx"><div class="mxtitle">MIXER<button class="palchip pcflchip" data-act="pcdisk" title="Swap the floppy colour"></button></div><div class="mxknobs"><span class="mknob"><i></i>HI</span><span class="mknob"><i></i>HI</span><span class="mknob"><i></i>MID</span><span class="mknob"><i></i>MID</span><span class="mknob"><i></i>LOW</span><span class="mknob"><i></i>LOW</span></div><div class="mxch"><canvas class="mxm" data-ch="a"></canvas><input type="range" class="mxf vol" min="0" max="100" value="50" title="Channel A = volume"><input type="range" class="mxf mxfb" min="0" max="100" value="80" title="Channel B"><canvas class="mxm" data-ch="b"></canvas></div><div class="mxx"><span>A</span><input type="range" class="xf" min="0" max="100" value="0" title="Crossfader - slide fully to B to start the next track"><span>B</span></div></div></div><div class="dwin w95"><div class="w95t"><span class="ico">♪</span><span>Deck B - CD Player</span><span class="w95x"><i>_</i><i>□</i><i class="x">×</i></span></div><div class="dk dk-b"><div class="dkviz"><canvas></canvas></div><div class="dkside"><div class="dkhead"><span class="dktag">B · NEXT</span><span class="badges"><b class="bpm"></b><b class="key"></b></span></div><div class="dklcd"><div class="dkt"></div><div class="dka"></div><div class="dktime"></div><canvas class="dkwave"></canvas></div><div class="dktempo"><div class="dkbpmlcd" data-act="bpmwhy" title="Tap: set BPM / key, or see where it comes from" style="cursor:pointer"><b class="bpmv">---.-</b><small>BPM</small><span class="pv"></span></div><button class="tapb" data-act="tap" title="Tap along to the beat to set the BPM">TAP</button><input type="range" min="-8" max="8" step="0.1" value="0" class="pitch" title="Pitch / tempo (display only)"></div><div class="dkbtns"><button class="cue" data-act="cueB">CUE</button><button class="go" data-act="next" data-ico="play" title="Start deck B"></button></div></div></div></div></div><div class="pctask"><button class="w95b pcstart" data-act="pcstart" title="Start: settings"><i class="fico"></i>Start</button><span class="w95b on pctb"><span class="ico">♪</span>&nbsp;RetroSpin DJ</span><span class="pctray"><i class="fico"></i><b data-bind="clock"></b></span></div><div class="pchelp"><div class="pcbub"><span class="bx" data-act="pcbubx" title="Close">×</span><div class="bt"></div><div class="bb"></div></div><canvas class="pcflop" data-act="pctip" title="Floppy - tap for a tip"></canvas></div></div>
+  <div id="sk-djpcr" class="skin dj"><div class="djrig pcdj"><div class="pcmonw"><div class="pcmon"><div class="pcscr"><div class="pcdesk"><div class="dwin w95"><div class="w95t"><span class="ico">♪</span><span>Deck A - CD Player</span><span class="w95x"><i>_</i><i>□</i><i class="x">×</i></span></div><div class="dk dk-a"><div class="dkviz"><canvas></canvas></div><div class="dkside"><div class="dkhead"><span class="dktag">A · ON AIR</span><span class="badges"><b class="bpm"></b><b class="key"></b></span></div><div class="dklcd"><div class="dkt"></div><div class="dka"></div><div class="dktime"></div><canvas class="dkwave"></canvas></div><div class="dktempo"><div class="dkbpmlcd" data-act="bpmwhy" title="Tap: set BPM / key, or see where it comes from" style="cursor:pointer"><b class="bpmv">---.-</b><small>BPM</small><span class="pv"></span></div><button class="tapb" data-act="tap" title="Tap along to the beat to set the BPM">TAP</button><input type="range" min="-8" max="8" step="0.1" value="0" class="pitch" title="Pitch / tempo (display only)"></div><div class="dkbtns"><button data-act="prev" data-ico="rew" title="Back"></button><button class="go" data-act="toggle" data-bind="ppicon" title="Play / pause"></button><button data-act="stop" data-ico="stop" title="Stop"></button><button data-act="next" data-ico="ffw" title="Next"></button></div></div></div></div></div><div class="pctask"><button class="w95b pcstart" data-act="pcstart" title="Start: settings"><i class="fico"></i>Start</button><span class="w95b on pctb"><span class="ico">♪</span>&nbsp;Deck A</span><span class="pctray"><i class="fico"></i><b data-bind="clock"></b></span></div></div><div class="pcmb"><span>RetroSpin</span><small>SVGA 14"</small><span class="sp"></span><i class="pcknob"></i><i class="pcknob"></i><i class="pcled g"></i></div></div><div class="pcneck"></div><div class="pcbase"></div></div><div class="pccase pcmix"><div class="pcbay pccd"><span>CD-ROM 4X</span><div class="tray"></div><i class="pcled a pcl-cd"></i><button class="pcej" data-act="pccd" title="CD-ROM"></button></div><div class="pcbay pcfdd"><span>3½"</span><div class="pcslot"><i class="pcdisk"></i></div><i class="pcled g2 pcl-fd"></i><button class="pcej" data-act="pceject" title="Eject: swap the floppy colour"></button></div><div class="pcpanel"><div class="pcseg" data-act="pcbpm" title="Deck A BPM - tap to set it by hand"><b class="pcsegv">---</b><small>BPM</small><i class="pckey"></i></div><div class="pcleds"><span><i class="pcled g"></i>POWER</span><span><i class="pcled a pcl-hdd"></i>HDD</span><span><i class="pcled y pcl-tb on"></i>TURBO</span></div><div class="pcbt"><div class="pcbk" data-act="pctap" title="Tap along to deck A"><button aria-label="Tap"></button>TAP</div><div class="pcbk" data-act="prev" title="Reset: previous song"><button aria-label="Reset"></button>RESET</div><div class="pcbk" data-act="pcturbo" title="Turbo: start deck B"><button class="turbo" aria-label="Turbo"></button>TURBO</div><div class="pcbk pwrk" data-act="toggle" title="Power: play / pause"><button class="pwr" aria-label="Power"></button>POWER</div></div></div><div class="mx"><div class="mxtitle">MIXER<button class="palchip" data-act="pal" data-skin="djpcr" title="Change the case colour"></button></div><div class="mxknobs"><span class="mknob"><i></i>HI</span><span class="mknob"><i></i>HI</span><span class="mknob"><i></i>MID</span><span class="mknob"><i></i>MID</span><span class="mknob"><i></i>LOW</span><span class="mknob"><i></i>LOW</span></div><div class="mxch"><canvas class="mxm" data-ch="a"></canvas><input type="range" class="mxf vol" min="0" max="100" value="50" title="Channel A = volume"><input type="range" class="mxf mxfb" min="0" max="100" value="80" title="Channel B"><canvas class="mxm" data-ch="b"></canvas></div><div class="mxx"><span>A</span><input type="range" class="xf" min="0" max="100" value="0" title="Crossfader - slide fully to B to start the next track"><span>B</span></div></div><div class="pcfoot"><div class="pcstk"><i>Moron</i><b>OUTSIDE</b></div><div class="pcvent"></div></div></div><div class="pcmonw"><div class="pcmon"><div class="pcscr"><div class="pcdesk"><div class="dwin w95"><div class="w95t"><span class="ico">♪</span><span>Deck B - CD Player</span><span class="w95x"><i>_</i><i>□</i><i class="x">×</i></span></div><div class="dk dk-b"><div class="dkviz"><canvas></canvas></div><div class="dkside"><div class="dkhead"><span class="dktag">B · NEXT</span><span class="badges"><b class="bpm"></b><b class="key"></b></span></div><div class="dklcd"><div class="dkt"></div><div class="dka"></div><div class="dktime"></div><canvas class="dkwave"></canvas></div><div class="dktempo"><div class="dkbpmlcd" data-act="bpmwhy" title="Tap: set BPM / key, or see where it comes from" style="cursor:pointer"><b class="bpmv">---.-</b><small>BPM</small><span class="pv"></span></div><button class="tapb" data-act="tap" title="Tap along to the beat to set the BPM">TAP</button><input type="range" min="-8" max="8" step="0.1" value="0" class="pitch" title="Pitch / tempo (display only)"></div><div class="dkbtns"><button class="cue" data-act="cueB">CUE</button><button class="go" data-act="next" data-ico="play" title="Start deck B"></button></div></div></div></div></div><div class="pctask"><button class="w95b pcstart" data-act="pcstart" title="Start: settings"><i class="fico"></i>Start</button><span class="w95b on pctb"><span class="ico">♪</span>&nbsp;Deck B</span><span class="pctray"><i class="fico"></i><b data-bind="clock"></b></span></div><div class="pchelp"><div class="pcbub"><span class="bx" data-act="pcbubx" title="Close">×</span><div class="bt"></div><div class="bb"></div></div><canvas class="pcflop" data-act="pctip" title="Floppy - tap for a tip"></canvas></div></div><div class="pcmb"><span>RetroSpin</span><small>SVGA 14"</small><span class="sp"></span><i class="pcknob"></i><i class="pcknob"></i><i class="pcled g"></i></div></div><div class="pcneck"></div><div class="pcbase"></div></div></div></div>
 
   <!-- VERTICAL TURNTABLE -->
   <div id="sk-vert" class="skin col center">
@@ -1270,7 +1567,7 @@ body:is([data-acc=ow],[data-acc=rw]) :is(#sk-hifi,#sk-vert,#sk-reel,#sk-wall,#sk
 'use strict';
 /* ===== CONFIG: paste your Spotify app's Client ID here (it is not a secret) ===== */
 const CLIENT_ID='a9a55538c1224a299e734cee7f424c0c';
-const VERSION='2.2.1';
+const VERSION='2.3';
 
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -1713,6 +2010,7 @@ const SKINS={
   juke:{name:'Jukebox',desc:'brushed-metal music library'},
   bit:{name:'1-Bit',desc:'black & white desktop, 1984 style'},
   pix:{name:'Chunky Pixel',desc:'see-through 16-bit handheld - console in landscape'},
+  pc:{name:'Retro PC',desc:'90s desktop computer + Floppy the helper - tower in landscape'},
   hifi:{name:'Hi-Fi',desc:'amp with VU meters + CD player'},
   car:{name:'Car stereo',desc:'head unit with presets + dolphins'},
   term:{name:'Terminal',desc:'CRT terminal with commands'},
@@ -1723,6 +2021,8 @@ const SKINS={
   djrec:{name:'DJ Recorder',desc:'two early-2000s sound recorders + volume control'},
   djbit:{name:'DJ 1-Bit',desc:'black & white decks, 1984 style'},
   djpix:{name:'DJ Chunky Pixel',desc:'twin 16-bit pixel turntables in see-through shells'},
+  djpc:{name:'DJ Retro PC',desc:'two CD Player windows + volume control on a 90s desktop'},
+  djpcr:{name:'DJ Retro PC rig',desc:'two beige monitors with the computer as the mixer in between'},
   wall:{name:'Disc wall',desc:'glass doors + burned CDs'},
   vert:{name:'Vertical turntable',desc:'record standing upright behind glass'},
   reel:{name:'Reel-to-reel',desc:'big tape deck with two spinning reels'},
@@ -2767,6 +3067,7 @@ function drawDJ(root,tt,dt){
     else if(S.skin==='djcd')drawCDJ(c,dt,pl,tr,pr,st,isA);
     else if(S.skin==='djrec')drawXPDisc(c,dt,pl,tr,pr,st,isA);
     else if(S.skin==='djpix')drawPixTT(c,dt,pl,tr,pr,st,isA);
+    else if(S.skin==='djpc'||S.skin==='djpcr')drawFlopTT(c,dt,pl,tr,pr,st,isA);
     else if(BP)drawBitTT(c,dt,pl,tr,pr,st,isA,BP.ink,BP.paper);
     else drawCassG(c,dt,pl,tr,pr,st.cass,tapeP());
     const w=el.querySelector('.dkwave');if(w){w.style.color=BP?BP.paper:getComputedStyle(root).getPropertyValue('--dklcd');drawWaveOv(w,tr,pr,isA,!!BP)}
@@ -3004,11 +3305,17 @@ function frame(ts){
   if(S.skin==='deck'){const c=root.querySelector('.spec');c&&drawSpec(c,t,on);const v=root.querySelector('.circ');v&&drawCirc(v,t,on)}
   else if(S.skin==='rec'){const c=root.querySelector('.wave');c&&drawWave(c,t,on)}
   else if(S.skin==='pix'){const c=root.querySelector('.pxscr');c&&drawPix(c,t,dt)}
+  else if(S.skin==='pc'){drawPC(root,t,dt)}
   else if(S.skin==='car'){if(carAnim==='dolphins'){const c=root.querySelector('.cani');c&&drawDolphins(c,t,on)}else{const c=root.querySelector('.cbars');c&&drawBars(c,t,on)}}
   else if(isTerm()){renderTerm(root,t,dt)}
   else if(isDJ()){drawDJ(root,t,dt)}
   else if(S.skin==='wall'){const c=root.querySelector('.cdr');c&&drawCDR(c,dt,!!S.pb?.is_playing)}
   else if(S.skin==='cass'){const c=root.querySelector('.cass');c&&drawCass(c,dt,!!S.pb?.is_playing)}
+  if(S.skin==='djpc')drawPCH(root,t,dt);
+  if(S.skin==='djpcr'){pcCase(root);drawPCH(root,t,dt)}
+  if(S.skin==='pc'&&LS.get('pcvu',true)!==false&&LS.get('pcvum','wave')==='wave'){const c=root.querySelector('.pcwave');c&&drawWave(c,t,on)}
+  else if(S.skin==='pc'&&LS.get('pcvu',true)!==false){const m={scale:'#2a2a2a',red:'#c81e1e',needle:'#111',glow:false};
+    root.querySelectorAll('canvas.vu').forEach((c,i)=>{const target=AU.an?Math.min(1.05,AU.rms*3.4*(i?1.03:.97)):on?.12+.8*lv(i*3+1,t*1.2):0;AN.vu[i]+=(target-AN.vu[i])*.09;drawVU(c,AN.vu[i],m)})}
   if(S.skin==='reel'){const c=root.querySelector('.reels');c&&drawReels(c,dt,!!S.pb?.is_playing)}
   if(S.skin==='hifi'||S.skin==='reel'){
     const m=PAL[S.skin][getPal(S.skin)].m;
@@ -3082,7 +3389,7 @@ document.querySelectorAll('[data-ico]').forEach(b=>{const tx=b.textContent.trim(
 /* ================= COVER WINDOWS: Recorder, 1-Bit, Jukebox =================
    Modes per skin: art (still), motion (slow zoom + pulse on the beat), off.
    Spotify's music videos and Canvas loops aren't in the public Web API, so "motion" animates the cover. */
-const AV_SKINS=['rec','bit','juke','pix'];
+const AV_SKINS=['rec','bit','juke','pix','pc'];
 const AV_NAMES={art:'Album art',motion:'Motion',off:'Hidden'};
 const avMode=sk=>{const v=LS.get('av_'+sk,'art');return AV_NAMES[v]?v:'art'};
 const artOf=(t,i=0)=>{const im=t?.album?.images||t?.images||t?.show?.images||[];return (im[i]||im[0])?.url||null};
@@ -3214,7 +3521,7 @@ function drawAVjuke(root,t,dt){
   g.fillStyle='#fff';g.font='600 11px "Lucida Grande","Helvetica Neue",system-ui,sans-serif';g.fillText(tr?.name||'No artwork',W/2,H-17,W-16);
   g.fillStyle='#9a9a9a';g.font='10px "Lucida Grande","Helvetica Neue",system-ui,sans-serif';g.fillText(tr?artists(tr):'',W/2,H-5,W-16);
 }
-function drawAV(root,t,dt){if(S.skin==='rec')drawAVrec(root,t);else if(S.skin==='bit')drawAVbit(root,t);else if(S.skin==='juke')drawAVjuke(root,t,dt)}
+function drawAV(root,t,dt){if(S.skin==='rec')drawAVrec(root,t);else if(S.skin==='bit')drawAVbit(root,t);else if(S.skin==='juke')drawAVjuke(root,t,dt);else if(S.skin==='pc')drawAVpc(root,t)}
 
 /* ================= CHUNKY PIXEL: see-through shell + 16-bit screen ================= */
 const PX={built:false,txt:new Map(),art:{},spr:{},off:[0,0,0,0,0],last:0};
@@ -3460,8 +3767,8 @@ let artUrl=null;
 function renderArt(){
   const wide=innerWidth>=900&&innerHeight>=500,on=!$('#app').classList.contains('hidden');
   const b=document.body;
-  b.classList.toggle('art-side',on&&wide&&(artMode==='side'||artMode==='both')&&!S.skin.startsWith('dj')&&S.skin!=='pix');
-  b.classList.toggle('art-back',on&&wide&&(artMode==='back'||artMode==='both'));
+  b.classList.toggle('art-side',on&&wide&&(artMode==='side'||artMode==='both')&&!S.skin.startsWith('dj')&&S.skin!=='pix'&&S.skin!=='pc');
+  b.classList.toggle('art-back',on&&wide&&(artMode==='back'||artMode==='both')&&S.skin!=='djpc');
   b.classList.toggle('framed',FRAMED.includes(S.skin));
   const t=S.pb?.item,im=t?.album?.images||t?.images||[],u=im[0]?.url||null;
   if(u!==artUrl){
@@ -3475,6 +3782,200 @@ function renderArt(){
   $('#artside .al').textContent=t?.album?.name?(t.album.name+(yr?' · '+yr:'')):'';
 }
 addEventListener('resize',renderArt);
+/* ================= RETRO PC: a 90s desktop computer, with Floppy the helper =================
+   Phone: desktop case with the monitor on top. Landscape: monitor + tower. Floppy is an original character. */
+PAL.pc={
+  beige:{name:'Beige',c:'#e6dcc3',vars:{'--cs1':'#efe6cf','--cs2':'#d8cdb0','--cs3':'#ab9f82','--cst':'#5b5240'}},
+  platinum:{name:'Platinum',c:'#dcdcd6',vars:{'--cs1':'#ededeb','--cs2':'#cfcfcb','--cs3':'#9c9c98','--cst':'#4a4a48'}},
+  yellowed:{name:'Yellowed',c:'#e2cf96',vars:{'--cs1':'#eadba8','--cs2':'#d3bf80','--cs3':'#a38f55','--cst':'#5a4c25'}},
+  black:{name:'Black',c:'#8a8c92',vars:{'--cs1':'#4a4c51','--cs2':'#2f3135','--cs3':'#18191b','--cst':'#c9cbd0'}}
+};
+PAL.djpc=PAL.pc;PAL_LINK.djpc='pc';PAL.djpcr=PAL.pc;PAL_LINK.djpcr='pc';
+const FLOP={red:['Red','#c8262b'],blue:['Blue','#2458b8'],black:['Black','#232327'],yellow:['Yellow','#f0c419'],green:['Green','#2f9a48'],orange:['Orange','#ee7a1c'],purple:['Purple','#7b3fc6'],pink:['Pink','#ea6aa8'],white:['White','#ecebe5'],clear:['Smoke clear','rgba(58,62,72,.5)']};
+const SHUT={metal:['Bare metal'],black:['Black']};
+const PC={uri:null,trAt:0,hop:0,blinkT:2,blink:0,wave:0,said:false,asked:new Set(),tip:-1,fdUntil:0,hddT:0,bubUntil:0,talkUntil:0,welcomeAt:0};
+const pcFl=()=>getSel('pcflop',FLOP,'red'),pcSh=()=>getSel('pcshut',SHUT,'metal'),pcHelpOn=()=>LS.get('pchelp',true)!==false;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function pcApply(){
+  const c=FLOP[pcFl()][1],s=pcSh()==='black'?'#2a2a2e':'#c4c9cf';
+  ['#sk-pc','#sk-djpc','#sk-djpcr'].forEach(q=>{const r=$(q);if(!r)return;r.style.setProperty('--fl',c);r.style.setProperty('--fls',s);r.classList.toggle('nohelp',!pcHelpOn());r.classList.toggle('vu-off',LS.get('pcvu',true)===false);r.classList.toggle('vu-needle',LS.get('pcvum','wave')==='needle')});
+  document.querySelectorAll('.pcflchip').forEach(b=>b.textContent='● Floppy: '+FLOP[pcFl()][0]+' ▾');
+}
+function buildPC(){
+  pcApply();
+  if(!PC.said&&pcHelpOn()){PC.said=true;PC.welcomeAt=performance.now();
+    setTimeout(()=>{if(/pc/.test(S.skin))pcSay("Hi! I'm <b>Floppy</b>, your disk-shaped helper. Press the red <b>TURBO</b> button to skip a song, or tap me for tips.",null,7000)},900)}
+}
+function pcSay(html,btns,ms){
+  const b=skRoot()?.querySelector('.pcbub');if(!b||!pcHelpOn())return;
+  b.querySelector('.bt').innerHTML=html;
+  b.querySelector('.bb').innerHTML=(btns||[]).map(([l,a])=>`<button class="w95b" data-act="${a}">${l}</button>`).join('');
+  b.classList.add('show');const now=performance.now();PC.wave=1;PC.talkUntil=now+Math.min(2600,400+html.replace(/<[^>]+>/g,'').length*30);
+  PC.bubUntil=ms?now+ms:Infinity;
+}
+function pcHush(){document.querySelectorAll('.pcbub.show').forEach(b=>b.classList.remove('show'));PC.bubUntil=0}
+const PC_TIPS=[
+  "It looks like you're listening to music. Would you like some help with that?",
+  'Press the red <b>TURBO</b> button to skip to the next song.',
+  '<b>RESET</b> goes back a song, and <b>POWER</b> plays or pauses.',
+  "Tap the red <b>BPM</b> display to type a tempo and key. I'll save it to disk for next time.",
+  'Press the little eject button on the floppy drive to swap my colour.',
+  'The <b>Start</b> button opens the settings - try a black shutter on me, or a different case.',
+  'Tap the cover to switch between Art, Motion and hidden.'];
+const PC_TIPS_DJ=[
+  "It looks like you're mixing. Would you like some help with that?",
+  'Drag the disk on deck A to scratch.',
+  'On the rig, the red <b>TURBO</b> button on the computer starts deck B.',
+  'Slide the crossfader all the way to B to start the next song.',
+  "Tap the BPM box to type a tempo and key. I'll save it to disk for next time.",
+  'The <b>Start</b> button opens the settings - pick my colour there.'];
+const PC_LOAD=t=>[`Loading <b>${t}</b>... 1.44 MB of pure music!`,`Reading <b>${t}</b> from drive A:`,`Now playing <b>${t}</b>. Good choice!`,`<b>${t}</b> - no disk errors found.`];
+Object.assign(ACT,{
+  pcstart:()=>openSettings(),
+  pcturbo:()=>{const l=skRoot()?.querySelector('.pcl-tb');if(l){l.classList.remove('on');setTimeout(()=>l.classList.add('on'),450)}nextT()},
+  pctap:()=>tapTempo(S.pb?.item),
+  pcbpm:()=>{pcHush();bpmWhy(S.pb?.item)},
+  pcview:()=>{const m=avMode('pc'),n=m==='art'?'motion':m==='motion'?'off':'art';setAV(n,'pc');toast('Cover: '+AV_NAMES[n]+(n==='off'?' - the View menu brings it back':''))},
+  pcdisk:()=>ACT.pceject(),
+  pceject:()=>{const r=skRoot();r?.classList.add('pc-ej');PC.fdUntil=performance.now()+900;setTimeout(()=>{cycleMap('pcflop',FLOP,'red','Floppy',pcApply);r?.classList.remove('pc-ej');PC.hop=1},420)},
+  pchelp:()=>ACT.pctip(),
+  pctip:()=>{const L=isDJ()?PC_TIPS_DJ:PC_TIPS;PC.tip=(PC.tip+1)%L.length;PC.hop=1;pcSay(L[PC.tip],null,8000)},
+  pcbubx:()=>pcHush(),
+  pcvum:()=>{const n=LS.get('pcvum','wave')==='wave'?'needle':'wave';LS.set('pcvum',n);pcApply();toast('Level meter: '+(n==='wave'?'sound wave':'VU needles'))},
+  pcvux:()=>{LS.set('pcvu',false);pcApply();toast('Level meter hidden - Settings brings it back')},
+  pcbtap:()=>{pcHush();tapTempo(S.pb?.item)},
+  pcbtype:()=>{pcHush();bpmWhy(S.pb?.item)},
+  pccd:()=>toast('No CD in the drive - Spotify does the spinning')
+});
+/* the floppy itself: a 3.5" disk with a sliding shutter, label face, little arms and feet */
+function drawFloppy(g,cx,cy,s,o){
+  const x=cx-s/2,y=cy-s/2,cut=s*.1,r=s*.045,col=o.col,clear=/rgba/.test(col),lw=Math.max(1,s*.022),TAU=Math.PI*2;
+  g.lineCap='round';g.lineJoin='round';
+  // arms + feet behind the body
+  g.strokeStyle='#1a1a1a';g.lineWidth=Math.max(1.5,s*.04);
+  const arm=(sx,sy,a,len)=>{const ex=sx+Math.cos(a)*len,ey=sy+Math.sin(a)*len;g.beginPath();g.moveTo(sx,sy);g.lineTo(ex,ey);g.stroke();g.fillStyle='#f6f4ec';g.beginPath();g.arc(ex,ey,s*.055,0,TAU);g.fill();g.stroke()};
+  arm(x+s*.02,cy+s*.12,Math.PI*.78,s*.2);
+  arm(x+s*.98,cy+s*.08,o.armR,s*.21);
+  g.fillStyle='#1a1a1a';[cx-s*.2,cx+s*.2].forEach(fx=>{g.beginPath();g.moveTo(fx,y+s);g.lineTo(fx,y+s+s*.08);g.stroke();g.beginPath();g.ellipse(fx+(fx<cx?-s*.03:s*.03),y+s+s*.1,s*.075,s*.035,0,0,TAU);g.fill()});
+  // body
+  const body=()=>{g.beginPath();g.moveTo(x+r,y);g.lineTo(x+s-cut,y);g.lineTo(x+s,y+cut);g.lineTo(x+s,y+s-r);g.quadraticCurveTo(x+s,y+s,x+s-r,y+s);g.lineTo(x+r,y+s);g.quadraticCurveTo(x,y+s,x,y+s-r);g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath()};
+  body();g.fillStyle=col;g.fill();
+  if(clear){g.save();body();g.clip();g.fillStyle='rgba(84,52,28,.75)';g.beginPath();g.arc(cx,cy+s*.02,s*.4,0,TAU);g.fill();g.fillStyle='rgba(200,205,212,.9)';g.beginPath();g.arc(cx,cy+s*.02,s*.12,0,TAU);g.fill();g.restore()}
+  const hl=g.createLinearGradient(x,y,x+s,y+s);hl.addColorStop(0,'rgba(255,255,255,.3)');hl.addColorStop(.45,'rgba(255,255,255,0)');hl.addColorStop(1,'rgba(0,0,0,.2)');body();g.fillStyle=hl;g.fill();
+  body();g.strokeStyle='rgba(0,0,0,.6)';g.lineWidth=lw;g.stroke();
+  // shutter groove + sliding metal shutter with its window
+  g.fillStyle='rgba(0,0,0,.18)';g.fillRect(x+s*.17,y,s*.66,s*.37);
+  const sx=x+s*.21+(o.shut||0)*s,sw=s*.56,sh=s*.35,dark=o.shutCol==='black';
+  const mg=g.createLinearGradient(sx,y,sx+sw,y+sh);
+  if(dark){mg.addColorStop(0,'#4a4a50');mg.addColorStop(.5,'#26262b');mg.addColorStop(1,'#141417')}else{mg.addColorStop(0,'#f1f3f5');mg.addColorStop(.45,'#b9bfc7');mg.addColorStop(.55,'#d8dce1');mg.addColorStop(1,'#8f969f')}
+  g.fillStyle=mg;g.fillRect(sx,y,sw,sh);g.strokeStyle='rgba(0,0,0,.45)';g.lineWidth=Math.max(1,lw*.7);g.strokeRect(sx,y,sw,sh);
+  g.fillStyle='#2b1a10';g.fillRect(sx+sw*.58,y+s*.05,sw*.2,s*.23);
+  // corner holes
+  g.fillStyle='rgba(0,0,0,.55)';g.fillRect(x+s*.04,y+s*.85,s*.06,s*.07);g.fillRect(x+s*.9,y+s*.85,s*.06,s*.07);
+  // label with the face
+  const lx=x+s*.12,ly=y+s*.43,lw2=s*.76,lh=s*.53;
+  g.fillStyle='#f6f4ec';g.fillRect(lx,ly,lw2,lh);g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=1;g.strokeRect(lx,ly,lw2,lh);
+  g.strokeStyle='rgba(80,120,200,.25)';for(let k=1;k<5;k++){const yy=ly+lh*k/5;g.beginPath();g.moveTo(lx+3,yy);g.lineTo(lx+lw2-3,yy);g.stroke()}
+  const ey=ly+lh*.38,ex=s*.15,eo=o.eyes,ink='#141414';
+  [-1,1].forEach(sd=>{const px=cx+sd*ex;
+    if(eo<.25){g.strokeStyle=ink;g.lineWidth=Math.max(1.2,s*.03);g.beginPath();g.arc(px,ey-s*.01,s*.06,.15*Math.PI,.85*Math.PI);g.stroke()}
+    else{g.fillStyle='#fff';g.beginPath();g.ellipse(px,ey,s*.075,s*.095*eo,0,0,TAU);g.fill();g.strokeStyle=ink;g.lineWidth=Math.max(1,s*.022);g.stroke();
+      g.fillStyle=ink;g.beginPath();g.arc(px+o.lookX*s*.03,ey+o.lookY*s*.03,s*.038*Math.min(1,eo+.2),0,TAU);g.fill();
+      g.fillStyle='#fff';g.beginPath();g.arc(px+o.lookX*s*.03-s*.012,ey+o.lookY*s*.03-s*.014,s*.011,0,TAU);g.fill()}
+    g.strokeStyle=ink;g.lineWidth=Math.max(1.2,s*.028);g.beginPath();g.moveTo(px-s*.06,ey-s*.13-(o.brow||0)*s*.03);g.lineTo(px+s*.06,ey-s*.14-(o.brow||0)*s*.03+sd*s*.01);g.stroke()});
+  const my=ly+lh*.76;g.strokeStyle=ink;g.fillStyle='#5a1414';g.lineWidth=Math.max(1.2,s*.028);
+  if(o.talk>0){g.beginPath();g.ellipse(cx,my,s*.07,s*.02+s*.05*o.talk,0,0,TAU);g.fill();g.stroke()}
+  else if(o.sleep){g.beginPath();g.arc(cx,my,s*.025,0,TAU);g.stroke()}
+  else{g.beginPath();g.arc(cx,my-s*.05,s*.08,.2*Math.PI,.8*Math.PI);g.stroke()}
+}
+function drawPCH(root,t,dt){
+  const c=root.querySelector('.pcflop');if(!c||!c.clientWidth||!pcHelpOn())return;
+  const tr=S.pb?.item,on=!!S.pb?.is_playing,now=performance.now(),id=tr?.id||tr?.uri;
+  if(tr?.uri!==PC.uri){PC.uri=tr?.uri;PC.trAt=now;
+    if(tr){PC.hop=1;PC.fdUntil=now+1400;const b=root.querySelector('.pcbub.show');if(!b&&now-PC.welcomeAt>9000)pcSay(pick(PC_LOAD(esc(tr.name))),null,3400)}}
+  if(tr&&now-PC.trAt>3500&&!PC.asked.has(id)){const bi=bpmInfo(tr),st=BPMST[id];
+    if(bi)PC.asked.add(id);
+    else if(st==='none'||st==='error'){PC.asked.add(id);PC.hop=1;pcSay("I can't find the BPM for this song. Tap along with the beat or type it in, and I'll save it to disk for next time.",[['Tap','pcbtap'],['Type it','pcbtype'],['Not now','pcbubx']],0)}}
+  if(PC.bubUntil&&now>PC.bubUntil)pcHush();
+  const talking=now<PC.talkUntil,awake=on||talking||PC.hop>0||!!root.querySelector('.pcbub.show');
+  PC.hop=Math.max(0,PC.hop-dt/.75);PC.wave=Math.max(0,PC.wave-dt/1.8);
+  PC.blinkT-=dt;if(PC.blinkT<=0){PC.blink=.14;PC.blinkT=2.2+Math.random()*3.5}PC.blink=Math.max(0,PC.blink-dt);
+  const o=prepCanvas(c);if(!o)return;const{g,W,H}=o;
+  const s=Math.min(W*.66,H*.62),p=1-PC.hop,lift=PC.hop>0?Math.sin(Math.PI*p)*s*.28:0;
+  const bob=awake?(on?beatPulse(t)*s*.05:0):Math.sin(t*1.7)*s*.015,ground=H-s*.06;
+  const cy=ground-s*.62-lift-bob,cx=W/2-s*.04;
+  g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(cx,ground,s*.44*(1-lift/(s*.6)),s*.06,0,0,Math.PI*2);g.fill();
+  const sleep=!awake;
+  drawFloppy(g,cx,cy,s,{col:FLOP[pcFl()][1],shutCol:pcSh(),shut:PC.hop>0?Math.sin(Math.PI*p)*.1:0,
+    eyes:sleep?0:PC.blink>0?.1:1,lookX:talking?-.7:Math.sin(t*.6)*.6,lookY:talking?-.2:Math.sin(t*.43)*.3,brow:PC.hop>0?1:on?beatPulse(t)*.6:0,
+    talk:talking?.5+.5*Math.sin(t*19):0,sleep,armR:PC.wave>0?-Math.PI*.35+Math.sin(t*13)*.45:Math.PI*.22});
+  if(sleep){g.fillStyle='rgba(255,255,255,.85)';g.font=`700 ${Math.round(s*.2)}px Tahoma,sans-serif`;
+    for(let k=0;k<3;k++){const q=(t*.5+k/3)%1;g.globalAlpha=Math.sin(Math.PI*q);g.font=`700 ${Math.round(s*(.12+.1*q))}px Tahoma,sans-serif`;g.fillText('z',cx+s*.42+q*s*.18,cy-s*.4-q*s*.45)}g.globalAlpha=1}
+}
+function drawPC(root,t,dt){pcCase(root);drawPCH(root,t,dt)}
+function pcCase(root){
+  const tr=S.pb?.item,on=!!S.pb?.is_playing,now=performance.now(),id=tr?.id||tr?.uri;
+  const bi=bpmInfo(tr),st=BPMST[id];
+  setTxt(root.querySelector('.pcsegv'),!tr?'---':bi?String(Math.round(bi.bpm)):st==='loading'?'...':'TAP');
+  setTxt(root.querySelector('.pckey'),bi?.cam||'');
+  if(now>PC.hddT){PC.hddT=now+50+Math.random()*170;root.querySelector('.pcl-hdd')?.classList.toggle('on',on&&Math.random()<(now<PC.fdUntil?.9:.3))}
+  root.querySelector('.pcl-fd')?.classList.toggle('on',now<PC.fdUntil);
+  root.querySelector('.pcl-cd')?.classList.toggle('on',on);
+}
+/* cover window: shrunk and dithered to the 216 "web-safe" colours of a 256-colour screen */
+const PCART={};
+function pcPix(u,N){
+  if(!u)return null;const k=N+'|'+u;let e=PCART[k];
+  if(!e){e=PCART[k]={d:null};const i=new Image();i.crossOrigin='anonymous';
+    i.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');g.drawImage(i,0,0,N,N);e.d=g.getImageData(0,0,N,N).data}catch(er){e.d=false}};
+    let rt=false;i.onerror=()=>{if(!rt&&/^https:/.test(u)){rt=true;i.src=u+(u.includes('?')?'&':'?')+'cors=1';return}e.d=false};i.src=u}
+  return e.d||null;
+}
+function drawAVpc(root,t){
+  const m=avMode('pc');if(m==='off')return;
+  const c=root.querySelector('.pccov');if(!c||!c.clientWidth)return;
+  const N=64,u=artOf(S.pb?.item,1),px=pcPix(u,N),motion=m==='motion'&&!!px&&(!!S.pb?.is_playing||!!AU.an),now=performance.now();
+  const key=[u,!!px,motion].join('#');
+  if(!motion&&c._k===key)return;if(motion&&now-(c._t||0)<60)return;c._k=key;c._t=now;
+  if(c.width!==N){c.width=c.height=N}
+  const g=c.getContext('2d');
+  if(!px){g.fillStyle='#000080';g.fillRect(0,0,N,N);g.fillStyle='#c0c0c0';g.beginPath();g.arc(N/2,N*.45,N*.3,0,7);g.fill();g.fillStyle='#808080';g.beginPath();g.arc(N/2,N*.45,N*.1,0,7);g.fill();g.fillStyle='#000080';g.beginPath();g.arc(N/2,N*.45,N*.04,0,7);g.fill();
+    g.fillStyle='#fff';g.font='9px Tahoma,sans-serif';g.textAlign='center';g.fillText(u?'loading':'no cover',N/2,N*.92);return}
+  const id=g.createImageData(N,N),d=id.data;let z=1,ox=0,oy=0,b=0;
+  if(motion){z=1.12+.08*Math.sin(t*.23);ox=Math.sin(t*.17)*N*.05;oy=Math.cos(t*.13)*N*.05;b=beatPulse(t)*45}
+  for(let y=0;y<N;y++){const sy=motion?Math.max(0,Math.min(N-1,((y-N/2)/z+N/2+oy)|0)):y;
+    for(let x=0;x<N;x++){const sx=motion?Math.max(0,Math.min(N-1,((x-N/2)/z+N/2+ox)|0)):x,si=(sy*N+sx)*4,di=(y*N+x)*4,th=BAYER[((y&3)<<2)|(x&3)]-.5;
+      for(let ch=0;ch<3;ch++)d[di+ch]=Math.max(0,Math.min(5,Math.round(Math.min(255,px[si+ch]+b)/51+th)))*51;d[di+3]=255}}
+  g.putImageData(id,0,0);
+}
+/* DJ Retro PC deck: the floppy's own magnetic disk as the platter, cover on the hub, read head tracking the song */
+function drawFlopTT(c,dt,on,t,prog,st,isA){
+  const o=prepCanvas(c);if(!o)return;const{g,W,H}=o,M=Math.min(W,H),TAU=Math.PI*2;
+  if(on)st.ang+=dt*TAU*.55;
+  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#2a2d33');bg.addColorStop(1,'#0e0f12');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const cx=W/2,cy=H/2,R=M*.45;
+  g.fillStyle='rgba(0,0,0,.5)';g.beginPath();g.arc(cx+2,cy+3,R,0,TAU);g.fill();
+  const md=g.createRadialGradient(cx,cy,R*.2,cx,cy,R);md.addColorStop(0,'#55361f');md.addColorStop(.7,'#3d2616');md.addColorStop(1,'#2a190e');
+  g.fillStyle=md;g.beginPath();g.arc(cx,cy,R,0,TAU);g.fill();
+  g.strokeStyle='rgba(255,220,180,.07)';g.lineWidth=1;for(let rr=R*.36;rr<R*.98;rr+=Math.max(2,R*.035)){g.beginPath();g.arc(cx,cy,rr,0,TAU);g.stroke()}
+  g.save();g.translate(cx,cy);g.rotate(st.ang);
+  if(g.createConicGradient){const cg=g.createConicGradient(0,0,0);[[0,'rgba(255,200,150,0)'],[.07,'rgba(255,215,175,.24)'],[.15,'rgba(255,200,150,0)'],[.5,'rgba(255,200,150,0)'],[.57,'rgba(255,215,175,.16)'],[.65,'rgba(255,200,150,0)'],[1,'rgba(255,200,150,0)']].forEach(([a,b])=>cg.addColorStop(a,b));g.fillStyle=cg;g.beginPath();g.arc(0,0,R,0,TAU);g.arc(0,0,R*.33,0,TAU,true);g.fill()}
+  g.beginPath();g.arc(0,0,R*.33,0,TAU);g.save();g.clip();
+  const im=imgOf(t);if(im)g.drawImage(im,-R*.33,-R*.33,R*.66,R*.66);else{g.fillStyle=/rgba/.test(FLOP[pcFl()][1])?'#555':FLOP[pcFl()][1];g.fillRect(-R,-R,2*R,2*R)}
+  g.restore();
+  const hb=g.createLinearGradient(-R*.14,-R*.14,R*.14,R*.14);hb.addColorStop(0,'#f2f4f6');hb.addColorStop(1,'#8d949c');g.fillStyle=hb;g.beginPath();g.arc(0,0,R*.13,0,TAU);g.fill();
+  g.strokeStyle='rgba(0,0,0,.4)';g.lineWidth=1;g.stroke();
+  g.fillStyle='#16181b';g.fillRect(-R*.035,-R*.035,R*.07,R*.07);g.fillRect(R*.055,-R*.02,R*.045,R*.07);
+  g.restore();
+  g.strokeStyle='rgba(255,255,255,.18)';g.lineWidth=1;g.beginPath();g.arc(cx,cy,R-.5,0,TAU);g.stroke();
+  // read head on its rail
+  const ry=cy+R*.02,hx=cx+R*(.92-.56*(isA&&t?prog:0));
+  g.fillStyle='rgba(20,22,26,.85)';g.fillRect(cx+R*.3,ry-R*.025,R*.75,R*.05);
+  const hg=g.createLinearGradient(0,ry-R*.1,0,ry+R*.1);hg.addColorStop(0,'#eef0f3');hg.addColorStop(1,'#7f8790');g.fillStyle=hg;g.fillRect(hx-R*.06,ry-R*.1,R*.12,R*.2);
+  g.fillStyle=on?'#3cff3c':'#2a3a2a';g.fillRect(hx-R*.02,ry-R*.02,R*.04,R*.04);
+  if(isA&&t){const n=14,bw=W*.7/n,bx=W*.15,by=H-Math.max(7,M*.05)-3,bh=Math.max(5,M*.035);g.fillStyle='#fff';g.fillRect(bx-2,by-2,W*.7+3,bh+4);
+    g.fillStyle='#000080';for(let k=0;k<Math.round(prog*n);k++)g.fillRect(bx+k*bw,by,bw-2,bh)}
+}
 function render(){renderWheel();renderSkin();renderArt()}
 function renderProgress(){
   const t=S.pb?.item,d=t?.duration_ms||0,e=pos();
@@ -3518,7 +4019,7 @@ function openSettings(){
   const h=`<button class="opt" id="sShuf" style="justify-content:center;font-weight:700">🎲 RetroSpin Shuffle</button>
   <div class="lbl">Skin</div>
   ${Object.entries(SKINS).map(([k,v])=>`<button class="opt${S.skin===k?' on':''}" data-skin="${k}">${v.name}<span>${v.desc}</span></button>`).join('')}
-  ${P?`<div class="lbl">${S.skin==='deck'||S.skin==='car'?'Display colour':/bit|rec|pix/.test(S.skin)?'Colours':'Finish'} — ${SKINS[S.skin].name}</div>
+  ${P?`<div class="lbl">${S.skin==='deck'||S.skin==='car'?'Display colour':/pc/.test(S.skin)?'Case colour':/bit|rec|pix/.test(S.skin)?'Colours':'Finish'} — ${SKINS[S.skin].name}</div>
   <div class="grid2">${Object.entries(P).map(([k,v])=>`<button class="opt${getPal(S.skin)===k?' on':''}" data-pal="${k}"><b style="color:${v.c};font-family:VT323,monospace;font-size:20px;font-weight:400">${v.name}</b></button>`).join('')}</div>
   <p class="note" style="margin-top:8px">Tip: tap the colour label on the player itself to cycle.</p>`:''}
   <div class="lbl">Meters & visuals react to</div>
@@ -3549,6 +4050,11 @@ function openSettings(){
   <div class="grid2"><button class="opt${LS.get('pxmat','clear')!=='solid'?' on':''}" data-pxmat="clear">See-through</button><button class="opt${LS.get('pxmat','clear')==='solid'?' on':''}" data-pxmat="solid">Solid</button></div>`:''}
   ${S.skin==='djpix'?`<div class="lbl">Clear vinyl colour <span style="text-transform:none;letter-spacing:0">(see-through shells)</span></div>
   <div class="grid2">${Object.entries(PXVIN).map(([k,v])=>`<button class="opt${LS.get('pxvinyl','accent')===k?' on':''}" data-pxvin="${k}">${v}</button>`).join('')}</div>`:''}
+  ${/pc/.test(S.skin)?`<div class="lbl">Floppy colour <span style="text-transform:none;letter-spacing:0">(or press eject on the drive)</span></div>
+  <div class="grid2">${Object.entries(FLOP).map(([k,v])=>`<button class="opt${pcFl()===k?' on':''}" data-pcfl="${k}"><span style="display:inline-block;width:14px;height:14px;border-radius:2px;background:${v[1]};box-shadow:0 0 0 1px #555"></span>${v[0]}</button>`).join('')}</div>
+  <div class="lbl">Floppy shutter</div>
+  <div class="grid2">${Object.entries(SHUT).map(([k,v])=>`<button class="opt${pcSh()===k?' on':''}" data-pcsh="${k}">${v[0]}</button>`).join('')}</div>
+  <button class="opt" id="sPcHelp">Floppy the helper<span>${pcHelpOn()?'On':'Off'}</span></button>${S.skin==='pc'?`<button class="opt" id="sPcVu">Level meter<span>${LS.get('pcvu',true)!==false?'On':'Off'}</span></button><button class="opt" id="sPcVum">Level meter style<span>${LS.get('pcvum','wave')==='wave'?'Sound wave':'VU needles'}</span></button>`:''}`:''}
   <button class="opt" id="sBpm">Online BPM &amp; key lookup (DJ skins)<span>${bpmOn?'On':'Off'}</span></button>
   <button class="opt" id="sClk">Click sounds (wheel)<span>${S.clicks?'On':'Off'}</span></button>
   <button class="opt" id="sDev">Devices<span>›</span></button>
@@ -3569,6 +4075,11 @@ function openSettings(){
     m.querySelectorAll('[data-pxvin]').forEach(b=>b.onclick=()=>{LS.set('pxvinyl',b.dataset.pxvin);openSettings()});
     m.querySelectorAll('[data-pxmat]').forEach(b=>b.onclick=()=>{pxMat(b.dataset.pxmat,true);openSettings()});
     m.querySelectorAll('[data-avm]').forEach(b=>b.onclick=()=>{setAV(b.dataset.avm);openSettings()});
+    m.querySelectorAll('[data-pcfl]').forEach(b=>b.onclick=()=>{LS.set('pcflop',b.dataset.pcfl);pcApply();openSettings()});
+    m.querySelectorAll('[data-pcsh]').forEach(b=>b.onclick=()=>{LS.set('pcshut',b.dataset.pcsh);pcApply();openSettings()});
+    const pvm=m.querySelector('#sPcVum');if(pvm)pvm.onclick=()=>{ACT.pcvum();openSettings()};
+    const pv=m.querySelector('#sPcVu');if(pv)pv.onclick=()=>{LS.set('pcvu',LS.get('pcvu',true)===false);pcApply();openSettings()};
+    const ph=m.querySelector('#sPcHelp');if(ph)ph.onclick=()=>{LS.set('pchelp',!pcHelpOn());pcApply();if(!pcHelpOn())pcHush();openSettings()};
     m.querySelector('#sBpm').onclick=()=>{bpmToggle(!bpmOn);openSettings()};
     m.querySelector('#sClk').onclick=()=>{S.clicks=!S.clicks;LS.set('clicks',S.clicks);if(S.clicks)unlockAudio();openSettings()};
     m.querySelector('#sDev').onclick=()=>openDevices();
@@ -3583,6 +4094,7 @@ function setSkin(s){
   if(s.startsWith('dj')||s==='termdj'){lastQUri=undefined;maybeQueue()}
   if(s==='term'||s==='termdj'){applyTerm();tboot()}
   if(s==='pix'||s==='djpix')buildPix();
+  if(/pc/.test(s))buildPC();else pcHush();
   if(s==='wheel')fit();else{initSources();SRC.cur=undefined;fillSelects();renderLists()}
   render();renderProgress();
   if(s==='deck')setTimeout(drawEQCurve,50);
@@ -3645,7 +4157,7 @@ function startApp(){
     started=true;
     W.stack=[];push(rootList());
     setupWheel();setupKnobs();initSdk();
-    Object.keys(PAL).forEach(applyPal);syncAV();updAudChips();updVisChips();applyTerm();buildEQ();syncWins();
+    Object.keys(PAL).forEach(applyPal);pcApply();syncAV();updAudChips();updVisChips();applyTerm();buildEQ();syncWins();
     if(LS.get('night',false))$('#sk-car').classList.add('night');
     setInterval(renderProgress,250);
     requestAnimationFrame(frame);
@@ -3665,3 +4177,5 @@ function startApp(){
 </script>
 </body>
 </html>
+
+</body></html>
