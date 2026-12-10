@@ -12,7 +12,7 @@
 <title>RetroSpin</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180-v2.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2062,7 +2062,7 @@ body[data-skin=djpcr]{background:radial-gradient(ellipse at 50% 35%,#3d3832,#171
 'use strict';
 /* ===== CONFIG: paste your Spotify app's Client ID here (it is not a secret) ===== */
 const CLIENT_ID='a9a55538c1224a299e734cee7f424c0c';
-const VERSION='2.4';
+const VERSION='2.4.1';
 
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -2215,7 +2215,7 @@ async function demoApi(path,method,body,query){
 }
 
 /* ================= STATE / PLAYBACK ================= */
-const S={pb:null,at:0,sdkId:null,player:null,skin:LS.get('skin2','deck'),clicks:LS.get('clicks',!IS_MOBILE),npMode:'vol',ovUntil:0,volWarned:false};
+const S={pb:null,at:0,sdkId:null,player:null,skin:LS.get('skin3','amp'),clicks:LS.get('clicks',!IS_MOBILE),npMode:'vol',ovUntil:0,volWarned:false};
 const pos=()=>{const p=S.pb;if(!p)return 0;return Math.min((p.progress_ms||0)+(p.is_playing?Date.now()-S.at:0),p.item?.duration_ms||0)};
 
 async function poll(){
@@ -5187,7 +5187,7 @@ function openSettings(){
 }
 function setSkin(s){
   if(!SKINS[s])s='deck';
-  S.skin=s;LS.set('skin2',s);document.body.dataset.skin=s;
+  S.skin=s;LS.set('skin3',s);document.body.dataset.skin=s;
   applyPal(s);
   if(s.startsWith('dj')||s==='termdj'){lastQUri=undefined;maybeQueue()}
   if(s==='term'||s==='termdj'){applyTerm();tboot()}
