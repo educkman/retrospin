@@ -569,6 +569,8 @@ body[data-skin=field],body[data-skin=djfield]{background:radial-gradient(ellipse
 body[data-skin=amp],body[data-skin=djamp]{background:radial-gradient(ellipse at 50% 30%,#2b3a4c,#0d1118 75%)}
 .fab{position:fixed;top:calc(env(safe-area-inset-top) + 10px);width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);border:0;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:5;cursor:pointer;color:#fff}
 #gear{right:12px}#gear.new::after{content:'';position:absolute;top:0;right:0;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px #14161b}#swap{right:60px}
+#slp{right:108px;display:none}#slp.on{display:flex;font:700 15px system-ui;box-shadow:0 0 0 2px var(--accent) inset}
+#sdim{position:fixed;inset:0;z-index:90;background:#000;border:0;width:100%;padding:0;color:#4a4a4a;font:600 15px/1.6 system-ui;display:none;place-items:center;text-align:center;cursor:pointer}#sdim.on{display:grid}
 #shuf{left:12px;width:auto;border-radius:20px;padding:0 14px;font:700 11px system-ui;letter-spacing:.14em;gap:6px}
 #shuf b{font-size:16px}
 .palchip{font:700 10px/1 system-ui;letter-spacing:.12em;border:1px solid rgba(0,0,0,.6);border-radius:3px;padding:4px 7px;cursor:pointer;background:rgba(0,0,0,.4);color:var(--pc,#fff);white-space:nowrap;text-transform:uppercase;text-shadow:0 0 6px var(--pc)}
@@ -1630,6 +1632,7 @@ body[data-skin=djpcr]{background:radial-gradient(ellipse at 50% 35%,#3d3832,#171
 <div id="app" class="hidden">
   <div id="artside"><div class="afr"><div class="amat"><div class="aimg"></div></div></div><div class="ameta"><div class="at"></div><div class="aa"></div><div class="al"></div></div></div>
   <button class="fab" id="shuf" title="RetroSpin Shuffle — random skin"><b>🎲</b>SHUFFLE</button>
+  <button class="fab" id="slp" title="Sleep timer" aria-label="Sleep timer"></button>
   <button class="fab" id="swap" title="Next skin" aria-label="Next skin">◐</button>
   <button class="fab" id="gear" title="Settings" aria-label="Settings">⚙</button>
 
@@ -2193,12 +2196,13 @@ body[data-skin=djpcr]{background:radial-gradient(ellipse at 50% 35%,#3d3832,#171
 </div>
 
 <div id="modal" class="hidden"></div>
+<button id="sdim" aria-label="Wake the screen"><span></span></button>
 <div id="toast"></div>
 <script>
 'use strict';
 /* ===== CONFIG: paste your Spotify app's Client ID here (it is not a secret) ===== */
 const CLIENT_ID='a9a55538c1224a299e734cee7f424c0c';
-const VERSION='2.7.0';
+const VERSION='2.8.0';
 
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -3850,7 +3854,7 @@ function radioPlay(s){
 function radioStep(d){const L=rList();if(!L.length)return toast(R.st?.file?'No music files open':'No favourite stations yet');const i=L.findIndex(f=>f.id===R.st.id);
   if(R.st.file&&R.shuf&&d>0&&L.length>1){let j;do{j=Math.floor(Math.random()*L.length)}while(j===i);return radioPlay(L[j])}
   radioPlay(L[i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length])}
-function radioVol(v){R.vol=v;LS.set('rvol',v);const f=Math.pow(v/100,1.6);if(R.els.plain)R.els.plain.volume=f;if(R.eq)R.eq.out.gain.setTargetAtTime(f,R.ctx.currentTime,.02)}
+function radioVol(v){R.vol=v;LS.set('rvol',v);const f=Math.pow(v/100,1.6)*SL.fade;if(R.els.plain)R.els.plain.volume=f;if(R.eq)R.eq.out.gain.setTargetAtTime(f,R.ctx.currentTime,.02)}
 function rDrop(){R.n++;R.song='';R.khz=0;clearTimeout(R.tm);clearTimeout(R.tt);if(R.hls){R.hls.destroy();R.hls=null}
   Object.values(R.els).forEach(a=>{a.pause();if(a.getAttribute('src')){a.removeAttribute('src');a.load()}});
   if(AU.mode==='radio'){AU.an=null;AU.mode='sim';updAudChips()}}
@@ -3860,7 +3864,7 @@ function radioOff(){if(!R.on)return;radioHalt();rDrop();R.on=false;R.st=null;S.p
 function rRefresh(){if(R.on){S.pb=rPb();S.at=Date.now();render()}rMark()}
 function rEl(kind){
   if(R.els[kind])return R.els[kind];
-  const a=new Audio();a.preload='none';if(kind==='eq')a.crossOrigin='anonymous';R.els[kind]=a;
+  const a=new Audio();a.preload='none';a.addEventListener('timeupdate',()=>slTick());if(kind==='eq')a.crossOrigin='anonymous';R.els[kind]=a;
   if(kind==='eq'){
     const c=R.ctx=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'}),src=c.createMediaElementSource(a),pre=c.createGain(),
       F=[60,170,310,600,1000,3000,6000,12000,14000,16000].map((f,i)=>{const b=c.createBiquadFilter();b.type=i===0?'lowshelf':i===9?'highshelf':'peaking';b.frequency.value=f;b.Q.value=i>6?2.2:1.1;return b}),
@@ -5750,10 +5754,61 @@ async function updTap(){
 }
 const updQuiet=()=>{if(location.protocol==='https:'&&!UPD.busy&&!UPD.ready)updCheck().then(v=>v&&updUI(updReadyMsg())).catch(()=>{})};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-UPD.last>15*6e4)updQuiet()});
+/* ---------- sleep timer: stops the music after 20, 30, 45 or 60 minutes ----------
+   Radio and own files keep this page alive with the screen locked. Spotify plays in its own app, so the page must stay
+   awake to send the stop: on a phone the screen is kept on, and goes almost black after a while. */
+const SL={at:0,min:0,fade:1,lock:null,want:false,idle:0,busy:false,shown:''};
+const slLeft=()=>Math.max(0,SL.at-Date.now());
+const slAwake=()=>!!SL.at&&IS_MOBILE&&!R.on&&!!S.pb?.is_playing;
+function slFade(f){if(f===SL.fade)return;SL.fade=f;if(R.on)radioVol(R.vol)}
+async function slLock(on){
+  if(on&&!SL.lock&&!SL.want&&!document.hidden){
+    SL.want=true;try{const l=await navigator.wakeLock.request('screen');SL.lock=l;l.addEventListener('release',()=>{if(SL.lock===l)SL.lock=null});if(!slAwake())slLock(false)}
+    catch{if(!SL.warned){SL.warned=true;toast('Keep the screen on, or the timer can’t stop Spotify')}}
+    SL.want=false}
+  else if(!on&&SL.lock){const l=SL.lock;SL.lock=null;l.release().catch(()=>{})}
+}
+function slSet(min){SL.min=min;SL.at=min?Date.now()+min*6e4:0;SL.warned=false;SL.idle=Date.now();LS.set('sleep',min?{at:SL.at,min}:null);slFade(1);slTick();if(!min)slLock(false)}
+async function slStop(){
+  SL.busy=true;const late=Date.now()-SL.at;let ok=true,was=false;
+  if(late<6e5){ // much too late (the phone slept through it): leave whatever plays now alone
+    try{if(R.on){was=R.want;radioHalt()}
+      else{await poll();if(S.pb?.is_playing){was=true;await api('/me/player/pause',{method:'PUT'});S.pb.is_playing=false;render()}}}catch{ok=false}
+    if(!ok&&late<6e4){SL.busy=false;return} // no connection: try again on the next tick
+  }
+  slSet(0);SL.busy=false;$('#sdim').classList.remove('on');
+  toast(late>=6e5?'The sleep timer ran out while the phone was asleep':!ok?'The sleep timer couldn’t reach Spotify':was?'Sleep timer: music stopped. Good night':'Sleep timer finished');soon()}
+function slTick(){
+  if(SL.busy)return;const left=slLeft(),b=$('#slp'),n=SL.at?String(Math.ceil(left/6e4)):'';
+  if(SL.shown!==n){SL.shown=n;b.textContent=n;b.classList.toggle('on',!!n);b.setAttribute('aria-label',n?`Sleep timer, ${n} minutes left`:'Sleep timer')}
+  const r=$('#slLeft');if(r)r.textContent=fmt(left);
+  if(!SL.at)return;
+  if(!left)return void slStop();
+  slFade(R.on?Math.min(1,Math.max(.02,left/2e4)):1);
+  const aw=slAwake();slLock(aw);const dim=aw&&!!SL.lock&&Date.now()-SL.idle>3e4&&$('#modal').classList.contains('hidden'),d=$('#sdim');
+  if(d.classList.contains('on')!==dim)d.classList.toggle('on',dim);
+  if(dim){const h=`Music stops in ${n} min<br>Tap to wake the screen`;if(d._h!==h)d.firstChild.innerHTML=d._h=h}
+}
+function openSleep(){
+  openSheet('Sleep timer',(SL.at?`<p class="note" style="font-size:15px">Music stops in <b id="slLeft">${fmt(slLeft())}</b></p>`:'')+
+    `<div class="grid2" style="margin-bottom:8px">${[20,30,45,60].map(m=>`<button class="opt${SL.at&&SL.min===m?' on':''}" data-sl="${m}" style="justify-content:center;min-height:52px;font-weight:600">${m} minutes</button>`).join('')}</div>`+
+    (SL.at?'<button class="opt" id="slOff" style="justify-content:center">Turn off the timer</button>':'')+
+    `<p class="note"><b>Radio and your own files:</b> you can lock the screen. The sound fades out at the end.</p>`+
+    (IS_MOBILE?'<p class="note"><b>Spotify:</b> leave RetroSpin open and don’t lock the screen, or it can’t stop the music. The screen stays on and goes almost black after 30 seconds.</p>':'<p class="note"><b>Spotify:</b> leave RetroSpin open in the browser.</p>'),
+    m=>{m.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>{const n=+b.dataset.sl;slSet(n);closeSheet();toast(`Music stops in ${n} minutes`)});
+      const o=m.querySelector('#slOff');if(o)o.onclick=()=>{slSet(0);closeSheet();toast('Sleep timer off')}})}
+(function(){
+  const v=LS.get('sleep',null);if(v&&v.at){if(Date.now()-v.at<6e5){SL.at=v.at;SL.min=v.min;SL.idle=Date.now()}else LS.set('sleep',null)}
+  $('#slp').onclick=openSleep;
+  const d=$('#sdim');d.onclick=()=>{SL.idle=Date.now();d.classList.remove('on')};
+  ['pointerdown','keydown'].forEach(n=>document.addEventListener(n,()=>{if(!d.classList.contains('on'))SL.idle=Date.now()},true));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){SL.idle=Date.now();if(started)slTick()}});
+})();
 function openSettings(){
   const P=PAL[S.skin];
   const h=`<button class="opt" id="sShuf" style="justify-content:center;font-weight:700">🎲 RetroSpin Shuffle</button>
   <button class="opt" id="sRadio">📻 Radio<span>find stations, your radio playlist</span></button>
+  <button class="opt" id="sSleep">🌙 Sleep timer<span>${SL.at?Math.ceil(slLeft()/6e4)+' min left':'20, 30, 45 or 60 minutes'}</span></button>
   <div class="grid2 appbtns"><button class="opt" id="sShare">Share app</button><button class="opt upd"></button></div>
   <p class="note" id="updMsg" aria-live="polite"></p>
   <div class="lbl">Skin</div>
@@ -5830,7 +5885,7 @@ function openSettings(){
     const pv=m.querySelector('#sPcVu');if(pv)pv.onclick=()=>{LS.set('pcvu',LS.get('pcvu',true)===false);pcApply();openSettings()};
     const ph=m.querySelector('#sPcHelp');if(ph)ph.onclick=()=>{LS.set('pchelp',!pcHelpOn());pcApply();if(!pcHelpOn())pcHush();openSettings()};
     const al=m.querySelector('#sAmpLoad');if(al)al.onclick=()=>{closeSheet();ampPick()};
-    m.querySelector('#sRadio').onclick=openRadio;m.querySelector('#sShare').onclick=shareApp;m.querySelector('.upd').onclick=updTap;updUI();ampLooksBind(m);
+    m.querySelector('#sRadio').onclick=openRadio;m.querySelector('#sSleep').onclick=openSleep;m.querySelector('#sShare').onclick=shareApp;m.querySelector('.upd').onclick=updTap;updUI();ampLooksBind(m);
     const av=m.querySelector('#sAmpVis');if(av)av.onclick=()=>{AMP.vis={spec:'osc',osc:'off',off:'spec'}[AMP.vis];LS.set('ampvis',AMP.vis);openSettings()};
     m.querySelectorAll('[data-spacc]').forEach(b=>b.onclick=()=>{LS.set('spacc',b.dataset.spacc);proExtras('studio');proExtras('djstudio');openSettings()});
     m.querySelectorAll('[data-frglow]').forEach(b=>b.onclick=()=>{LS.set('frglow',b.dataset.frglow);proExtras('field');openSettings()});
@@ -5916,7 +5971,7 @@ function startApp(){
     setupWheel();setupKnobs();initSdk();
     Object.keys(PAL).forEach(applyPal);pcApply();syncAV();updAudChips();updVisChips();applyTerm();buildEQ();syncWins();
     if(LS.get('night',false))$('#sk-car').classList.add('night');
-    setInterval(renderProgress,250);
+    setInterval(renderProgress,250);setInterval(slTick,1000);slTick();
     requestAnimationFrame(frame);
   }
   setSkin(S.skin);
