@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=VT323&family=Permanent+Marker&family=Press+Start+2P&family=Archivo:wght@500;600;700&family=Doto:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Permanent+Marker&family=Press+Start+2P&family=Archivo:wght@500;600;700&family=Doto:wght@900&family=Barlow+Semi+Condensed:wght@600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#121316;--fg:#e9e9ec;--muted:#8b8d94;--accent:#f08a3e;--w:360px;--rh:30px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -70,8 +70,57 @@ body.framed #artside .al{font:11px Georgia,serif;opacity:.7}
 #artside .afr,#artside .amat{display:contents}
 body.framed #artside .afr,body.framed #artside .amat{display:block}
 .skin{display:none}
-body[data-skin=deck] #sk-deck,body[data-skin=wheel] #sk-wheel,body[data-skin=rec] #sk-rec,body[data-skin=juke] #sk-juke,body[data-skin=bit] #sk-bit,body[data-skin=pix] #sk-pix,body[data-skin=hifi] #sk-hifi,body[data-skin=car] #sk-car,body[data-skin=vert] #sk-vert,body[data-skin=wall] #sk-wall,body[data-skin=reel] #sk-reel,body[data-skin=cass] #sk-cass,body[data-skin=djtt] #sk-djtt,body[data-skin=djcd] #sk-djcd,body[data-skin=djtape] #sk-djtape,body[data-skin=djrec] #sk-djrec,body[data-skin=djbit] #sk-djbit,body[data-skin=djpix] #sk-djpix,body[data-skin=term] #sk-term,body[data-skin=termdj] #sk-termdj,body[data-skin=pc] #sk-pc,body[data-skin=djpc] #sk-djpc,body[data-skin=djpcr] #sk-djpcr,body[data-skin=studio] #sk-studio,body[data-skin=vintage] #sk-vintage,body[data-skin=field] #sk-field,body[data-skin=djstudio] #sk-djstudio,body[data-skin=djvintage] #sk-djvintage,body[data-skin=djfield] #sk-djfield,body[data-skin=amp] #sk-amp,body[data-skin=djamp] #sk-djamp,body[data-skin=gra] #sk-gra{display:flex}
+body[data-skin=deck] #sk-deck,body[data-skin=wheel] #sk-wheel,body[data-skin=rec] #sk-rec,body[data-skin=juke] #sk-juke,body[data-skin=bit] #sk-bit,body[data-skin=pix] #sk-pix,body[data-skin=hifi] #sk-hifi,body[data-skin=car] #sk-car,body[data-skin=vert] #sk-vert,body[data-skin=wall] #sk-wall,body[data-skin=reel] #sk-reel,body[data-skin=cass] #sk-cass,body[data-skin=djtt] #sk-djtt,body[data-skin=djcd] #sk-djcd,body[data-skin=djtape] #sk-djtape,body[data-skin=djrec] #sk-djrec,body[data-skin=djbit] #sk-djbit,body[data-skin=djpix] #sk-djpix,body[data-skin=term] #sk-term,body[data-skin=termdj] #sk-termdj,body[data-skin=pc] #sk-pc,body[data-skin=djpc] #sk-djpc,body[data-skin=djpcr] #sk-djpcr,body[data-skin=studio] #sk-studio,body[data-skin=vintage] #sk-vintage,body[data-skin=field] #sk-field,body[data-skin=djstudio] #sk-djstudio,body[data-skin=djvintage] #sk-djvintage,body[data-skin=djfield] #sk-djfield,body[data-skin=amp] #sk-amp,body[data-skin=djamp] #sk-djamp,body[data-skin=gra] #sk-gra,body[data-skin=troll] #sk-troll,body[data-skin=gbg] #sk-gbg{display:flex}
 /* ===== GRA: grey hi-fi with dot display ===== */
+/* ===== TROLLHÄTTAN + GÖTEBORG: two car dashboards, own designs ===== */
+body[data-skin=troll]{background:#050606}body[data-skin=gbg]{background:radial-gradient(ellipse at 50% 20%,#2a2622,#0d0b0a 78%)}
+.skin.cr{width:100%;height:100%;padding:60px 6px 8px;box-sizing:border-box;align-items:center;justify-content:center;font-weight:600}
+.cp{width:100%;max-width:calc(446*var(--u));box-sizing:border-box;padding:calc(15*var(--u));border-radius:8px;display:grid;gap:calc(14*var(--u))}
+.cp,.cl,.crr,.bscr>div{grid-template-columns:minmax(0,1fr)}.cl,.crr{display:grid;gap:calc(14*var(--u));min-width:0;align-content:center}
+.cb{border:0;min-width:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:6px;font-family:inherit;font-weight:600;color:var(--ct);background:var(--cu);box-shadow:var(--cs)}
+.cb:active,.cb.on{background:var(--cd);box-shadow:var(--csd)}.cb svg{width:28px;height:28px;fill:currentColor}
+.cb:focus-visible,.cr [role=slider]:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.c3,.c6{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}.c6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.cslide{overflow:hidden;white-space:pre;cursor:pointer}.cslide span{display:inline-block;will-change:transform}
+.skin.troll{--u:min(1.18px,calc((100dvh - 70px)/726));font-family:'Barlow Semi Condensed',Arial,sans-serif;color:#8dffb0;--ct:#8dffb0;--cu:linear-gradient(#33373b,#1d2022 45%,#121415);--cd:linear-gradient(#0c0e0d,#17201b);--cs:0 6px 8px rgba(0,0,0,.6),0 0 0 1.5px #000,inset 0 1.5px 0 rgba(255,255,255,.25),inset 0 -3px 3px rgba(0,0,0,.5);--csd:inset 0 5px 7px #000,0 0 0 1.5px #000,0 2px 0 rgba(255,255,255,.16),inset 0 -3px 0 #5dffa0}
+.troll .cb:active:not(.on){box-shadow:inset 0 5px 7px #000,0 0 0 1.5px #000}.troll .cb.on{color:#d9ffe6}
+.troll .cp{background:radial-gradient(110% 46% at 50% 26%,#23262a,rgba(35,38,42,0)),linear-gradient(#141618,#0a0b0c 60%,#101214);box-shadow:inset 0 2px 0 rgba(255,255,255,.14),inset 0 -5px 8px #000}
+.tdial{position:relative;width:min(100%,calc(344*var(--u)));aspect-ratio:1;container-type:inline-size;margin:0 auto;touch-action:none}.tdial>svg{width:100%;height:100%;display:block}
+.ttx{position:absolute;left:21%;right:21%;top:62.5%;text-align:center;display:grid}
+.ttx small{font-size:4.4cqw;line-height:1.2;font-weight:600}.ttx .cslide{font-weight:700;color:#d9ffe6;font-size:7cqw;line-height:1.2}
+.ttx .car{font-size:4.9cqw;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}.ttx .ctm{font-weight:700;color:#d9ffe6;font-size:5.4cqw;line-height:1.35;cursor:pointer}
+.tsm{display:flex;justify-content:space-evenly}.tsm svg{width:calc(152*var(--u));height:calc(121*var(--u));display:block}.tvol{touch-action:none;cursor:grab}
+.troll .c3 .cb,.troll .c6 .cb{height:calc(46*var(--u));font-size:17px}.troll .c6 .cb{font-weight:700;font-size:19px}
+.ttr{display:flex;align-items:center;gap:12px}.ttr>div{flex:1;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px}.ttr>div .cb{height:calc(68*var(--u));border-radius:8px}
+.tnb{flex:none;width:calc(82*var(--u));height:calc(82*var(--u));border:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 15px 'Barlow Semi Condensed',Arial,sans-serif;color:#8dffb0;cursor:pointer;background:radial-gradient(circle at 50% 20%,#3b4045,#1a1c1e 60%,#0b0c0d);box-shadow:0 9px 12px rgba(0,0,0,.65),0 0 0 3px #060707,0 0 0 5px #2c3033,inset 0 1.5px 0 rgba(255,255,255,.28)}.tnb svg{width:21px;height:21px;fill:currentColor}
+.tdim{transition:opacity .7s}body[data-skin=troll] .fab{transition:opacity .7s}
+.troll.night:not(.wake) .tdim{opacity:.06}body[data-skin=troll]:has(.troll.night:not(.wake)) .fab{opacity:.12}.troll.night .tnb{color:#5dffa0}
+.skin.gbg{--u:min(1.18px,calc((100dvh - 70px)/744));font-family:Rubik,Arial,sans-serif;color:#ffd9a0;--ct:#fff0d6;--cu:linear-gradient(#6d645b,#4f4841 45%,#38332e);--cd:linear-gradient(#1f1b18,#332d28);--cs:0 7px 8px rgba(0,0,0,.45),0 3px 0 #1d1a17,0 0 0 1.5px #14120f,inset 0 1.5px 0 rgba(255,255,255,.3);--csd:inset 0 5px 7px #000,0 0 0 1.5px #14120f,0 2px 0 rgba(255,255,255,.17)}
+.gbg .cp{gap:calc(13*var(--u));background:linear-gradient(#4a453f,#37332f 40%,#282522);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),inset 0 -5px 7px rgba(0,0,0,.6),0 16px 36px rgba(0,0,0,.6)}
+.bscr{border-radius:10px;padding:8px;background:linear-gradient(#1b1917,#2e2a26);box-shadow:0 10px 14px rgba(0,0,0,.5),inset 0 2px 5px #000,0 1.5px 0 rgba(255,255,255,.2)}
+.bscr>div{border-radius:5px;padding:calc(11*var(--u)) 14px calc(10*var(--u));display:grid;gap:calc(7*var(--u));color:#ffb84d;background:linear-gradient(166deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 30%,rgba(255,255,255,0) 30.5%),linear-gradient(#12100d,#1a1611);box-shadow:inset 0 10px 14px -4px #000}
+.bsc{display:block;width:100%;height:calc(84*var(--u));touch-action:none;cursor:pointer}
+.bti{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.bti>div:first-child{min-width:0;flex:1}.bti .cslide{font-size:calc(22*var(--u));line-height:1.25;color:#fff0d6}.bti .car{font-size:calc(15*var(--u));line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}.bti .ctm{font-size:calc(29*var(--u));line-height:1.25;font-weight:700;cursor:pointer}
+.blm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.blm>*{height:calc(32*var(--u));border:0;padding:0;border-radius:3px;display:flex;align-items:center;justify-content:center;font:600 12px Rubik,Arial,sans-serif;color:#8f8577;background:#0a0907;box-shadow:inset 0 1px 2px #000}.blm button{cursor:pointer}
+.blm .on{color:var(--lc);background:var(--lb);box-shadow:0 0 10px var(--lb)}.blm svg{height:80%;width:24px;fill:none}
+.bwood{height:calc(25*var(--u));margin:0 calc(-15*var(--u));display:flex;align-items:center;justify-content:flex-end;padding:0 20px;font-size:13px;letter-spacing:3px;color:#3a2207;background:repeating-linear-gradient(1deg,rgba(120,72,24,.20) 0 1px,rgba(120,72,24,0) 1px 4px,rgba(90,50,10,.12) 4px 5px,rgba(90,50,10,0) 5px 9px),linear-gradient(#e2bd8a,#cfa26a 45%,#a87a45);box-shadow:0 5px 7px rgba(0,0,0,.5),inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -2px 2px rgba(70,35,0,.5)}
+.bvs{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:3px}.bv{height:calc(72*var(--u));box-sizing:border-box;border-radius:7px;padding:calc(7*var(--u)) 8px;display:grid;gap:calc(3*var(--u));background:#0b0a09;box-shadow:inset 0 5px 8px #000,0 0 0 3px #1f1c19,0 2px 0 3px rgba(255,255,255,.17)}
+.bv i{border-radius:2px;background:linear-gradient(#57504a,#302b27 60%,#1b1815);box-shadow:0 2px 2px #000,inset 0 1px 0 rgba(255,255,255,.15)}.bv i.on{background:linear-gradient(#ffc56a,#ff8a1f 60%,#a84c05);box-shadow:0 0 9px rgba(255,138,31,.75)}
+.gbg .c3 .cb{height:calc(48*var(--u));font-size:15px;flex-direction:column;gap:5px}.gbg .c3 .cb::before{content:'';width:30px;height:4px;border-radius:2px;background:#1c1916}.gbg .c3 .cb.on::before{background:#ffb84d}
+.gbg .c6 .cb{height:calc(46*var(--u));font-size:18px;font-weight:700}.gbg .c6 .cb.on{color:#ffb84d}
+.bk{display:flex;align-items:center;gap:16px}.bkv{text-align:center;font-size:14px}
+.knob.bvol{width:calc(128*var(--u));height:calc(128*var(--u));background:none;box-shadow:none}.bvol svg{width:100%;height:100%;display:block;pointer-events:none}.knob.bvol i{inset:0;transform:none}.knob.bvol i::after{display:none}.bvol .gptr{transform:rotate(var(--rot,0deg))}
+.blv{flex:1;display:grid;gap:calc(3*var(--u));min-width:0}.blv label{display:grid;font-size:14px}
+.blv input,.tone input{width:100%;height:calc(27*var(--u,1px));margin:0;accent-color:#ff8a1f}.tone{display:grid;gap:4px;margin:0 0 14px;font-size:15px}.tone div{display:flex;justify-content:space-between}.tone input{height:36px;accent-color:var(--accent)}
+.btr{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:9px;padding-bottom:4px}.btr .cb{height:calc(58*var(--u));border-radius:8px}
+@media (orientation:landscape) and (min-width:640px){
+  .skin.troll{--u:min(1.5px,calc((100dvh - 74px)/384),calc((100vw - 60px)/860))}.skin.gbg{--u:min(1.5px,calc((100dvh - 74px)/404),calc((100vw - 60px)/860))}
+  .skin.cr .cp{max-width:calc(860*var(--u));grid-template-columns:1fr 1.12fr;gap:calc(26*var(--u))}.gbg .bwood{margin:0 calc(-13*var(--u)) 0 calc(-15*var(--u))}}
+/* station order */
+.rdrag{flex:none;width:40px;height:52px;margin-left:-6px;border:0;background:none;color:#c9ccd4;font:600 14px system-ui;display:flex;align-items:center;justify-content:center;gap:7px;cursor:grab;touch-action:none}
+.rdrag i{width:12px;height:10px;background:linear-gradient(#7d828c 0 2px,transparent 2px 4px,#7d828c 4px 6px,transparent 6px 8px,#7d828c 8px 10px)}
+.rrow.drag{position:relative;z-index:2;background:#2b2e35;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.6)}.rrow.drag .rdrag{cursor:grabbing}
+#rFavs{margin-bottom:12px}
 body[data-skin=gra]{background:radial-gradient(ellipse at 50% 25%,#2b2c28,#0c0c0a 78%)}
 .skin.gra{--u:min(1.16px,calc((100dvh - 74px)/760));width:100%;height:100%;padding:60px 6px 10px;box-sizing:border-box;align-items:center;justify-content:center;font-family:Archivo,Arial,sans-serif;color:#f4f3ec}
 .gp{width:100%;max-width:calc(452*var(--u));box-sizing:border-box;padding:calc(17*var(--u)) calc(17*var(--u)) calc(19*var(--u));border-radius:4px;display:grid;gap:calc(17*var(--u));background:radial-gradient(120% 60% at 50% 0%,#7a7b74,rgba(122,123,116,0)),linear-gradient(#686963,#5b5c56 45%,#484944);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 2px 0 1px rgba(255,255,255,.14),inset -2px 0 2px rgba(0,0,0,.35),inset 0 -4px 4px rgba(0,0,0,.45),0 18px 40px rgba(0,0,0,.6)}
@@ -2067,6 +2116,27 @@ body[data-skin=djpcr]{background:radial-gradient(ellipse at 50% 35%,#3d3832,#171
     <div class="gtr"><button class="gk" data-act="prev" data-ico="prev" aria-label="Previous"></button><button class="gk" data-act="toggle" data-bind="ppicon" aria-label="Play or pause"></button><button class="gk" data-act="stop" data-ico="stop" aria-label="Stop"></button><button class="gk" data-act="next" data-ico="next" aria-label="Next"></button></div>
     <div class="gknobs"><div class="gvw"><div class="knob gvol" title="Volume - turn. Tap: play / pause"><i><svg viewBox="-95 -92 190 184" aria-hidden="true"><defs><radialGradient id="gks"><stop offset=".55" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><linearGradient id="gkr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3a49c"/><stop offset=".25" stop-color="#5c5d57"/><stop offset="1" stop-color="#121310"/></linearGradient><linearGradient id="gke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d8e87"/><stop offset=".5" stop-color="#3b3c38"/><stop offset="1" stop-color="#191a17"/></linearGradient><radialGradient id="gkf" cx=".5" cy=".95" r=".95"><stop offset="0" stop-color="#5a5b55"/><stop offset=".6" stop-color="#40413c"/><stop offset="1" stop-color="#2b2c28"/></radialGradient><linearGradient id="gre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a86"/><stop offset=".45" stop-color="#b3261a"/><stop offset="1" stop-color="#560c07"/></linearGradient><radialGradient id="grf" cx=".5" cy=".95" r=".95"><stop offset="0" stop-color="#e2473a"/><stop offset=".6" stop-color="#bf2a1e"/><stop offset="1" stop-color="#8c1810"/></radialGradient></defs><g stroke="#f4f3ec" stroke-width="1.6"><path d="M0 -88V-80" transform="rotate(-135)"/><path d="M0 -88V-80" transform="rotate(-121.5)"/><path d="M0 -88V-80" transform="rotate(-108)"/><path d="M0 -88V-80" transform="rotate(-94.5)"/><path d="M0 -88V-80" transform="rotate(-81)"/><path d="M0 -88V-80" transform="rotate(-67.5)"/><path d="M0 -88V-80" transform="rotate(-54)"/><path d="M0 -88V-80" transform="rotate(-40.5)"/><path d="M0 -88V-80" transform="rotate(-27)"/><path d="M0 -88V-80" transform="rotate(-13.5)"/><path d="M0 -88V-80" transform="rotate(0)"/><path d="M0 -88V-80" transform="rotate(13.5)"/><path d="M0 -88V-80" transform="rotate(27)"/><path d="M0 -88V-80" transform="rotate(40.5)"/><path d="M0 -88V-80" transform="rotate(54)"/><path d="M0 -88V-80" transform="rotate(67.5)"/><path d="M0 -88V-80" transform="rotate(81)"/><path d="M0 -88V-80" transform="rotate(94.5)"/><path d="M0 -88V-80" transform="rotate(108)"/><path d="M0 -88V-80" transform="rotate(121.5)"/><path d="M0 -88V-80" transform="rotate(135)"/></g><ellipse cy="17" rx="82" ry="74" fill="url(#gks)"/><circle r="71" fill="#1b1c19"/><circle r="70" fill="url(#gkr)"/><circle r="66.5" fill="none" stroke="#0e0f0d" stroke-opacity=".55" stroke-width="6" stroke-dasharray="1.6 2.6"/><circle r="60" fill="url(#gke)"/><circle r="56.5" fill="url(#gkf)"/><g class="gptr"><path d="M0 -53V-31" stroke="#0e0f0d" stroke-width="6.5" stroke-linecap="round"/><path d="M0 -52V-32" stroke="#f4f3ec" stroke-width="3.6" stroke-linecap="round"/></g></svg></i></div>Volume</div><div class="gtone"><div><div class="gkn" data-gk="b" role="slider" tabindex="0" aria-label="Bass" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" title="Bass - turn. Double-tap: back to the middle"><svg viewBox="-31 -29 62 62" aria-hidden="true"><ellipse cy="7" rx="29" ry="25" fill="url(#gks)"/><circle r="23.5" fill="#1b1c19"/><circle r="22.8" fill="url(#gkr)"/><circle r="18.5" fill="url(#gke)"/><circle r="17" fill="url(#gkf)"/><g class="gptr"><path d="M0 -15V-6" stroke="#0e0f0d" stroke-width="4.4" stroke-linecap="round"/><path d="M0 -14.5V-6.5" stroke="#f4f3ec" stroke-width="2.4" stroke-linecap="round"/></g></svg></div>Bass</div><div><div class="gkn" data-gk="t" role="slider" tabindex="0" aria-label="Treble" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" title="Treble - turn. Double-tap: back to the middle"><svg viewBox="-31 -29 62 62" aria-hidden="true"><ellipse cy="7" rx="29" ry="25" fill="url(#gks)"/><circle r="23.5" fill="#1b1c19"/><circle r="22.8" fill="url(#gkr)"/><circle r="18.5" fill="url(#gke)"/><circle r="17" fill="url(#gkf)"/><g class="gptr"><path d="M0 -15V-6" stroke="#0e0f0d" stroke-width="4.4" stroke-linecap="round"/><path d="M0 -14.5V-6.5" stroke="#f4f3ec" stroke-width="2.4" stroke-linecap="round"/></g></svg></div>Treble</div><div><div class="gkn" data-gk="bal" role="slider" tabindex="0" aria-label="Balance" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" title="Balance - turn. Double-tap: back to the middle"><svg viewBox="-31 -29 62 62" aria-hidden="true"><ellipse cy="7" rx="29" ry="25" fill="url(#gks)"/><circle r="23.5" fill="#1b1c19"/><circle r="22.8" fill="url(#gkr)"/><circle r="18.5" fill="url(#gre)"/><circle r="17" fill="url(#grf)"/><g class="gptr"><path d="M0 -15V-6" stroke="#0e0f0d" stroke-width="4.4" stroke-linecap="round"/><path d="M0 -14.5V-6.5" stroke="#f4f3ec" stroke-width="2.4" stroke-linecap="round"/></g></svg></div>Balance</div></div></div>
   </div></div></div>
+  <div id="sk-troll" class="skin cr troll"><div class="cp"><div class="cl">
+    <div class="tdial" title="Tap the scale to jump in the song"><svg viewBox="-179 -179 358 358" aria-hidden="true"><defs><linearGradient id="ttrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6267"/><stop offset=".3" stop-color="#2a2d30"/><stop offset="1" stop-color="#08090a"/></linearGradient><radialGradient id="tface" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#17211b"/><stop offset=".7" stop-color="#0b0f0d"/><stop offset="1" stop-color="#040505"/></radialGradient><radialGradient id="thub" cx=".5" cy=".25" r=".9"><stop offset="0" stop-color="#4a4f53"/><stop offset=".6" stop-color="#1b1d1f"/><stop offset="1" stop-color="#08090a"/></radialGradient><filter id="tgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><ellipse cy="10" rx="172" ry="168" fill="#000" fill-opacity=".6"/><circle r="170" fill="url(#ttrim)"/><circle r="160" fill="#030404"/><circle r="156" fill="url(#tface)"/><g id="tSc" filter="url(#tgl)"></g>
+      <g id="tNd" transform="rotate(-110)"><path d="M-3.2 30L-1.4 -138H1.4L3.2 30Z" fill="#000" fill-opacity=".55" transform="translate(4 5)"/><path d="M-3.2 30L-1.4 -138H1.4L3.2 30Z" fill="#f3fff7"/></g><ellipse cy="5" rx="28" ry="27" fill="#000" fill-opacity=".6"/><circle r="25" fill="url(#thub)"/><path d="M-128 -84A153 153 0 0 1 128 -84A190 190 0 0 0 -128 -84Z" fill="#fff" fill-opacity=".06"/></svg>
+      <div class="ttx"><small id="tUn">minutes</small><div class="cslide" data-act="list" title="Tap: song list"><span></span></div><div class="car" data-act="list"></div><div class="ctm"></div></div></div>
+  </div><div class="crr">
+    <div class="tsm tdim"><svg class="" viewBox="-84 -76 168 134" aria-hidden="true"><path d="M-80 30A80 80 0 0 1 80 30L72 34H-72Z" fill="url(#ttrim)"/><path d="M-73 28A73 73 0 0 1 73 28Z" fill="url(#tface)" stroke="#000" stroke-width="2"/><path d="M39.4 -33.2A67 67 0 0 1 67 21" fill="none" stroke="#ff8a3c" stroke-width="5"/><g stroke="#8dffb0"><path d="M0 -62V-53" stroke-width="2" transform="translate(0 21) rotate(-90)"/><path d="M0 -62V-53" stroke-width="2" transform="translate(0 21) rotate(-72)"/><path d="M0 -62V-53" stroke-width="2" transform="translate(0 21) rotate(-54)"/><path d="M0 -62V-53" stroke-width="2" transform="translate(0 21) rotate(-36)"/><path d="M0 -62V-53" stroke-width="2" transform="translate(0 21) rotate(-18)"/><path d="M0 -62V-53" stroke-width="2" transform="translate(0 21) rotate(0)"/><path d="M0 -62V-53" stroke-width="2" transform="translate(0 21) rotate(18)"/><path d="M0 -62V-53" stroke-width="2" transform="translate(0 21) rotate(36)"/><path d="M0 -62V-53" stroke-width="2" transform="translate(0 21) rotate(54)"/><path d="M0 -62V-53" stroke-width="2" transform="translate(0 21) rotate(72)"/><path d="M0 -62V-53" stroke-width="2" transform="translate(0 21) rotate(90)"/></g><text y="53" font-size="18" fill="#b9ffd0" text-anchor="middle">Beat</text><g id="tBt" transform="translate(0 21) rotate(-90)"><path d="M-2.4 0L-1 -56H1L2.4 0Z" fill="#f3fff7"/></g><circle cy="21" r="11" fill="url(#thub)"/></svg><svg class="tvol" viewBox="-84 -76 168 134" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100"><path d="M-80 30A80 80 0 0 1 80 30L72 34H-72Z" fill="url(#ttrim)"/><path d="M-73 28A73 73 0 0 1 73 28Z" fill="url(#tface)" stroke="#000" stroke-width="2"/><g stroke="#8dffb0"><path d="M0 -62V-53" stroke-width="2" transform="translate(0 21) rotate(-90)"/><path d="M0 -62V-53" stroke-width="2" transform="translate(0 21) rotate(-72)"/><path d="M0 -62V-53" stroke-width="2" transform="translate(0 21) rotate(-54)"/><path d="M0 -62V-53" stroke-width="2" transform="translate(0 21) rotate(-36)"/><path d="M0 -62V-53" stroke-width="2" transform="translate(0 21) rotate(-18)"/><path d="M0 -62V-53" stroke-width="2" transform="translate(0 21) rotate(0)"/><path d="M0 -62V-53" stroke-width="2" transform="translate(0 21) rotate(18)"/><path d="M0 -62V-53" stroke-width="2" transform="translate(0 21) rotate(36)"/><path d="M0 -62V-53" stroke-width="2" transform="translate(0 21) rotate(54)"/><path d="M0 -62V-53" stroke-width="2" transform="translate(0 21) rotate(72)"/><path d="M0 -62V-53" stroke-width="2" transform="translate(0 21) rotate(90)"/></g><text y="53" font-size="18" fill="#b9ffd0" text-anchor="middle">Volume</text><g id="tVo" transform="translate(0 21) rotate(-90)"><path d="M-2.4 0L-1 -56H1L2.4 0Z" fill="#f3fff7"/></g><circle cy="21" r="11" fill="url(#thub)"/></svg></div>
+    <div class="c3 tdim"><button class="cb" data-act="gsrc" data-k="spotify">Spotify</button><button class="cb" data-act="gsrc" data-k="radio">Radio</button><button class="cb" data-act="gsrc" data-k="files">Files</button></div><div class="c6 tdim"><button class="cb" data-act="gpre" data-n="0">1</button><button class="cb" data-act="gpre" data-n="1">2</button><button class="cb" data-act="gpre" data-n="2">3</button><button class="cb" data-act="gpre" data-n="3">4</button><button class="cb" data-act="gpre" data-n="4">5</button><button class="cb" data-act="gpre" data-n="5">6</button></div>
+    <div class="ttr"><div class="tdim"><button class="cb" data-act="prev" data-ico="prev" aria-label="Previous"></button><button class="cb" data-act="toggle" data-bind="ppicon" aria-label="Play or pause"></button><button class="cb" data-act="next" data-ico="next" aria-label="Next"></button></div><button class="tnb" data-act="tnight" aria-label="Night mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>Night</button></div>
+  </div></div></div>
+  <div id="sk-gbg" class="skin cr gbg"><div class="cp"><div class="cl">
+    <div class="bscr"><div><svg class="bsc" viewBox="0 12 308 76" aria-hidden="true"><g id="bSc" fill="#ffb84d"></g><rect x="8" y="58" width="292" height="16" fill="#060504"/><rect id="bBd" x="8" y="60" width="0" height="12" fill="#ff8a1f"/><g id="bNd" transform="translate(8 0)"><rect x=".5" y="29" width="5" height="57" fill="#000" fill-opacity=".6"/><rect x="-2.5" y="26" width="5" height="60" fill="#fff3dc"/></g></svg>
+      <div class="bti"><div><div class="cslide" data-act="list" title="Tap: song list"><span></span></div><div class="car" data-act="list"></div></div><div class="ctm" data-act="remain" data-bind="time" title="Tap: elapsed / remaining">0:00</div></div>
+      <div class="blm"><div id="bBelt" style="--lc:#fff;--lb:#d3281c" title="Nothing playing"><svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="5" r="3" fill="currentColor"/><path d="M6 24v-7a6 6 0 0 1 12 0v7M7.5 13L17 24"/></svg></div><div id="bPlay" style="--lc:#07210c;--lb:#6fdc7c">PLAY</div><div id="bLive" style="--lc:#2a1700;--lb:#ffb84d">LIVE</div><button data-act="shuf" style="--lc:#fff;--lb:#3a6fd0" title="Shuffle">MIX</button><button data-act="rep" data-reptext="AGAIN" style="--lc:#fff;--lb:#3a6fd0" title="Repeat">AGAIN</button></div></div></div>
+    <div class="bwood">GÖTEBORG</div>
+    <div class="bvs" aria-hidden="true"><div class="bv"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bv"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  </div><div class="crr">
+    <div class="c3"><button class="cb" data-act="gsrc" data-k="spotify">Spotify</button><button class="cb" data-act="gsrc" data-k="radio">Radio</button><button class="cb" data-act="gsrc" data-k="files">Files</button></div><div class="c6"><button class="cb" data-act="gpre" data-n="0">1</button><button class="cb" data-act="gpre" data-n="1">2</button><button class="cb" data-act="gpre" data-n="2">3</button><button class="cb" data-act="gpre" data-n="3">4</button><button class="cb" data-act="gpre" data-n="4">5</button><button class="cb" data-act="gpre" data-n="5">6</button></div>
+    <div class="bk"><div class="bkv"><div class="knob bvol" title="Volume - turn. Tap: play / pause"><i><svg viewBox="-68 -68 136 136" aria-hidden="true"><defs><linearGradient id="bk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b8278"/><stop offset=".3" stop-color="#4b453f"/><stop offset="1" stop-color="#12100e"/></linearGradient><linearGradient id="bk2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d564e"/><stop offset=".5" stop-color="#3a3530"/><stop offset="1" stop-color="#1c1916"/></linearGradient></defs><g stroke="#ffb84d" stroke-width="3"><path d="M0 -65V-58" transform="rotate(-135)"/><path d="M0 -65V-58" transform="rotate(-108)"/><path d="M0 -65V-58" transform="rotate(-81)"/><path d="M0 -65V-58" transform="rotate(-54)"/><path d="M0 -65V-58" transform="rotate(-27)"/><path d="M0 -65V-58" transform="rotate(0)"/><path d="M0 -65V-58" transform="rotate(27)"/><path d="M0 -65V-58" transform="rotate(54)"/><path d="M0 -65V-58" transform="rotate(81)"/><path d="M0 -65V-58" transform="rotate(108)"/><path d="M0 -65V-58" transform="rotate(135)"/></g><ellipse cy="8" rx="55" ry="53" fill="#000" fill-opacity=".5"/><circle r="53" fill="#0c0b0a"/><circle r="51.5" fill="url(#bk1)"/><circle r="45" fill="#2a2622"/><g class="gptr"><rect x="-10" y="-43" width="26" height="96" rx="6" fill="#0c0b0a" fill-opacity=".7"/><rect x="-13" y="-48" width="26" height="96" rx="6" fill="url(#bk2)"/><rect x="-2.5" y="-44" width="5" height="26" rx="2" fill="#ff8a1f"/></g></svg></i></div>Volume</div>
+      <div class="blv"><label>Bass<input type="range" min="-10" max="10" data-gl="b"></label><label>Treble<input type="range" min="-10" max="10" data-gl="t"></label><label>Balance<input type="range" min="-10" max="10" data-gl="bal"></label></div></div>
+    <div class="btr"><button class="cb" data-act="prev" data-ico="prev" aria-label="Previous"></button><button class="cb" data-act="toggle" data-bind="ppicon" aria-label="Play or pause"></button><button class="cb" data-act="next" data-ico="next" aria-label="Next"></button></div>
+  </div></div></div>
   <div id="sk-vintage" class="skin pro">
     <div class="vpbox"><i class="vplid"></i><div class="vp"><i class="cheek l"></i><div class="vpface"><i class="scr tl"></i><i class="scr tr"></i><i class="scr bl"></i><i class="scr br"></i>
       <div class="vptop"><span class="vplamp"></span><b>RETROSPIN</b><span>VINTAGE PRO · MODEL 2</span><button class="palchip" data-act="pal" data-skin="vintage" title="Change wood + panel"></button></div>
@@ -2128,7 +2198,7 @@ body[data-skin=djpcr]{background:radial-gradient(ellipse at 50% 35%,#3d3832,#171
 'use strict';
 /* ===== CONFIG: paste your Spotify app's Client ID here (it is not a secret) ===== */
 const CLIENT_ID='a9a55538c1224a299e734cee7f424c0c';
-const VERSION='2.6.0';
+const VERSION='2.7.0';
 
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -2582,6 +2652,8 @@ const SKINS={
   field:{name:'Field Recorder',desc:'portable reel recorder with round level meter'},
   gra:{name:'GRÅ',desc:'grey hi-fi with dot display, station keys and real bass / treble / balance'},
   hifi:{name:'Hi-Fi',desc:'amp with VU meters + CD player'},
+  troll:{name:'Trollhättan',desc:'dark car cockpit with green dials and a night button'},
+  gbg:{name:'Göteborg',desc:'solid car dashboard - amber light, wood and glowing air vents'},
   car:{name:'Car stereo',desc:'head unit with presets + dolphins'},
   term:{name:'Terminal',desc:'CRT terminal with commands'},
   termdj:{name:'Terminal DJ',desc:'split-screen decks in text'},
@@ -3800,7 +3872,7 @@ function rEl(kind){
 function eqApply(){
   if(!R.eq)return;const t=R.ctx.currentTime,on=EQ.on,v=EQ.v;
   /* make room for the biggest boost so presets don't clip; PREAMP still adds on top */
-  const tn=S.skin==='gra'?[GRA.b,GRA.t]:[0,0],room=(on?-Math.max(0,...v.slice(1)):0)-Math.max(0,...tn);
+  const tn=['gra','troll','gbg'].includes(S.skin)?[GRA.b,GRA.t]:[0,0],room=(on?-Math.max(0,...v.slice(1)):0)-Math.max(0,...tn);
   R.eq.T.forEach((f,i)=>f.gain.setTargetAtTime(tn[i],t,.03));
   R.eq.pre.gain.setTargetAtTime(Math.pow(10,((on?v[0]:0)+room)/20),t,.03);
   R.eq.F.forEach((f,i)=>f.gain.setTargetAtTime(on?v[i+1]:0,t,.03));
@@ -3894,7 +3966,7 @@ async function rSearch(q){
     bucket.push(s)}
   return{list:out.concat(loose),http};
 }
-function rRow(s,i,k){const f=rIsFav(s);return`<div class="rrow" data-k="${k}" data-ri="${i}" data-u="${esc(rUri(s))}"><button class="rgo"><b>${esc(s.name)}</b><small>${esc([RCC[s.cc]||s.cc,s.nog?'no genre listed':s.tags.split(',').slice(0,4).join(', ')].filter(Boolean).join(' · '))}</small></button><span class="rq${s.ll?' ll':''}">${esc(rQual(s))}</span><button class="rfav${f?' on':''}" aria-label="${f?'Remove from':'Add to'} radio playlist">${f?'★':'☆'}</button></div>`}
+function rRow(s,i,k){const f=rIsFav(s);return`<div class="rrow" data-k="${k}" data-ri="${i}" data-u="${esc(rUri(s))}">${k==='f'?`<button class="rdrag" aria-label="Move ${esc(s.name)}, place ${i+1}. Drag, or use the arrow keys">${i+1}<i></i></button>`:''}<button class="rgo"><b>${esc(s.name)}</b><small>${esc([RCC[s.cc]||s.cc,s.nog?'no genre listed':s.tags.split(',').slice(0,4).join(', ')].filter(Boolean).join(' · '))}</small></button><span class="rq${s.ll?' ll':''}">${esc(rQual(s))}</span><button class="rfav${f?' on':''}" aria-label="${f?'Remove from':'Add to'} radio playlist">${f?'★':'☆'}</button></div>`}
 function rMark(){document.querySelectorAll('#modal .rrow').forEach(r=>r.classList.toggle('cur',R.on&&R.want&&r.dataset.u===rUri(R.st)));
   const e=document.querySelector('#rNow');if(e)e.textContent=!R.on||!R.want?'Tap a station to listen, ☆ to put it in your playlist.':!R.t0?`Connecting to ${R.st.name}…`:`Playing ${R.st.name}${R.song?': '+R.song:''} · ${R.mode==='eq'?'real EQ works':'EQ is look only on this one'}`}
 function openRadio(){
@@ -3905,7 +3977,7 @@ function openRadio(){
     <div class="rchips">${RGEN.map(g=>`<button data-g="${g}">${g}</button>`).join('')}</div>
     <button class="opt primary" id="rGo" style="justify-content:center">Search</button>
     <p class="note" id="rNow" aria-live="polite"></p><div id="rRes"></div>
-    <div class="lbl">Your radio playlist</div><div id="rFavs"></div>
+    <div class="lbl">Your radio playlist</div><p class="note">Drag ≡ to change the order. The first six are on buttons 1-6 in GRÅ, Trollhättan and Göteborg. You can also hold one of those buttons to store the station that plays.</p><div id="rFavs"></div>
     <button class="opt" id="rFile">Add station files<span>.pls / .m3u</span></button>
     <button class="opt" id="rUrl">Add a stream link<span>›</span></button>
     <button class="opt" id="rExp">Save playlist as a file<span>.m3u</span></button>
@@ -3922,9 +3994,10 @@ function openRadio(){
       catch(e){if(n===sn&&$m('#rRes'))show('Couldn’t reach the station directory - check your connection and try again.')}};
     $m('#rGo').onclick=run;['#rName','#rTag'].forEach(s=>$m(s).onkeydown=e=>{if(e.key==='Enter'){e.target.blur();run()}});$m('#rQ').onchange=$m('#rCc').onchange=run;
     m.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const t=$m('#rTag');t.value=t.value.trim().toLowerCase()===b.dataset.g?'':b.dataset.g;run()});
-    m.querySelector('.sheet').addEventListener('click',e=>{const r=e.target.closest('.rrow');if(!r)return;const s=(r.dataset.k==='f'?R.favs:R.res)[+r.dataset.ri];if(!s)return;
+    m.querySelector('.sheet').addEventListener('click',e=>{const r=e.target.closest('.rrow');if(!r||e.target.closest('.rdrag'))return;const s=(r.dataset.k==='f'?R.favs:R.res)[+r.dataset.ri];if(!s)return;
       if(e.target.closest('.rfav')){rToggleFav(s);favs();const y=m.querySelector('.sheet').scrollTop;if(R.res.length)show(`${R.res.length} station${R.res.length===1?'':'s'}`);m.querySelector('.sheet').scrollTop=y}
       else if(R.on&&R.want&&R.st.url===s.url)radioHalt();else radioPlay(s)});
+    rSortable($m('#rFavs'),m.querySelector('.sheet'),favs);
     $m('#rFile').onclick=()=>{const i=document.createElement('input');i.type='file';i.multiple=true;i.onchange=async()=>{let n=0;for(const f of i.files){if(f.size>5e5)continue;n+=rImport(await f.text(),f.name.replace(/\.\w+$/,''))}toast(n?`Added ${n} station${n>1?'s':''}`:'No new stations found in that file');favs()};i.click()};
     $m('#rUrl').onclick=()=>{const u=prompt('Stream link (https://…)');if(!u)return;const v=u.trim();if(/\.(pls|m3u)(\?|$)/i.test(v))return toast('That’s a station file - download it, then use “Add station files”');toast(rImport(v,prompt('Name for this station')||'')?'Station added':'That isn’t a new stream link');favs()};
     $m('#rExp').onclick=()=>{const t='#EXTM3U\n'+R.favs.map(s=>`#EXTINF:-1,${s.name}\n${s.url}`).join('\n')+'\n',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'audio/x-mpegurl'}));a.download='retrospin-radio.m3u';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
@@ -3932,6 +4005,21 @@ function openRadio(){
     if($m('#rBack'))$m('#rBack').onclick=()=>{closeSheet();loadSource('auto')};
     chips();favs();if(R.res.length)show();
   });
+}
+/* drag a station up or down by its handle */
+function rSortable(box,sheet,redraw){
+  let row=null,id=null,y0=0,cy=0,raf=0;
+  const save=f=>{const L=[...box.querySelectorAll('.rrow')].map(r=>R.favs[+r.dataset.ri]);if(L.some((s,i)=>s!==R.favs[i])){R.favs=L;rSaveFavs()}redraw();f&&box.querySelectorAll('.rdrag')[f.i]?.focus()};
+  const place=()=>{const top=()=>row.offsetTop-sheet.scrollTop;let d=cy-y0;
+    for(;;){const n=row.nextElementSibling,p=row.previousElementSibling;
+      if(n&&d>n.offsetHeight/2+4){const b=top();box.insertBefore(n,row);y0+=top()-b}else if(p&&d<-p.offsetHeight/2-4){const b=top();box.insertBefore(p,row.nextSibling);y0+=top()-b}else break;d=cy-y0}
+    row.style.transform=`translateY(${d}px)`};
+  const tick=()=>{if(!row)return;const r=sheet.getBoundingClientRect(),b=sheet.scrollTop,v=cy<r.top+60?-7:cy>r.bottom-60?7:0;if(v){sheet.scrollTop+=v;y0-=sheet.scrollTop-b;if(sheet.scrollTop!==b)place()}raf=requestAnimationFrame(tick)};
+  box.addEventListener('pointerdown',e=>{const h=e.target.closest('.rdrag');if(!h||row)return;row=h.closest('.rrow');id=e.pointerId;y0=cy=e.clientY;try{h.setPointerCapture(id)}catch{}row.classList.add('drag');raf=requestAnimationFrame(tick)});
+  box.addEventListener('pointermove',e=>{if(!row||e.pointerId!==id)return;cy=e.clientY;place()});
+  const end=e=>{if(!row||e.pointerId!==id)return;cancelAnimationFrame(raf);row.classList.remove('drag');row.style.transform='';row=null;save()};
+  box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
+  box.addEventListener('keydown',e=>{const h=e.target.closest('.rdrag'),d={ArrowUp:-1,ArrowDown:1}[e.key];if(!h||!d)return;e.preventDefault();e.stopPropagation();const r=h.closest('.rrow'),o=d<0?r.previousElementSibling:r.nextElementSibling;if(!o)return;d<0?box.insertBefore(r,o):box.insertBefore(o,r);save({i:[...box.children].indexOf(r)})});
 }
 /* station files: .pls, .m3u or plain links, one per line */
 function rImport(txt,fallback){
@@ -4405,7 +4493,10 @@ function graMsg(t){GRA.msg=t;GRA.until=performance.now()+1500}
 function graSet(k,v){v=Math.max(-10,Math.min(10,v));if(k==='bal')AMP.bal=Math.round(v)*10;else{GRA[k]=Math.round(v);LS.set(k==='b'?'gbass':'gtreb',GRA[k])}
   graMsg(graTxt(k,graVal(k)));eqApply();graKnobs()}
 function graWarn(){if(GRA.warned)return;const t=!R.on?'Spotify doesn’t let other apps change its sound - these knobs work on radio and your own files':R.mode==='plain'?(R.useEq?'This station doesn’t let web apps change its sound':'Real EQ is off - turn it on under Radio'):'';if(t){GRA.warned=true;toast(t)}}
-function graKnobs(){document.querySelectorAll('.gkn').forEach(e=>{const v=graVal(e.dataset.gk);e.style.setProperty('--rot',v*13.5+'deg');e.setAttribute('aria-valuenow',v)})}
+function graKnobs(){document.querySelectorAll('.gkn').forEach(e=>{const v=graVal(e.dataset.gk);e.style.setProperty('--rot',v*13.5+'deg');e.setAttribute('aria-valuenow',v)});
+  document.querySelectorAll('[data-gl]').forEach(e=>{e.value=graVal(e.dataset.gl)});document.querySelectorAll('[data-gv]').forEach(e=>{const v=graVal(e.dataset.gv);e.textContent=e.dataset.gv==='bal'?(v?(v<0?'L ':'R ')+Math.abs(v):'middle'):(v>0?'+':'')+v})}
+document.addEventListener('input',e=>{const k=e.target.dataset?.gl;if(k)graSet(k,+e.target.value)});
+document.addEventListener('change',e=>{if(e.target.dataset?.gl)graWarn()});
 (function(){
   let el=null,id=null,last=0,v=0,tapT=0,moved=0;
   const ang=e=>{const r=el.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))};
@@ -4417,22 +4508,98 @@ function graKnobs(){document.querySelectorAll('.gkn').forEach(e=>{const v=graVal
   document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
   document.addEventListener('keydown',e=>{const k=e.target.closest?.('.gkn');if(!k)return;const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();e.stopPropagation();graSet(k.dataset.gk,graVal(k.dataset.gk)+d);graWarn()},true);
 })();
-function drawGra(root,t,dt){
-  const p=S.pb,tr=p?.item,on=!!p?.is_playing,src=graSrc(),now=performance.now(),vol=p?.device?.volume_percent;
-  const tx=(id,v)=>{const e=$(id);if(e.textContent!==v)e.textContent=v};
+/* what GRÅ and the two cars share: volume read-out, lit source and station buttons, level */
+function graTick(root,src,p){const vol=p?.device?.volume_percent;
   if(vol!=null&&GRA.vol!=null&&vol!==GRA.vol)graMsg('VOLUME '+vol);if(vol!=null)GRA.vol=vol;
-  if(GRA.pal!==getPal('gra')||!GRA.init){GRA.init=true;GRA.pal=getPal('gra');graKnobs();root.querySelectorAll('[data-act=glamp]').forEach(b=>b.classList.toggle('on',b.dataset.k===GRA.pal))}
   if(R.on&&!R.st.file&&GRA.last!==R.st.id){GRA.last=R.st.id;LS.set('glast',R.st.id)}
+  const L=R.on?rList():null,ci=L?L.findIndex(f=>f.id===R.st.id):SRC.pls.findIndex(x=>x.uri===p?.context?.uri),key=src+ci;
+  if(root._gk!==key){root._gk=key;root.querySelectorAll('[data-act=gsrc]').forEach(b=>b.classList.toggle('on',b.dataset.k===src));root.querySelectorAll('[data-act=gpre]').forEach((b,i)=>b.classList.toggle('on',i===ci))}
+}
+function graLv(i,t,on){const v=(AU.an?Math.max(0,Math.min(1,(20*Math.log10(AU.rms+1e-5)+38)/38+(i?-.02:.02))):proLv(i*3+1,t,on))*(1-Math.max(0,(i?-1:1)*AMP.bal/100)*(R.mode==='eq'&&R.on?1:0));return GRA.lv[i]+=(v-GRA.lv[i])*(v>GRA.lv[i]?.5:.14)}
+/* hold a station button: the station that plays moves there (they swap places) */
+function graStore(n){const s=R.st,L=R.favs,i=L.findIndex(f=>f.id===s.id||f.url===s.url);if(i===n)return toast(`${s.name} is already on button ${n+1}`);
+  if(i>=0){n=Math.min(n,L.length-1);[L[i],L[n]]=[L[n],L[i]]}else if(n<L.length){const o=L[n];L[n]=s;L.push(o)}else{L.push(s);n=L.length-1}
+  rSaveFavs();toast(`${s.name} is now on button ${n+1}`)}
+(function(){let tm=0,held=false,x=0,y=0;const off=()=>clearTimeout(tm);
+  document.addEventListener('pointerdown',e=>{held=false;off();const b=e.target.closest('[data-act=gpre]');if(!b||graSrc()!=='radio')return;x=e.clientX;y=e.clientY;tm=setTimeout(()=>{held=true;try{navigator.vibrate?.(30)}catch{}graStore(+b.dataset.n)},650)});
+  document.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>12)off()});document.addEventListener('pointerup',off);document.addEventListener('pointercancel',off);
+  document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-act=gpre]'))e.preventDefault()});
+  document.addEventListener('click',e=>{if(held){held=false;if(e.target.closest('[data-act=gpre]')){e.stopPropagation();e.preventDefault()}}},true)})();
+
+/* ---------- the two cars ---------- */
+const carLive=()=>R.on&&!R.st.file;
+/* scale of the big dial: whole minutes that fit the song; radio counts the minutes you have listened, hour by hour */
+function carScale(tr){const m=carLive()?60:Math.max(1,(tr?.duration_ms||240000)/60000),st=[1,2,5,10,20,30,60,120].find(x=>m/x<=6)||240,mx=Math.ceil(m/st-1e-6)*st;return{st,mx,n:mx/st}}
+const carMin=()=>S.pb?.item?(carLive()?pos()/60000%60:pos()/60000):0;
+function carText(root,p){const tr=p?.item,now=performance.now(),q=s=>root.querySelector(s),nm=tr?.name||'Nothing playing',e=q('.cslide span'),box=e.parentNode;
+  if(e._n!==nm||e._w!==box.clientWidth||now-e._t>4000&&!e._l){e._n=nm;e._w=box.clientWidth;e._t=now;e.style.transform='';e.textContent=nm;const w=e.offsetWidth;e._l=0;if(w>e._w){const g='      ';e.textContent=nm+g;e._l=e.offsetWidth;e.textContent=nm+g+nm}}
+  if(e._l)e.style.transform=`translateX(${-(Math.max(0,now-e._t-1500)/1000*34%e._l)}px)`;
+  const a=now<GRA.until?GRA.msg:tr?artists(tr)+(tr.radio&&tr.song?' · '+tr.station:''):'Pick a source',c=q('.car');if(c.textContent!==a)c.textContent=a}
+function drawTroll(root,t,dt){
+  const p=S.pb,tr=p?.item,on=!!p?.is_playing;graTick(root,graSrc(),p);carText(root,p);
+  const sc=carScale(tr),k=sc.mx+'/'+sc.st,A=110;
+  if(root._sc!==k){root._sc=k;const sub=sc.n>4?4:8,N=sc.n*sub;let h='';
+    for(let i=0;i<=N;i++){const big=i%sub===0,mid=i%(sub/2)===0;h+=`<path d="M0 -150V${big?-128:mid?-134:-141}" stroke="#8dffb0" stroke-width="${big?4:2}" transform="rotate(${-A+2*A*i/N})"/>`}
+    for(let i=0;i<=sc.n;i++){const a=(-A+2*A*i/sc.n)*Math.PI/180;h+=`<text x="${(Math.sin(a)*107).toFixed(1)}" y="${(-Math.cos(a)*107+9).toFixed(1)}" fill="#b9ffd0" font-size="25" font-weight="700" text-anchor="middle">${i*sc.st}</text>`}
+    $('#tSc').innerHTML=h}
+  const m=Math.min(sc.mx,carMin());root._m=root._m==null||Math.abs(m-root._m)<sc.mx*.004?m:root._m+(m-root._m)*Math.min(1,dt*7);
+  $('#tNd').setAttribute('transform',`rotate(${(-A+2*A*root._m/sc.mx).toFixed(2)})`);
+  const u=carLive()?'minutes listened':'minutes',ue=$('#tUn');if(ue.textContent!==u)ue.textContent=u;
+  const ti=!tr?'':carLive()?(on?(R.t0?'LIVE  '+fmt(pos()):'TUNING'):'STOP'):fmt(pos())+' / '+fmt(tr.duration_ms),te=root.querySelector('.ctm');if(te.textContent!==ti)te.textContent=ti;
+  const lv=graLv(0,t,on);graLv(1,t,on);$('#tBt').setAttribute('transform',`translate(0 21) rotate(${(-90+180*Math.min(1,lv)).toFixed(1)})`);
+  const v=p?.device?.volume_percent??0;if(root._v!==v){root._v=v;$('#tVo').setAttribute('transform',`translate(0 21) rotate(${-90+1.8*v})`);root.querySelector('.tvol').setAttribute('aria-valuenow',v)}
+  const n=LS.get('tnight',false);if(root._n!==n){root._n=n;root.classList.toggle('night',n);root.querySelector('.tnb').setAttribute('aria-pressed',n)}
+}
+function drawGbg(root,t,dt){
+  const p=S.pb,tr=p?.item,on=!!p?.is_playing;graTick(root,graSrc(),p);carText(root,p);if(!root._i){root._i=1;graKnobs()}
+  const sc=carScale(tr),k=sc.mx+'/'+sc.st;
+  if(root._sc!==k){root._sc=k;const sub=sc.n>4?4:6,N=sc.n*sub;let h='';
+    for(let i=0;i<=N;i++){const b=i%sub===0,w=b?4:2,g=b?20:11;h+=`<rect x="${(8+292*i/N-w/2).toFixed(1)}" y="${52-g}" width="${w}" height="${g}"/>`}
+    for(let i=0;i<=sc.n;i++)h+=`<text x="${(8+292*i/sc.n).toFixed(1)}" y="28" font-size="17" font-weight="700" text-anchor="${i?(i===sc.n?'end':'middle'):'start'}"${i?(i===sc.n?' dx="8"':''):' dx="-5"'}>${i*sc.st}</text>`;
+    $('#bSc').innerHTML=h}
+  const m=Math.min(sc.mx,carMin());root._m=root._m==null||Math.abs(m-root._m)<sc.mx*.004?m:root._m+(m-root._m)*Math.min(1,dt*7);
+  const x=292*root._m/sc.mx;$('#bNd').setAttribute('transform',`translate(${(8+x).toFixed(1)} 0)`);$('#bBd').setAttribute('width',x.toFixed(1));
+  $('#bBelt').classList.toggle('on',!on);$('#bPlay').classList.toggle('on',on);$('#bLive').classList.toggle('on',carLive()&&on&&!!R.t0);
+  root.querySelectorAll('.bv').forEach((b,i)=>{const lit=on||GRA.lv[i]>.05?Math.round(graLv(i,t,on)*6):0;if(b._l!==lit){b._l=lit;[...b.children].forEach((s,j)=>s.classList.toggle('on',6-j<=lit))}})
+}
+function openTone(){openSheet('Sound',['b','t','bal'].map(k=>`<label class="tone"><div>${{b:'Bass',t:'Treble',bal:'Balance'}[k]}<b data-gv="${k}"></b></div><input type="range" min="-10" max="10" data-gl="${k}"></label>`).join('')+'<button class="opt" id="tn0">Back to the middle<span>all three</span></button><p class="note">Changes the sound on your own files and most radio stations. Spotify doesn’t let other apps change its sound.</p>',m=>{graKnobs();m.querySelector('#tn0').onclick=()=>{['b','t','bal'].forEach(k=>graSet(k,0))}})}
+(function(){
+  const jump=(min,mx)=>{const d=S.pb?.item?.duration_ms;if(!d||carLive())return;seekTo(Math.max(0,Math.min(d-1000,min*60000)))};
+  document.addEventListener('pointerdown',e=>{
+    const d=e.target.closest('.tdial');
+    if(d&&!e.target.closest('.ttx')){const r=d.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,a=Math.atan2(x,-y)*180/Math.PI,q=Math.hypot(x,y)/(r.width/2);
+      if(q>.5&&q<.98&&Math.abs(a)<114){const s=carScale(S.pb?.item);jump((Math.max(-110,Math.min(110,a))+110)/220*s.mx)}}
+    const b=e.target.closest('.bsc');if(b){const r=b.getBoundingClientRect(),w=Math.min(r.width,r.height*308/76),s=carScale(S.pb?.item);jump(((e.clientX-r.left-(r.width-w)/2)/w*308-8)/292*s.mx)}});
+  /* volume gauge: turn the needle, or tap for bass / treble / balance */
+  const g=document.querySelector('.tvol');let id=null,last=0,v=0,mv=0;
+  const ang=e=>{const r=g.getBoundingClientRect();return Math.atan2(e.clientX-r.left-r.width/2,-(e.clientY-r.top-r.height*97/134))*180/Math.PI};
+  g.addEventListener('pointerdown',e=>{id=e.pointerId;last=ang(e);v=S.pb?.device?.volume_percent??50;mv=0;try{g.setPointerCapture(id)}catch{}});
+  g.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const a=ang(e);let d=a-last;if(d>180)d-=360;if(d<-180)d+=360;last=a;mv+=Math.abs(d);if(mv<5)return;v=Math.max(0,Math.min(100,v+d/1.8));if(Math.round(v)!==S.pb?.device?.volume_percent)setVol(v)});
+  g.addEventListener('pointerup',e=>{if(e.pointerId!==id)return;id=null;if(mv<5&&!trollAsleep())setTimeout(openTone,0)});g.addEventListener('pointercancel',()=>{id=null});
+  g.addEventListener('keydown',e=>{const d={ArrowUp:5,ArrowRight:5,ArrowDown:-5,ArrowLeft:-5}[e.key];if(d){e.preventDefault();e.stopPropagation();setVol((S.pb?.device?.volume_percent??50)+d)}else if(e.key==='Enter')openTone()});
+  /* night: the first tap on a dark part only lights the cockpit for a few seconds */
+  let wt=0;const tr=$('#sk-troll');
+  ['pointerdown','click'].forEach(ev=>document.addEventListener(ev,e=>{
+    if(S.skin!=='troll'||!LS.get('tnight',false))return;const dark=!tr.classList.contains('wake'),hit=e.target.closest('.tdim,.fab');
+    if(ev==='pointerdown'){tr._eat=dark&&!!hit;if(tr._eat)e.stopPropagation()}
+    if(ev==='click'&&tr._eat){tr._eat=false;e.stopPropagation();e.preventDefault();trollWake()}
+    else if(hit&&!dark)trollWake()},true));
+  function trollWake(){tr.classList.add('wake');clearTimeout(wt);wt=setTimeout(()=>tr.classList.remove('wake'),6000)}
+})();
+function trollAsleep(){const r=$('#sk-troll');return r.classList.contains('night')&&!r.classList.contains('wake')}
+function drawGra(root,t,dt){
+  const p=S.pb,tr=p?.item,on=!!p?.is_playing,src=graSrc(),now=performance.now();
+  const tx=(id,v)=>{const e=$(id);if(e.textContent!==v)e.textContent=v};
+  graTick(root,src,p);
+  if(GRA.pal!==getPal('gra')||!GRA.init){GRA.init=true;GRA.pal=getPal('gra');graKnobs();root.querySelectorAll('[data-act=glamp]').forEach(b=>b.classList.toggle('on',b.dataset.k===GRA.pal))}
   tx('#gSrc',src.toUpperCase());tx('#gQ',R.on?rQual(R.st):'STEREO');tx('#gSt',R.on&&!R.st.file?(on?(R.t0?'LIVE':'TUNING'):'STOP'):on?'PLAY':p?'PAUSE':'STOP');
   const nm=tr?.name||'Nothing playing',te=$('#gTit');
   if(GRA.nm!==nm||GRA.w!==te.parentNode.clientWidth||now-GRA.mt>5000&&!GRA.scr){GRA.nm=nm;GRA.w=te.parentNode.clientWidth;te.textContent=nm;GRA.scr=te.offsetWidth>GRA.w;GRA.mt=now;GRA.mi=-1}
   if(GRA.scr){const f=nm+'   ·   ',i=Math.max(0,Math.floor((now-GRA.mt-1500)/260))%f.length;if(i!==GRA.mi){GRA.mi=i;te.textContent=(f+f).slice(i,i+f.length)}}
   tx('#gArt',now<GRA.until?GRA.msg:tr?artists(tr)+(tr.radio&&tr.song?' · '+tr.station:''):'Pick a source');
   root.classList.toggle('live',!!tr?.radio);
-  const L=R.on?rList():null,ci=L?L.findIndex(f=>f.id===R.st.id):SRC.pls.findIndex(x=>x.uri===p?.context?.uri),key=src+ci;
-  if(GRA.key!==key){GRA.key=key;root.querySelectorAll('[data-act=gsrc]').forEach(b=>b.classList.toggle('on',b.dataset.k===src));root.querySelectorAll('[data-act=gpre]').forEach((b,i)=>b.classList.toggle('on',i===ci))}
   const o=prepCanvas(root.querySelector('.gmet'));if(!o)return;const{g,W,H}=o,n=24,x0=H*.72,bw=(W-x0)/n,bh=H*.36,c=PAL.gra[GRA.pal].c;g.fillStyle=c;g.textBaseline='middle';g.font=`900 ${Math.round(H*.55)}px Doto,'Courier New',monospace`;
-  for(const i of[0,1]){const v=proLv(i*3+1,t,on)*(1-Math.max(0,(i?-1:1)*AMP.bal/100)*(R.mode==='eq'&&R.on?1:0));GRA.lv[i]+=(v-GRA.lv[i])*(v>GRA.lv[i]?.5:.14);GRA.pk[i]=Math.max(GRA.pk[i]-dt*.4,GRA.lv[i]);
+  for(const i of[0,1]){graLv(i,t,on);GRA.pk[i]=Math.max(GRA.pk[i]-dt*.4,GRA.lv[i]);
     const y=i*(H-bh),lit=Math.round(GRA.lv[i]*n),pk=Math.min(n-1,Math.round(GRA.pk[i]*n));g.globalAlpha=1;g.fillText(i?'R':'L',0,y+bh/2);
     for(let j=0;j<n;j++){g.globalAlpha=j<lit||(on&&j===pk)?1:.15;g.fillRect(x0+j*bw,y,bw-3,bh)}}
   g.globalAlpha=1;
@@ -4819,6 +4986,8 @@ function frame(ts){
   else if(S.skin==='amp'||S.skin==='djamp'){drawAmp(root,t,dt)}
   else if(S.skin==='studio'){drawStudio(root,t,dt)}
   else if(S.skin==='gra'){drawGra(root,t,dt)}
+  else if(S.skin==='troll'){drawTroll(root,t,dt)}
+  else if(S.skin==='gbg'){drawGbg(root,t,dt)}
   else if(S.skin==='vintage'){drawVintage(root,t,dt)}
   else if(S.skin==='field'){drawField(root,t,dt)}
   else if(isDJ()){drawDJ(root,t,dt)}
@@ -4864,12 +5033,13 @@ const ACT={
   vismode:()=>{const k=Object.keys(VIS_MODES);visMode=k[(k.indexOf(visMode)+1)%k.length];LS.set('vis',visMode);updVisChips()}
 };
 Object.assign(ACT,{
+  tnight:()=>{$('#sk-troll').classList.remove('wake');LS.set('tnight',!LS.get('tnight',false))},
   glamp:b=>setPal('gra',b.dataset.k),
   gsrc:b=>{const k=b.dataset.k;if(k===graSrc())return openList();GRA.warned=false;
     if(k==='spotify')loadSource('auto');
     else if(k==='radio')R.favs.length?radioPlay(R.favs.find(f=>f.id===LS.get('glast',''))||R.favs[0]):openRadio();
     else R.files.length?radioPlay(R.files[0]):filePick()},
-  gpre:b=>{const n=+b.dataset.n,k=graSrc();if(k==='spotify')return preset(n);const L=rList();L[n]?radioPlay(L[n]):toast(k==='radio'?`Button ${n+1} is empty - ☆ a station to fill it`:`No file on button ${n+1}`)}
+  gpre:b=>{const n=+b.dataset.n,k=graSrc();if(k==='spotify')return preset(n);const L=rList();L[n]?radioPlay(L[n]):toast(k==='radio'?`Button ${n+1} is empty - hold it while a station plays to store it`:`No file on button ${n+1}`)}
 });
 Object.assign(ACT,{
   spacc:()=>{const ks=Object.keys(SPACC),n=ks[(ks.indexOf(LS.get('spacc','green'))+1)%ks.length];LS.set('spacc',n);proExtras('studio');proExtras('djstudio');toast('LED colour: '+SPACC[n][0])},
