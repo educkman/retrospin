@@ -17,6 +17,7 @@ Retro player skins for Spotify: Deck, Wheel, Recorder, Jukebox, 1-Bit, Chunky Pi
 On a computer the login screen shows a QR code, and Settings → *Open on another device* shows one inside the app. Scan it with the phone camera.
 
 ## Changelog
+- **2.5** - Internet radio in every skin: search by name, genre, country and quality (incl. lossless FLAC), radio playlist with your favourite stations, song titles from stations that publish them, add .pls / .m3u files, save as .m3u; the EQ is real on radio stations that allow it (balance and visuals too); the 17 classic EQ presets, save your own, load .eqf files; Share app and Check for update buttons in Settings (a dot on ⚙ when a new version is out); RetroAmp in yellow or orange, and one tap between those and your loaded skin file
 - **2.4.1** - RetroAmp is now the skin you see first on a fresh start (everyone starts there once, then your own choice is remembered); new filename for the iPhone home-screen icon (R on a record) so iOS fetches it again
 - **2.4** - RetroAmp: classic desktop MP3 player with EQ and playlist windows that loads .wsz skin files (built-in look with RetroSpin title and R-on-a-record logo); DJ RetroAmp with a DJ mixer window; pro-gear skins Studio Pro (4 finishes, 6 LED colours, rack ears), Vintage Pro (4 wood + panel combos, VU needles, numbered dials, toggle switches) and Field Recorder (reels, round modulation meter with 3 light colours), each with a DJ version; all pro skins drawn with depth (case top and feet, glass, shadows, concave knobs, real toggle switches); Field Recorder front panel with a round modulometer under a visor, lever selector (OFF / R / MUTE / ON), blade volume knob and an input knob that switches playlist
 - **2.3** - Retro PC skin (beige case, Win95-style windows, floppy-disk helper "Floppy" with 10 disk colours and metal or black shutter, red turbo button, chrome sticker, level meter with wave or needle style); DJ Retro PC (twin floppy decks) and DJ Retro PC rig (two monitors with the computer as mixer between); level meter window
@@ -39,4 +40,4 @@ On a computer the login screen shows a QR code, and Settings → *Open on anothe
 - **1.0** - First version: wheel, deck, hi-fi, car and more
 
 ## Credits
-BPM & key data by [GetSongBPM](https://getsongbpm.com).
+BPM & key data by [GetSongBPM](https://getsongbpm.com). Radio stations from [Radio Browser](https://www.radio-browser.info). Classic EQ preset values via [Webamp](https://github.com/captbaritone/webamp) (MIT).
