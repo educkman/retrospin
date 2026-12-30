@@ -1,6 +1,6 @@
 # RetroSpin
 
-Retro player skins for Spotify: Deck, Wheel, Recorder, Jukebox, 1-Bit, Chunky Pixel, Hi-Fi, Car stereo, Terminal, DJ setups (turntables, CD, tape, Recorder, 1-Bit, Chunky Pixel, terminal), Disc wall, Vertical turntable, Reel-to-reel, Cassette.
+Retro player skins for Spotify: Deck, Wheel, Recorder, Jukebox, 1-Bit, Chunky Pixel, GRÅ, Hi-Fi, Car stereo, Terminal, DJ setups (turntables, CD, tape, Recorder, 1-Bit, Chunky Pixel, terminal), Disc wall, Vertical turntable, Reel-to-reel, Cassette.
 
 ## Put it online (GitHub Pages)
 1. On github.com: **New repository** → name `retrospin` → **Public** → Create.
@@ -17,6 +17,9 @@ Retro player skins for Spotify: Deck, Wheel, Recorder, Jukebox, 1-Bit, Chunky Pi
 On a computer the login screen shows a QR code, and Settings → *Open on another device* shows one inside the app. Scan it with the phone camera.
 
 ## Changelog
+- **2.6** - New skin GRÅ: a grey hi-fi with a dot display (amber, red or green), Spotify / Radio / Files buttons, six buttons for your stations or playlists, and knobs that turn - bass, treble and balance change the sound on your own files and most radio stations
+- **2.5.2** - RetroAmp's own look redrawn four times finer with shaded title bars, sliders and buttons; new Grey version with amber display; no more thin lines between playlist tiles, also with skin files
+- **2.5.1** - RetroAmp: the R, eject and O buttons now work with a finger tap; eject opens a menu with music files from your device (playlist, prev/next, seek, shuffle, repeat, real EQ), radio, Spotify playlists and skin files
 - **2.5** - Internet radio in every skin: search by name, genre, country and quality (incl. lossless FLAC), radio playlist with your favourite stations, song titles from stations that publish them, add .pls / .m3u files, save as .m3u; the EQ is real on radio stations that allow it (balance and visuals too); the 17 classic EQ presets, save your own, load .eqf files; Share app and Check for update buttons in Settings (a dot on ⚙ when a new version is out); RetroAmp in yellow or orange, and one tap between those and your loaded skin file
 - **2.4.1** - RetroAmp is now the skin you see first on a fresh start (everyone starts there once, then your own choice is remembered); new filename for the iPhone home-screen icon (R on a record) so iOS fetches it again
 - **2.4** - RetroAmp: classic desktop MP3 player with EQ and playlist windows that loads .wsz skin files (built-in look with RetroSpin title and R-on-a-record logo); DJ RetroAmp with a DJ mixer window; pro-gear skins Studio Pro (4 finishes, 6 LED colours, rack ears), Vintage Pro (4 wood + panel combos, VU needles, numbered dials, toggle switches) and Field Recorder (reels, round modulation meter with 3 light colours), each with a DJ version; all pro skins drawn with depth (case top and feet, glass, shadows, concave knobs, real toggle switches); Field Recorder front panel with a round modulometer under a visor, lever selector (OFF / R / MUTE / ON), blade volume knob and an input knob that switches playlist
