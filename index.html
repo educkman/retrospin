@@ -122,7 +122,7 @@ body[data-skin=troll]{background:#050606}body[data-skin=gbg]{background:radial-g
 .rrow.drag{position:relative;z-index:2;background:#2b2e35;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.6)}.rrow.drag .rdrag{cursor:grabbing}
 #rFavs{margin-bottom:12px}
 body[data-skin=gra]{background:radial-gradient(ellipse at 50% 25%,#2b2c28,#0c0c0a 78%)}
-.skin.gra{--u:min(1.16px,calc((100dvh - 74px)/760));width:100%;height:100%;padding:60px 6px 10px;box-sizing:border-box;align-items:center;justify-content:center;font-family:Archivo,Arial,sans-serif;color:#f4f3ec}
+.skin.gra{--u:min(1.16px,calc((100dvh - 74px - var(--mxb,0px))/760));width:100%;height:100%;padding:calc(60px + var(--mxt,0px)) 6px calc(10px + var(--mxl,0px));box-sizing:border-box;align-items:center;justify-content:center;font-family:Archivo,Arial,sans-serif;color:#f4f3ec}
 .gp{width:100%;max-width:calc(452*var(--u));box-sizing:border-box;padding:calc(17*var(--u)) calc(17*var(--u)) calc(19*var(--u));border-radius:4px;display:grid;gap:calc(17*var(--u));background:radial-gradient(120% 60% at 50% 0%,#7a7b74,rgba(122,123,116,0)),linear-gradient(#686963,#5b5c56 45%,#484944);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 2px 0 1px rgba(255,255,255,.14),inset -2px 0 2px rgba(0,0,0,.35),inset 0 -4px 4px rgba(0,0,0,.45),0 18px 40px rgba(0,0,0,.6)}
 .gl,.gr{display:grid;gap:calc(17*var(--u));min-width:0;align-content:center}
 .ghead{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px;font:500 12px Archivo,Arial,sans-serif}
@@ -141,7 +141,7 @@ body[data-skin=gra]{background:radial-gradient(ellipse at 50% 25%,#2b2c28,#0c0c0
 .gpre .gk.on{box-shadow:inset 0 5px 7px rgba(0,0,0,.65),inset 0 -3px 0 var(--lamp),0 0 0 1.5px #1d1e1b,0 3px 0 rgba(255,255,255,.2)}
 .gk svg{width:22px;height:22px;fill:currentColor;filter:drop-shadow(0 -1px 0 rgba(0,0,0,.7))}
 .gk:focus-visible,.gkn:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.gsrc,.gpre,.gtr{display:grid;gap:8px}.gsrc{grid-template-columns:repeat(3,minmax(0,1fr))}.gpre{grid-template-columns:repeat(6,minmax(0,1fr))}.gtr{grid-template-columns:1fr 1.6fr 1fr 1fr}.gtr .gk{height:calc(54*var(--u))}
+.gsrc,.gpre,.gtr{display:grid;gap:8px}.gsrc{grid-template-columns:.95fr .8fr 1.1fr .75fr;gap:7px}.gsrc .gk{font-size:13px;gap:6px}.mixed .gtone{opacity:.4}.mixed .gdisp .grow i{display:none}.gpre{grid-template-columns:repeat(6,minmax(0,1fr))}.gtr{grid-template-columns:1fr 1.6fr 1fr 1fr}.gtr .gk{height:calc(54*var(--u))}
 .gled{width:7px;height:7px;border-radius:50%;background:#1c1d1a;box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,255,255,.2)}.gk.on .gled{background:var(--lamp);box-shadow:0 0 8px var(--lamp),inset 0 1px 1px rgba(255,255,255,.6)}
 .gknobs{display:flex;align-items:center;justify-content:space-evenly}
 .gvw{text-align:center;font:600 13px Archivo,Arial,sans-serif}
@@ -153,7 +153,7 @@ body[data-skin=gra]{background:radial-gradient(ellipse at 50% 25%,#2b2c28,#0c0c0
 .glamp{display:flex;align-items:center;justify-content:space-between;padding:0 4px;font:600 13px Archivo,Arial,sans-serif}.glamp div{display:flex;gap:8px}
 .glamp button{width:max(46px,calc(56*var(--u)));height:calc(42*var(--u));border:0;border-radius:3px;display:flex;align-items:center;justify-content:center;background:#0d0d0a;cursor:pointer;box-shadow:inset 0 5px 7px #000,0 0 0 1.5px #1d1e1b,0 2.5px 0 rgba(255,255,255,.25)}.glamp button.on{box-shadow:0 0 0 2px #f4f3ec,inset 0 5px 7px #000}
 .glamp button span{width:26px;height:8px;background:var(--c);box-shadow:0 0 9px var(--c)}
-@media (orientation:landscape) and (min-width:640px){.skin.gra{--u:min(1.5px,calc((100dvh - 74px)/436),calc((100vw - 60px)/900))}.gp{max-width:calc(930*var(--u));grid-template-columns:1.1fr 1fr;gap:calc(26*var(--u))}.gl .gdisp{height:calc(262*var(--u))}}
+@media (orientation:landscape) and (min-width:640px){.skin.gra{--u:min(1.5px,calc((100dvh - 74px - var(--mxb,0px))/436),calc((100vw - 60px)/900))}.gp{max-width:calc(930*var(--u));grid-template-columns:1.1fr 1fr;gap:calc(26*var(--u))}.gl .gdisp{height:calc(262*var(--u))}}
 .skin.col{flex-direction:column;width:min(100%,460px);height:100%;max-height:900px;padding:60px 0 12px;gap:8px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 .skin.center>:first-child{margin-top:auto}.skin.center>:last-child{margin-bottom:auto}
 /* ---------- Pro gear: Studio Pro, Vintage Pro, Field Recorder ---------- */
@@ -1356,6 +1356,11 @@ body:is([data-acc=ow],[data-acc=rw]) :is(#sk-hifi,#sk-vert,#sk-reel,#sk-wall,#sk
 .slist .trk{padding:9px 10px;border-bottom:1px solid #22252b;font-size:14px}
 .slist .no{color:var(--muted);min-width:1.6em;text-align:right}.slist .a,.slist .d{color:var(--muted)}
 .slist .trk.cur{color:var(--accent)}
+#mxbar{position:fixed;left:0;right:0;bottom:0;z-index:21;padding-bottom:env(safe-area-inset-bottom);background:#121212;display:none}#mxbar iframe{display:block;width:100%;height:70px;border:0}
+body.mx #mxbar{display:block}body.mx{--mxb:calc(70px + env(safe-area-inset-bottom));--mxl:var(--mxb)}body.mx #modal{padding-bottom:calc(84px + env(safe-area-inset-bottom))}body.mx .sheet{max-height:calc(100dvh - 110px - env(safe-area-inset-bottom))}body.mx #toast{margin-bottom:70px}
+/* low screens (phone on its side): Mixcloud's bar sits at the top, beside the round buttons */
+@media (orientation:landscape) and (max-height:560px){body.mx{--mxb:14px;--mxt:14px;--mxl:0px}#mxbar{bottom:auto;top:0;left:142px;right:162px;padding:0;border-radius:0 0 8px 8px;overflow:hidden}body.mx #modal{padding:78px 16px 8px}body.mx .sheet{max-height:100%}body.mx #toast{margin-bottom:0}}
+.mxc{flex:none;width:46px;height:46px;border-radius:5px;background:#2b2e35;object-fit:cover}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translate(-50%,20px);background:#2a2d33;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:30;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 /* ---------- RETRO PC (90s desktop tribute) + DJ Retro PC ---------- */
@@ -2114,10 +2119,10 @@ body[data-skin=djpcr]{background:radial-gradient(ellipse at 50% 35%,#3d3832,#171
     </div>
     <div class="glamp"><span>Display colour</span><div><button data-act="glamp" data-k="amber" style="--c:#ffc552" aria-label="Amber display"><span></span></button><button data-act="glamp" data-k="red" style="--c:#ff5a45" aria-label="Red display"><span></span></button><button data-act="glamp" data-k="green" style="--c:#5dea7c" aria-label="Green display"><span></span></button></div></div>
   </div><div class="gr">
-    <div class="gsrc"><button class="gk" data-act="gsrc" data-k="spotify"><span class="gled"></span>Spotify</button><button class="gk" data-act="gsrc" data-k="radio"><span class="gled"></span>Radio</button><button class="gk" data-act="gsrc" data-k="files"><span class="gled"></span>Files</button></div>
+    <div class="gsrc"><button class="gk" data-act="gsrc" data-k="spotify"><span class="gled"></span>Spotify</button><button class="gk" data-act="gsrc" data-k="radio"><span class="gled"></span>Radio</button><button class="gk" data-act="gsrc" data-k="mixcloud"><span class="gled"></span>Mixcloud</button><button class="gk" data-act="gsrc" data-k="files"><span class="gled"></span>Files</button></div>
     <div class="gpre"><button class="gk" data-act="gpre" data-n="0">1</button><button class="gk" data-act="gpre" data-n="1">2</button><button class="gk" data-act="gpre" data-n="2">3</button><button class="gk" data-act="gpre" data-n="3">4</button><button class="gk" data-act="gpre" data-n="4">5</button><button class="gk" data-act="gpre" data-n="5">6</button></div>
     <div class="gtr"><button class="gk" data-act="prev" data-ico="prev" aria-label="Previous"></button><button class="gk" data-act="toggle" data-bind="ppicon" aria-label="Play or pause"></button><button class="gk" data-act="stop" data-ico="stop" aria-label="Stop"></button><button class="gk" data-act="next" data-ico="next" aria-label="Next"></button></div>
-    <div class="gknobs"><div class="gvw"><div class="knob gvol" title="Volume - turn. Tap: play / pause"><i><svg viewBox="-95 -92 190 184" aria-hidden="true"><defs><radialGradient id="gks"><stop offset=".55" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><linearGradient id="gkr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3a49c"/><stop offset=".25" stop-color="#5c5d57"/><stop offset="1" stop-color="#121310"/></linearGradient><linearGradient id="gke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d8e87"/><stop offset=".5" stop-color="#3b3c38"/><stop offset="1" stop-color="#191a17"/></linearGradient><radialGradient id="gkf" cx=".5" cy=".95" r=".95"><stop offset="0" stop-color="#5a5b55"/><stop offset=".6" stop-color="#40413c"/><stop offset="1" stop-color="#2b2c28"/></radialGradient><linearGradient id="gre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a86"/><stop offset=".45" stop-color="#b3261a"/><stop offset="1" stop-color="#560c07"/></linearGradient><radialGradient id="grf" cx=".5" cy=".95" r=".95"><stop offset="0" stop-color="#e2473a"/><stop offset=".6" stop-color="#bf2a1e"/><stop offset="1" stop-color="#8c1810"/></radialGradient></defs><g stroke="#f4f3ec" stroke-width="1.6"><path d="M0 -88V-80" transform="rotate(-135)"/><path d="M0 -88V-80" transform="rotate(-121.5)"/><path d="M0 -88V-80" transform="rotate(-108)"/><path d="M0 -88V-80" transform="rotate(-94.5)"/><path d="M0 -88V-80" transform="rotate(-81)"/><path d="M0 -88V-80" transform="rotate(-67.5)"/><path d="M0 -88V-80" transform="rotate(-54)"/><path d="M0 -88V-80" transform="rotate(-40.5)"/><path d="M0 -88V-80" transform="rotate(-27)"/><path d="M0 -88V-80" transform="rotate(-13.5)"/><path d="M0 -88V-80" transform="rotate(0)"/><path d="M0 -88V-80" transform="rotate(13.5)"/><path d="M0 -88V-80" transform="rotate(27)"/><path d="M0 -88V-80" transform="rotate(40.5)"/><path d="M0 -88V-80" transform="rotate(54)"/><path d="M0 -88V-80" transform="rotate(67.5)"/><path d="M0 -88V-80" transform="rotate(81)"/><path d="M0 -88V-80" transform="rotate(94.5)"/><path d="M0 -88V-80" transform="rotate(108)"/><path d="M0 -88V-80" transform="rotate(121.5)"/><path d="M0 -88V-80" transform="rotate(135)"/></g><ellipse cy="17" rx="82" ry="74" fill="url(#gks)"/><circle r="71" fill="#1b1c19"/><circle r="70" fill="url(#gkr)"/><circle r="66.5" fill="none" stroke="#0e0f0d" stroke-opacity=".55" stroke-width="6" stroke-dasharray="1.6 2.6"/><circle r="60" fill="url(#gke)"/><circle r="56.5" fill="url(#gkf)"/><g class="gptr"><path d="M0 -53V-31" stroke="#0e0f0d" stroke-width="6.5" stroke-linecap="round"/><path d="M0 -52V-32" stroke="#f4f3ec" stroke-width="3.6" stroke-linecap="round"/></g></svg></i></div>Volume</div><div class="gtone"><div><div class="gkn" data-gk="b" role="slider" tabindex="0" aria-label="Bass" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" title="Bass - turn. Double-tap: back to the middle"><svg viewBox="-31 -29 62 62" aria-hidden="true"><ellipse cy="7" rx="29" ry="25" fill="url(#gks)"/><circle r="23.5" fill="#1b1c19"/><circle r="22.8" fill="url(#gkr)"/><circle r="18.5" fill="url(#gke)"/><circle r="17" fill="url(#gkf)"/><g class="gptr"><path d="M0 -15V-6" stroke="#0e0f0d" stroke-width="4.4" stroke-linecap="round"/><path d="M0 -14.5V-6.5" stroke="#f4f3ec" stroke-width="2.4" stroke-linecap="round"/></g></svg></div>Bass</div><div><div class="gkn" data-gk="t" role="slider" tabindex="0" aria-label="Treble" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" title="Treble - turn. Double-tap: back to the middle"><svg viewBox="-31 -29 62 62" aria-hidden="true"><ellipse cy="7" rx="29" ry="25" fill="url(#gks)"/><circle r="23.5" fill="#1b1c19"/><circle r="22.8" fill="url(#gkr)"/><circle r="18.5" fill="url(#gke)"/><circle r="17" fill="url(#gkf)"/><g class="gptr"><path d="M0 -15V-6" stroke="#0e0f0d" stroke-width="4.4" stroke-linecap="round"/><path d="M0 -14.5V-6.5" stroke="#f4f3ec" stroke-width="2.4" stroke-linecap="round"/></g></svg></div>Treble</div><div><div class="gkn" data-gk="bal" role="slider" tabindex="0" aria-label="Balance" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" title="Balance - turn. Double-tap: back to the middle"><svg viewBox="-31 -29 62 62" aria-hidden="true"><ellipse cy="7" rx="29" ry="25" fill="url(#gks)"/><circle r="23.5" fill="#1b1c19"/><circle r="22.8" fill="url(#gkr)"/><circle r="18.5" fill="url(#gre)"/><circle r="17" fill="url(#grf)"/><g class="gptr"><path d="M0 -15V-6" stroke="#0e0f0d" stroke-width="4.4" stroke-linecap="round"/><path d="M0 -14.5V-6.5" stroke="#f4f3ec" stroke-width="2.4" stroke-linecap="round"/></g></svg></div>Balance</div></div></div>
+    <div class="gknobs"><div class="gvw"><div class="knob gvol" title="Volume - turn. Tap: play / pause"><i><svg viewBox="-95 -92 190 184" aria-hidden="true"><defs><radialGradient id="gks"><stop offset=".55" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><linearGradient id="gkr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3a49c"/><stop offset=".25" stop-color="#5c5d57"/><stop offset="1" stop-color="#121310"/></linearGradient><linearGradient id="gke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d8e87"/><stop offset=".5" stop-color="#3b3c38"/><stop offset="1" stop-color="#191a17"/></linearGradient><radialGradient id="gkf" cx=".5" cy=".95" r=".95"><stop offset="0" stop-color="#5a5b55"/><stop offset=".6" stop-color="#40413c"/><stop offset="1" stop-color="#2b2c28"/></radialGradient><linearGradient id="gre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a86"/><stop offset=".45" stop-color="#b3261a"/><stop offset="1" stop-color="#560c07"/></linearGradient><radialGradient id="grf" cx=".5" cy=".95" r=".95"><stop offset="0" stop-color="#e2473a"/><stop offset=".6" stop-color="#bf2a1e"/><stop offset="1" stop-color="#8c1810"/></radialGradient></defs><g stroke="#f4f3ec" stroke-width="1.6"><path d="M0 -88V-80" transform="rotate(-135)"/><path d="M0 -88V-80" transform="rotate(-121.5)"/><path d="M0 -88V-80" transform="rotate(-108)"/><path d="M0 -88V-80" transform="rotate(-94.5)"/><path d="M0 -88V-80" transform="rotate(-81)"/><path d="M0 -88V-80" transform="rotate(-67.5)"/><path d="M0 -88V-80" transform="rotate(-54)"/><path d="M0 -88V-80" transform="rotate(-40.5)"/><path d="M0 -88V-80" transform="rotate(-27)"/><path d="M0 -88V-80" transform="rotate(-13.5)"/><path d="M0 -88V-80" transform="rotate(0)"/><path d="M0 -88V-80" transform="rotate(13.5)"/><path d="M0 -88V-80" transform="rotate(27)"/><path d="M0 -88V-80" transform="rotate(40.5)"/><path d="M0 -88V-80" transform="rotate(54)"/><path d="M0 -88V-80" transform="rotate(67.5)"/><path d="M0 -88V-80" transform="rotate(81)"/><path d="M0 -88V-80" transform="rotate(94.5)"/><path d="M0 -88V-80" transform="rotate(108)"/><path d="M0 -88V-80" transform="rotate(121.5)"/><path d="M0 -88V-80" transform="rotate(135)"/></g><ellipse cy="17" rx="82" ry="74" fill="url(#gks)"/><circle r="71" fill="#1b1c19"/><circle r="70" fill="url(#gkr)"/><circle r="66.5" fill="none" stroke="#0e0f0d" stroke-opacity=".55" stroke-width="6" stroke-dasharray="1.6 2.6"/><circle r="60" fill="url(#gke)"/><circle r="56.5" fill="url(#gkf)"/><g class="gptr"><path d="M0 -53V-31" stroke="#0e0f0d" stroke-width="6.5" stroke-linecap="round"/><path d="M0 -52V-32" stroke="#f4f3ec" stroke-width="3.6" stroke-linecap="round"/></g></svg></i></div><span id="gVl">Volume</span></div><div class="gtone"><div><div class="gkn" data-gk="b" role="slider" tabindex="0" aria-label="Bass" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" title="Bass - turn. Double-tap: back to the middle"><svg viewBox="-31 -29 62 62" aria-hidden="true"><ellipse cy="7" rx="29" ry="25" fill="url(#gks)"/><circle r="23.5" fill="#1b1c19"/><circle r="22.8" fill="url(#gkr)"/><circle r="18.5" fill="url(#gke)"/><circle r="17" fill="url(#gkf)"/><g class="gptr"><path d="M0 -15V-6" stroke="#0e0f0d" stroke-width="4.4" stroke-linecap="round"/><path d="M0 -14.5V-6.5" stroke="#f4f3ec" stroke-width="2.4" stroke-linecap="round"/></g></svg></div>Bass</div><div><div class="gkn" data-gk="t" role="slider" tabindex="0" aria-label="Treble" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" title="Treble - turn. Double-tap: back to the middle"><svg viewBox="-31 -29 62 62" aria-hidden="true"><ellipse cy="7" rx="29" ry="25" fill="url(#gks)"/><circle r="23.5" fill="#1b1c19"/><circle r="22.8" fill="url(#gkr)"/><circle r="18.5" fill="url(#gke)"/><circle r="17" fill="url(#gkf)"/><g class="gptr"><path d="M0 -15V-6" stroke="#0e0f0d" stroke-width="4.4" stroke-linecap="round"/><path d="M0 -14.5V-6.5" stroke="#f4f3ec" stroke-width="2.4" stroke-linecap="round"/></g></svg></div>Treble</div><div><div class="gkn" data-gk="bal" role="slider" tabindex="0" aria-label="Balance" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" title="Balance - turn. Double-tap: back to the middle"><svg viewBox="-31 -29 62 62" aria-hidden="true"><ellipse cy="7" rx="29" ry="25" fill="url(#gks)"/><circle r="23.5" fill="#1b1c19"/><circle r="22.8" fill="url(#gkr)"/><circle r="18.5" fill="url(#gre)"/><circle r="17" fill="url(#grf)"/><g class="gptr"><path d="M0 -15V-6" stroke="#0e0f0d" stroke-width="4.4" stroke-linecap="round"/><path d="M0 -14.5V-6.5" stroke="#f4f3ec" stroke-width="2.4" stroke-linecap="round"/></g></svg></div>Balance</div></div></div>
   </div></div></div>
   <div id="sk-troll" class="skin cr troll"><div class="cp"><div class="cl">
     <div class="tdial" title="Tap the scale to jump in the song"><svg viewBox="-179 -179 358 358" aria-hidden="true"><defs><linearGradient id="ttrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6267"/><stop offset=".3" stop-color="#2a2d30"/><stop offset="1" stop-color="#08090a"/></linearGradient><radialGradient id="tface" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#17211b"/><stop offset=".7" stop-color="#0b0f0d"/><stop offset="1" stop-color="#040505"/></radialGradient><radialGradient id="thub" cx=".5" cy=".25" r=".9"><stop offset="0" stop-color="#4a4f53"/><stop offset=".6" stop-color="#1b1d1f"/><stop offset="1" stop-color="#08090a"/></radialGradient><filter id="tgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><ellipse cy="10" rx="172" ry="168" fill="#000" fill-opacity=".6"/><circle r="170" fill="url(#ttrim)"/><circle r="160" fill="#030404"/><circle r="156" fill="url(#tface)"/><g id="tSc" filter="url(#tgl)"></g>
@@ -2196,13 +2201,14 @@ body[data-skin=djpcr]{background:radial-gradient(ellipse at 50% 35%,#3d3832,#171
 </div>
 
 <div id="modal" class="hidden"></div>
+<div id="mxbar"></div>
 <button id="sdim" aria-label="Wake the screen"><span></span></button>
 <div id="toast"></div>
 <script>
 'use strict';
 /* ===== CONFIG: paste your Spotify app's Client ID here (it is not a secret) ===== */
 const CLIENT_ID='a9a55538c1224a299e734cee7f424c0c';
-const VERSION='2.8.0';
+const VERSION='2.9.0';
 
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -2357,7 +2363,7 @@ async function demoApi(path,method,body,query){
 
 /* ================= STATE / PLAYBACK ================= */
 const S={pb:null,at:0,sdkId:null,player:null,skin:LS.get('skin3','amp'),clicks:LS.get('clicks',!IS_MOBILE),npMode:'vol',ovUntil:0,volWarned:false};
-const pos=()=>{const p=S.pb;if(!p)return 0;if(p.radio)return rPos();return Math.min((p.progress_ms||0)+(p.is_playing?Date.now()-S.at:0),p.item?.duration_ms||0)};
+const pos=()=>{const p=S.pb;if(!p)return 0;if(p.radio||R.on&&p.item?.mix)return rPos();return Math.min((p.progress_ms||0)+(p.is_playing?Date.now()-S.at:0),p.item?.duration_ms||0)};
 
 async function poll(){
   try{const was=R.on,pb=await api('/me/player',{query:{additional_types:'episode'}});if(was!==R.on)return;
@@ -2407,7 +2413,7 @@ const togglePlay=()=>cmd(async()=>{
 });
 const nextT=()=>cmd(()=>api('/me/player/next',{method:'POST'}));
 const prevT=()=>cmd(async()=>{if(pos()>3000&&(!R.on||R.st.file))await api('/me/player/seek',{method:'PUT',query:{position_ms:0}});else await api('/me/player/previous',{method:'POST'})});
-const stopT=()=>cmd(async()=>{S.seekHold=null;if(S.pb?.is_playing)await api('/me/player/pause',{method:'PUT'});await api('/me/player/seek',{method:'PUT',query:{position_ms:0}})});
+const stopT=()=>cmd(async()=>{S.seekHold=null;if(rMix())return radioHalt();if(S.pb?.is_playing)await api('/me/player/pause',{method:'PUT'});await api('/me/player/seek',{method:'PUT',query:{position_ms:0}})});
 const toggleShuffle=()=>cmd(async()=>{const v=!S.pb?.shuffle_state;if(S.pb)S.pb.shuffle_state=v;render();await api('/me/player/shuffle',{method:'PUT',query:{state:v}})});
 const cycleRepeat=()=>cmd(async()=>{const n={off:'context',context:'track',track:'off'}[S.pb?.repeat_state||'off'];if(S.pb)S.pb.repeat_state=n;render();await api('/me/player/repeat',{method:'PUT',query:{state:n}})});
 
@@ -2420,6 +2426,7 @@ function setVol(v){
   clearTimeout(volT);volT=setTimeout(()=>cmd(()=>api('/me/player/volume',{method:'PUT',query:{volume_percent:v}})),250);
 }
 function seekTo(ms,now){
+  if(rMix())return mxJump(ms,now);
   if(!S.pb?.item||R.on&&!R.st.file)return;
   const d=S.pb.item.duration_ms;ms=Math.max(0,Math.min(d-500,ms));
   S.pb.progress_ms=ms;S.at=Date.now();S.seekHold={ms,at:Date.now(),uri:S.pb.item.uri};
@@ -2857,13 +2864,14 @@ function cyclePal(skin){
 const D={remain:false};
 
 /* ================= SOURCES & TRACK LISTS (all non-wheel skins) ================= */
-const SRC={ready:false,pls:[],list:null,val:(v=>v==='files'?'auto':v)(LS.get('src2','auto')),idx:{},cur:null,autoName:'',autoKey:null};
+const SRC={ready:false,pls:[],list:null,val:(v=>v==='files'||v==='mix'?'auto':v)(LS.get('src2','auto')),idx:{},cur:null,autoName:'',autoKey:null};
 function srcName(){
   if(SRC.val==='auto')return SRC.autoName||'Now playing';
   if(SRC.val==='liked')return 'Liked Songs';
   if(SRC.val==='recent')return 'Recently Played';
   if(SRC.val==='radio')return 'Radio';
   if(SRC.val==='files')return 'Music files';
+  if(SRC.val==='mix')return 'Mixcloud';
   return SRC.pls.find(p=>'pl:'+p.id===SRC.val)?.name||'Playlist';
 }
 function srcShort(){
@@ -2871,7 +2879,7 @@ function srcShort(){
   return (i>=0&&i<6?'P'+(i+1)+' ':'')+srcName();
 }
 function fillSelects(only){
-  const opts=`<option value="auto">▶ Now playing${SRC.autoName?': '+esc(SRC.autoName):''}</option>`+'<option value="liked">♥ Liked Songs</option><option value="recent">◷ Recently Played</option><option value="radio">📻 Radio</option>'+(R.files.length?'<option value="files">🎵 Music files</option>':'')+
+  const opts=`<option value="auto">▶ Now playing${SRC.autoName?': '+esc(SRC.autoName):''}</option>`+'<option value="liked">♥ Liked Songs</option><option value="recent">◷ Recently Played</option><option value="radio">📻 Radio</option>'+(R.files.length?'<option value="files">🎵 Music files</option>':'')+(S.skin==='gra'?'<option value="mix">🎧 Mixcloud</option>':'')+
     SRC.pls.map(p=>`<option value="pl:${esc(p.id)}">${esc(p.name)}</option>`).join('');
   (only?[only]:document.querySelectorAll('select.src')).forEach(s=>{s.innerHTML=opts;s.value=SRC.val});
 }
@@ -2917,6 +2925,7 @@ function loadSource(v){
   if(v==='auto'&&R.on){radioOff();soon()}
   if(v==='radio')L=radioList();
   else if(v==='files')L=filesList();
+  else if(v==='mix')L=mixList();
   else if(v==='auto'){L=autoList();fillSelects()}
   else if(v==='recent')L=recentList();
   else if(v.startsWith('pl:')){const p=SRC.pls.find(x=>'pl:'+x.id===v);L=p?playlistList(p):likedList()}
@@ -2937,7 +2946,7 @@ function renderLists(){
   });
   if(!h)h=`<div class="trk msg">${L.next||L.loading?'Loading…':'No tracks'}</div>`;
   visibleLists().forEach(el=>el.innerHTML=h);
-  const foot=L.isRadio?`${n} station${n===1?'':'s'}`:`${n}${L.next?'+':''} tracks · ${fmt(tot)}`;
+  const foot=L.isMix?`${n} show${n===1?'':'s'}`:L.isRadio?`${n} station${n===1?'':'s'}`:`${n}${L.next?'+':''} tracks · ${fmt(tot)}`;
   document.querySelectorAll(`#sk-${S.skin} .tfoot, #modal .tfoot`).forEach(f=>f.textContent=foot);
   SRC.cur=cur;
   renderSkin();
@@ -3004,7 +3013,7 @@ function progressSkin(){
   const p=S.pb,d=p?.item?.duration_ms||0,e=pos(),on=!!p?.is_playing;
   const set=(b,fn)=>root.querySelectorAll(`[data-bind="${b}"]`).forEach(fn);
   if(!S.sdrag){
-    set('time',x=>x.textContent=(D.remain&&x.closest('[data-act=remain]'))?'-'+fmt(d-e):fmt(e));
+    const F=p?.item?.mix?hms:fmt;set('time',x=>x.textContent=(D.remain&&x.closest('[data-act=remain]'))?'-'+F(d-e):F(e));
     root.querySelectorAll('.seek').forEach(s=>s.value=d?Math.round(e/d*1000):0);
   }
   set('remainneg',x=>x.textContent='-'+fmt(d-e));
@@ -3779,9 +3788,12 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.classList?.contain
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const R={files:[],fn:0,shuf:false,rep:'off',song:'',khz:0,tk:{},on:false,st:null,want:false,t0:0,n:0,vol:LS.get('rvol',80),mode:'',els:{},ctx:null,eq:null,retry:0,noCors:{},warned:false,res:[],
   useEq:LS.get('radioeq',!IS_IOS),q:LS.get('rq',{name:'',tag:'',cc:'',q:'0'}),
+  mixes:LS.get('mxfavs',[]),
   favs:LS.get('rfavs',null)||[['PulsRadio Dance','https://sc5.gergosnet.com/pulsHD.mp3','dance'],['PulsRadio Trance','https://sc4.gergosnet.com/pulstranceHD.mp3','trance'],['PulsRadio Club','https://sc7.gergosnet.com/mxHD.mp3','club, house'],['PulsRadio 90s','https://sc4.gergosnet.com/puls90HD.mp3','90s'],['PulsRadio 2000','https://sc7.gergosnet.com/puls00HD.mp3','2000s, trance'],['PulsRadio Lounge','https://sc7.gergosnet.com/relaxHD.mp3','lounge']]
     .map(([name,url,tags])=>({id:'u'+hashStr(url),name,url,codec:'MP3',br:192,ll:false,hls:false,tags,cc:'FR'}))};
 const rUri=s=>'radio:'+s.id;
+const rMix=()=>R.on&&!!R.st?.mix;
+const hms=ms=>{const s=Math.max(0,Math.floor((ms||0)/1000)),h=Math.floor(s/3600);return h?h+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0'):fmt(ms)};
 const rQual=s=>s.ll?(s.codec==='WAV'?'WAV':'FLAC'):[s.codec&&s.codec!=='UNKNOWN'?s.codec:'',s.br||''].filter(Boolean).join(' ')||'stream';
 const rKbps=s=>!s?.br?(s?.ll?'14H':'---'):s.br>999?Math.floor(s.br/100)+'H':String(s.br).padStart(3,' ');
 const rIsFav=s=>R.favs.some(f=>f.id===s.id||f.url===s.url);
@@ -3789,7 +3801,8 @@ function rSaveFavs(){LS.set('rfavs',R.favs);if(SRC.list?.isRadio){const L=radioL
 function rToggleFav(s){if(rIsFav(s)){R.favs=R.favs.filter(f=>f.id!==s.id&&f.url!==s.url);toast('Removed: '+s.name)}else{R.favs.push(s);toast('★ In your radio playlist: '+s.name)}rSaveFavs()}
 function rArt(s){const h=hashStr(s.name)%360,ini=s.name.replace(/[^\p{L}\p{N} ]/gu,' ').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'R';
   return'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 100 100"><rect width="100" height="100" fill="hsl(${h},55%,28%)"/><g fill="none" stroke="hsl(${h},80%,70%)" stroke-width="3" opacity=".55"><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="50"/></g><circle cx="50" cy="50" r="22" fill="hsl(${h},70%,48%)"/><text x="50" y="57" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="20" fill="#fff">${esc(ini)}</text></svg>`)}
-function rItem(s){if(s.file){const m=s.name.match(/^(?:\d{1,3}[.)\s-]+)?(.+?)\s+-\s+(.+)$/);return{id:rUri(s),uri:rUri(s),file:true,name:m?m[2]:s.name,duration_ms:s.dur||0,artists:[{name:m?m[1]:'Unknown artist'}],album:{name:'Music files',images:[{url:rArt(s)}]}}}
+function rItem(s){if(s.mix)return{id:rUri(s),uri:rUri(s),file:true,mix:true,name:s.name,duration_ms:s.dur||0,artists:[{name:s.dj}],album:{name:'Mixcloud',images:[{url:s.pic||rArt(s)}]}};
+  if(s.file){const m=s.name.match(/^(?:\d{1,3}[.)\s-]+)?(.+?)\s+-\s+(.+)$/);return{id:rUri(s),uri:rUri(s),file:true,name:m?m[2]:s.name,duration_ms:s.dur||0,artists:[{name:m?m[1]:'Unknown artist'}],album:{name:'Music files',images:[{url:rArt(s)}]}}}
   const it={id:rUri(s),uri:rUri(s),radio:true,station:s.name,name:s.name,duration_ms:0,artists:[{name:rQual(s)}],album:{name:'Internet radio',images:[{url:rArt(s)}]}};
   if(R.on&&s===R.st&&R.song){it.song=R.song;const m=R.song.match(/^(.+?)\s+[-–—]\s+(.+)$/);it.name=m?m[2]:R.song;it.artists=[{name:m?m[1]:s.name}];it.album.name=s.name}
   return it}
@@ -3825,40 +3838,40 @@ async function rTitle(n){
 function radioList(){const L={title:'Radio',isRadio:true,uris:[],next:null,items:[{label:'Find stations…',chev:true,action:()=>openRadio()},
     ...R.favs.map(s=>({label:s.name,sub:rQual(s),dur:0,radio:true,uri:rUri(s),art:rArt(s),action:()=>radioPlay(s)}))]};
   L.playAll=()=>R.favs[0]&&radioPlay(R.favs[0]);return L}
-function rPb(){const f=!!R.st.file;return{radio:!f,context:null,is_playing:R.want,progress_ms:rPos(),shuffle_state:f&&R.shuf,repeat_state:f?R.rep:'off',device:{id:'radio',name:f?'This device':'Radio on this device',type:'Radio',volume_percent:R.vol,supports_volume:true},item:rItem(R.st)}}
-const rList=()=>R.st?.file?R.files:R.favs;
-const rPos=()=>{if(R.st?.file){const a=R.els[R.mode];return a&&a.src===R.st.url?a.currentTime*1000:0}return R.want&&R.t0?Date.now()-R.t0:0};
+function rPb(){const f=!!R.st.file,x=!!R.st.mix;return{radio:!f&&!x,context:null,is_playing:R.want,progress_ms:rPos(),shuffle_state:f&&R.shuf,repeat_state:f?R.rep:'off',device:{id:'radio',name:f?'This device':'Radio on this device',type:'Radio',volume_percent:R.vol,supports_volume:!x},item:rItem(R.st)}}
+const rList=()=>R.st?.file?R.files:R.st?.mix?R.mixes:R.favs;
+const rPos=()=>{if(R.st?.mix)return mxPos();if(R.st?.file){const a=R.els[R.mode];return a&&a.src===R.st.url?a.currentTime*1000:0}return R.want&&R.t0?Date.now()-R.t0:0};
 const rHandles=(path,method,body)=>R.on&&/^\/me\/player(\/(play|pause|next|previous|seek|shuffle|repeat|volume|queue))?$/.test(path)&&!body;
 function radioApi(path,query){
   switch(path){
     case'/me/player':return rPb();
-    case'/me/player/play':R.st.file?fileResume():radioConnect();return null;
+    case'/me/player/play':R.st.file?fileResume():R.st.mix?mxResume():radioConnect();return null;
     case'/me/player/pause':radioHalt();return null;
     case'/me/player/next':radioStep(1);return null;
     case'/me/player/previous':radioStep(-1);return null;
     case'/me/player/volume':radioVol(+query.volume_percent);return null;
     case'/me/player/queue':{const L=rList(),i=L.findIndex(f=>f.id===R.st.id);return{queue:L.slice(i+1).concat(L.slice(0,Math.max(0,i))).map(rItem)}}
     case'/me/player/seek':{const a=R.els[R.mode];if(R.st.file&&a&&a.src===R.st.url){a.currentTime=(+query.position_ms||0)/1000;rRefresh()}return null}
-    case'/me/player/shuffle':if(R.st.file){R.shuf=String(query.state)==='true';return null}throw new Error('Radio is live - nothing to shuffle or repeat');
-    case'/me/player/repeat':if(R.st.file){R.rep=query.state;return null}throw new Error('Radio is live - nothing to shuffle or repeat');
+    case'/me/player/shuffle':if(R.st.file){R.shuf=String(query.state)==='true';return null}throw new Error(R.st.mix?'No shuffle or repeat on Mixcloud shows':'Radio is live - nothing to shuffle or repeat');
+    case'/me/player/repeat':if(R.st.file){R.rep=query.state;return null}throw new Error(R.st.mix?'No shuffle or repeat on Mixcloud shows':'Radio is live - nothing to shuffle or repeat');
   }
   return null;
 }
 function radioPlay(s){
   if(!R.on&&S.pb?.is_playing)api('/me/player/pause',{method:'PUT'}).catch(()=>{});
   R.on=true;R.st=s;R.retry=0;radioConnect();
-  const src=s.file?'files':'radio';if(SRC.val!==src)loadSource(src);
+  const src=s.file?'files':s.mix?'mix':'radio';if(SRC.val!==src)loadSource(src);
   if(/^[0-9a-f]{8}-/.test(s.id))rGet('/json/url/'+s.id).catch(()=>{});
   soon();
 }
-function radioStep(d){const L=rList();if(!L.length)return toast(R.st?.file?'No music files open':'No favourite stations yet');const i=L.findIndex(f=>f.id===R.st.id);
+function radioStep(d){const L=rList();if(!L.length)return toast(R.st?.file?'No music files open':R.st?.mix?'No favourite shows yet':'No favourite stations yet');const i=L.findIndex(f=>f.id===R.st.id);
   if(R.st.file&&R.shuf&&d>0&&L.length>1){let j;do{j=Math.floor(Math.random()*L.length)}while(j===i);return radioPlay(L[j])}
   radioPlay(L[i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length])}
 function radioVol(v){R.vol=v;LS.set('rvol',v);const f=Math.pow(v/100,1.6)*SL.fade;if(R.els.plain)R.els.plain.volume=f;if(R.eq)R.eq.out.gain.setTargetAtTime(f,R.ctx.currentTime,.02)}
-function rDrop(){R.n++;R.song='';R.khz=0;clearTimeout(R.tm);clearTimeout(R.tt);if(R.hls){R.hls.destroy();R.hls=null}
+function rDrop(keepMx){if(!keepMx)mxOff();R.n++;R.song='';R.khz=0;clearTimeout(R.tm);clearTimeout(R.tt);if(R.hls){R.hls.destroy();R.hls=null}
   Object.values(R.els).forEach(a=>{a.pause();if(a.getAttribute('src')){a.removeAttribute('src');a.load()}});
   if(AU.mode==='radio'){AU.an=null;AU.mode='sim';updAudChips()}}
-function radioHalt(){R.want=false;if(R.st?.file){clearTimeout(R.tm);R.els[R.mode]?.pause()}else{R.t0=0;rDrop()}rMedia();rRefresh()}
+function radioHalt(){if(R.st?.mix)mxPause();R.want=false;if(R.st?.mix){}else if(R.st?.file){clearTimeout(R.tm);R.els[R.mode]?.pause()}else{R.t0=0;rDrop()}rMedia();rRefresh()}
 function radioOff(){if(!R.on)return;radioHalt();rDrop();R.on=false;R.st=null;S.pb=null;S.next=null;S.queue=[];
   if(navigator.mediaSession){navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}}
 function rRefresh(){if(R.on){S.pb=rPb();S.at=Date.now();render()}rMark()}
@@ -3885,7 +3898,7 @@ function eqApply(){
 function eqTouched(){eqApply();if(R.on&&R.want&&R.mode==='plain'&&!R.warned){R.warned=true;toast(R.useEq?'This station doesn’t let web apps change its sound, so the EQ is look only here':'Real EQ is off - turn it on under Radio')}}
 function rHlsLib(){return window.Hls?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js';s.onload=ok;s.onerror=()=>no(new Error('Couldn’t load the HLS player'));document.head.appendChild(s)})}
 function radioConnect(kind,at){
-  const s=R.st;if(!s)return;rDrop();const n=R.n;R.want=true;R.t0=0;
+  const s=R.st;if(!s)return;if(s.mix)return mxConnect();rDrop();const n=R.n;R.want=true;R.t0=0;
   kind=kind||(R.useEq&&!R.noCors[s.url]?'eq':'plain');R.mode=kind;
   const a=rEl(kind),live=()=>n===R.n;radioVol(R.vol);
   if(kind==='eq')R.ctx.resume();
@@ -3906,7 +3919,7 @@ function radioConnect(kind,at){
   else{a.src=s.url;go()}
   rRefresh();
 }
-function rMedia(){const m=navigator.mediaSession;if(!m||!R.st)return;
+function rMedia(){const m=navigator.mediaSession;if(!m||!R.st)return;if(R.st.mix){m.metadata=null;return} // Mixcloud's player shows its own
   try{m.metadata=new MediaMetadata({title:rItem(R.st).name,artist:artists(rItem(R.st)),album:R.song?R.st.name:R.st.file?'Music files':'RetroSpin radio',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});m.playbackState=R.want?'playing':'paused';
     Object.entries({play:()=>R.st.file?fileResume():radioConnect(),pause:radioHalt,stop:radioHalt,nexttrack:()=>radioStep(1),previoustrack:()=>radioStep(-1)}).forEach(([k,f])=>m.setActionHandler(k,()=>R.on&&f()))}catch{}}
 
@@ -3937,6 +3950,99 @@ function fileAdd(picked,append){
 function filePick(append){const i=document.createElement('input');i.type='file';i.multiple=true;i.accept='audio/*';i.onchange=()=>i.files.length&&fileAdd(i.files,append);i.click()}
 function fileRemove(uri){const i=R.files.findIndex(f=>rUri(f)===uri);if(i<0)return toast('Tap a file first, then REM');const s=R.files[i];
   if(R.on&&R.st===s){radioOff();render()}URL.revokeObjectURL(s.url);R.files.splice(i,1);filesRefresh()}
+
+/* ================= MIXCLOUD (only in GRÅ so far) =================
+   Mixcloud gives no sound streams to other apps, so shows play in Mixcloud's own player bar, which must stay visible.
+   RetroSpin steers it (play, pause, position) and searches the public directory. No volume or tone control there. */
+const MX={el:null,w:null,mk:null,key:'',pos:0,at:0,go:false,busy:false,got:false,pend:null,knob:null,hold:0,tm:0,tw:0,res:[],next:'',msg:'',lib:null};
+const mxNow=()=>{const p=MX.pos+(MX.go&&MX.at?Date.now()-MX.at:0);return R.st?.dur?Math.min(p,R.st.dur):p};
+const mxPos=()=>MX.knob??MX.pend??mxNow();
+const mxSay=()=>toast('Tap ▶ in the Mixcloud bar to start. If that button is grey, the show is only for Mixcloud subscribers');
+function mxLib(){return MX.lib||(MX.lib=window.Mixcloud?.PlayerWidget?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://widget.mixcloud.com/media/js/widgetApi.js';s.onload=ok;s.onerror=()=>{s.remove();MX.lib=null;no(new Error('script'))};document.head.appendChild(s)}))}
+function mxOff(){if(!MX.el)return;MX.el.remove();clearTimeout(MX.tm);clearTimeout(MX.tw);Object.assign(MX,{el:null,w:null,mk:null,key:'',pos:0,at:0,go:false,busy:false,got:false,pend:null,knob:null});document.body.classList.remove('mx')}
+async function mxMake(s){
+  const f=MX.el=document.createElement('iframe');f.title='Mixcloud player';f.allow='autoplay; encrypted-media';f.src='https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&feed='+encodeURIComponent(s.key);MX.key=s.key;
+  $('#mxbar').replaceChildren(f);document.body.classList.add('mx');
+  await mxLib();if(MX.el!==f)return;
+  const w=Mixcloud.PlayerWidget(f);await w.ready;if(MX.el!==f)return;
+  const mine=g=>(...a)=>{if(MX.el===f&&rMix())g(...a)},E=w.events;
+  E.progress?.on(mine((p,d)=>{ // both in seconds
+    if(d>0&&Math.abs((R.st.dur||0)-d*1000)>1500){R.st.dur=Math.round(d*1000);if(R.mixes.includes(R.st))LS.set('mxfavs',R.mixes);rRefresh()}
+    if(p>0){MX.got=true;if(MX.busy){MX.busy=false;clearTimeout(MX.tw)}}
+    if(MX.pend==null&&Date.now()>MX.hold){MX.pos=p*1000;MX.at=Date.now()}slTick()}));
+  E.play?.on(mine(()=>{MX.at=Date.now();MX.go=true;const c=!R.want||!R.t0;R.want=true;R.t0=R.t0||Date.now();if(c)rRefresh()}));
+  E.pause?.on(mine(()=>{if(MX.busy)return;MX.pos=mxNow();MX.go=false;if(R.want){R.want=false;rRefresh()}}));
+  E.ended?.on(mine(()=>{const i=R.mixes.findIndex(x=>x.id===R.st.id);MX.go=false;i>=0&&i<R.mixes.length-1?radioPlay(R.mixes[i+1]):radioHalt()}));
+  E.error?.on(mine(()=>{MX.busy=false;MX.go=false;R.want=false;rRefresh();toast(`Mixcloud can’t play ${R.st.name}`)}));
+  MX.w=w;
+}
+async function mxConnect(){
+  const s=R.st;rDrop(true);const n=R.n,live=()=>n===R.n&&R.st===s;clearTimeout(MX.tm);clearTimeout(MX.tw);
+  R.want=true;R.t0=0;R.mode='mix';Object.assign(MX,{pos:0,at:0,go:false,busy:true,got:false,pend:null,knob:null,hold:0});rMedia();rRefresh();
+  const late=()=>{MX.busy=false;MX.go=false;R.want=false;rRefresh()};
+  try{await Promise.race([MX.mk=MX.mk||mxMake(s),new Promise((_,no)=>{MX.tw=setTimeout(()=>no(new Error('time')),20000)})])}
+  catch{if(live()){late();mxOff();toast('Couldn’t open Mixcloud’s player - check your connection, or an ad blocker may stop it')}return}
+  if(!live())return;clearTimeout(MX.tw);
+  if(MX.key!==s.key){MX.key=s.key;MX.w.load(s.key,true)}else MX.w.play();
+  MX.tw=setTimeout(()=>{if(live()&&!MX.got&&R.want){late();mxSay()}},9000);
+}
+function mxResume(){if(!MX.w||MX.key!==R.st.key)return mxConnect();const n=R.n;R.want=true;MX.w.play();rRefresh();clearTimeout(MX.tw);MX.tw=setTimeout(()=>{if(n===R.n&&rMix()&&R.want&&!MX.go){R.want=false;rRefresh();mxSay()}},5000)}
+function mxPause(){MX.pos=mxNow();MX.go=false;MX.busy=false;clearTimeout(MX.tw);MX.w?.pause()}
+/* Without a Mixcloud subscription a listener gets a few jumps per show and hour, so a drag sends one jump, not many */
+function mxJump(ms,now){if(!MX.w||!R.st?.dur)return toast('The show isn’t ready yet');MX.pend=Math.max(0,Math.min(R.st.dur-5000,ms));clearTimeout(MX.tm);MX.tm=setTimeout(mxSend,now?0:600)}
+async function mxSend(){
+  const to=MX.pend,w=MX.w,n=R.n;if(to==null||!w)return;graMsg('JUMP TO '+hms(to));let ok=true;
+  try{ok=await Promise.race([w.seek(to/1000),new Promise(r=>setTimeout(r,5000,true))])}catch{ok=false}
+  if(n!==R.n||MX.pend!==to)return;
+  if(ok===false)toast('Mixcloud didn’t allow the jump. Without a subscription you get 6 forward and 6 back per show and hour');
+  else{MX.pos=to;MX.at=Date.now();MX.hold=Date.now()+1200}
+  MX.pend=null;rRefresh()}
+
+function mxShow(x){
+  if(!/^\/[^/]+\/[^/]+\/$/.test(x?.key||''))return null;const p=x.pictures||{},pic=[p.medium,p['320wx320h'],p.large,p.small].find(u=>/^https:/.test(u||''))||'';
+  return{id:'m'+hashStr(x.key),mix:true,key:x.key,url:'https://www.mixcloud.com'+x.key,name:String(x.name||'Untitled show').slice(0,140),dj:String(x.user?.name||x.key.split('/')[1]).slice(0,80),dur:(+x.audio_length||0)*1000,pic,ex:!!(x.is_exclusive||x.is_select)}}
+function mixList(){const L={title:'Mixcloud',isMix:true,uris:[],next:null,items:[{label:'Find shows…',chev:true,action:()=>openMix()},
+    ...R.mixes.map(s=>({label:s.name,sub:s.dj,dur:s.dur||0,file:true,uri:rUri(s),art:s.pic||rArt(s),action:()=>radioPlay(s)}))]};
+  L.playAll=()=>R.mixes[0]&&radioPlay(R.mixes[0]);return L}
+function mxSave(){LS.set('mxfavs',R.mixes);if(SRC.list?.isMix){const L=mixList();L.onUpdate=renderLists;SRC.list=L;SRC.cur=undefined;renderLists()}}
+const mxFav=s=>R.mixes.some(f=>f.key===s.key);
+function mxToggle(s){if(mxFav(s)){R.mixes=R.mixes.filter(f=>f.key!==s.key);toast('Removed: '+s.name)}else{R.mixes.push(s);toast(R.mixes.length<7?`★ ${s.name} is on button ${R.mixes.length}`:'★ In your favourite shows: '+s.name)}mxSave()}
+async function mxGet(u){
+  const r=await fetch(u,{signal:AbortSignal.timeout(12000),credentials:'omit'});
+  if(r.status===403||r.status===429){const w=Math.ceil((+r.headers.get('retry-after')||60)/60);throw Object.assign(new Error('wait'),{say:`Mixcloud asks for a pause after many searches. Try again in ${w} minute${w===1?'':'s'}.`})}
+  if(r.status===404)throw Object.assign(new Error('404'),{say:'Mixcloud doesn’t know that show.'});
+  if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+const mxLink=q=>q.match(/mixcloud\.com\/([^/?#\s]+)\/([^/?#\s]+)/i);
+const MXG=['trance','techno','house','ambient','90s','drum and bass','disco','lounge'];
+function mxRow(s,i,k){const f=mxFav(s);return`<div class="rrow" data-k="${k}" data-ri="${i}" data-u="${esc(rUri(s))}">${k==='f'?`<button class="rdrag" aria-label="Move ${esc(s.name)}, place ${i+1}. Drag, or use the arrow keys">${i+1}<i></i></button>`:''}<img class="mxc" src="${esc(s.pic||rArt(s))}" alt="" loading="lazy"><button class="rgo"><b>${esc(s.name)}</b><small>${esc(s.dj)}${s.ex?' · subscribers only':''}</small></button>${s.dur?`<span class="rq">${hms(s.dur)}</span>`:''}<button class="rfav${f?' on':''}" aria-label="${f?'Remove from':'Add to'} favourite shows">${f?'★':'☆'}</button></div>`}
+function openMix(){
+  openSheet('Mixcloud',`<div class="rform" style="grid-template-columns:1fr auto"><input id="mQ" type="search" placeholder="DJ, show or genre" value="${esc(LS.get('mxq',''))}" autocomplete="off" aria-label="Search Mixcloud"><button class="opt primary" id="mGo" style="margin:0;padding:0 18px;width:auto;justify-content:center">Search</button></div>
+    <div class="rchips">${MXG.map(g=>`<button data-g="${g}">${g}</button>`).join('')}</div>
+    <div id="mRes" aria-live="polite"></div><button class="opt" id="mMore" hidden style="justify-content:center">More shows</button>
+    <div class="lbl">Your favourite shows</div><p class="note">The first six are on buttons 1-6. Drag ≡ to change the order, or hold a button to store the show that plays.</p><div id="mFavs"></div>
+    ${R.on?'<button class="opt" id="mBack">Back to Spotify<span>stops the show</span></button>':''}
+    <p class="note">Shows play in Mixcloud’s own player, in the bar on the screen. You can also paste a link to a show in the search box. Some shows are only for Mixcloud subscribers. Without a subscription you can jump 6 times forward and 6 back per show and hour.</p>`,m=>{
+    const q=s=>m.querySelector(s),sheet=q('.sheet');let sn=0;
+    const favs=()=>{q('#mFavs').innerHTML=R.mixes.map((s,i)=>mxRow(s,i,'f')).join('')||'<p class="note">Empty - tap ☆ on a show.</p>';rMark()};
+    const show=()=>{q('#mRes').innerHTML=(MX.msg?`<p class="note">${esc(MX.msg)}</p>`:'')+MX.res.map((s,i)=>mxRow(s,i,'r')).join('');q('#mMore').hidden=!MX.next;rMark()};
+    const chips=()=>m.querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('on',b.dataset.g===q('#mQ').value.trim().toLowerCase()));
+    const run=async more=>{
+      const n=++sn,t=q('#mQ').value.trim(),l=mxLink(t);if(!t&&!more)return q('#mQ').focus();const u=more?MX.next:l?`https://api.mixcloud.com/${l[1]}/${l[2]}/`:'https://api.mixcloud.com/search/?'+new URLSearchParams({q:t,type:'cloudcast',limit:20});
+      LS.set('mxq',l?'':t);chips();if(!more){MX.res=[];MX.next='';MX.msg='Searching…';show()}else q('#mMore').textContent='Loading…';
+      try{const j=await mxGet(u);if(n!==sn||!m.contains(sheet))return;const A=(l&&!more?[j]:j.data||[]).map(mxShow).filter(s=>s&&!MX.res.some(r=>r.key===s.key));
+        MX.res=MX.res.concat(A);MX.next=/^https:\/\/api\.mixcloud\.com\//.test(j.paging?.next||'')&&A.length?j.paging.next:'';MX.msg=MX.res.length?'':'No shows found.'}
+      catch(e){if(n!==sn||!m.contains(sheet))return;MX.msg=e.say||'Couldn’t reach Mixcloud - check your connection and try again.'}
+      q('#mMore').textContent='More shows';const y=sheet.scrollTop;show();sheet.scrollTop=y};
+    q('#mGo').onclick=()=>run();q('#mMore').onclick=()=>run(true);q('#mQ').onkeydown=e=>{if(e.key==='Enter'){e.target.blur();run()}};
+    m.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{q('#mQ').value=b.dataset.g;run()});
+    sheet.addEventListener('click',e=>{const r=e.target.closest('.rrow');if(!r||e.target.closest('.rdrag'))return;const s=(r.dataset.k==='f'?R.mixes:MX.res)[+r.dataset.ri];if(!s)return;
+      if(e.target.closest('.rfav')){mxToggle(s);const y=sheet.scrollTop;favs();show();sheet.scrollTop=y}
+      else if(rMix()&&R.want&&R.st.key===s.key)radioHalt();else radioPlay(R.mixes.find(f=>f.key===s.key)||s)});
+    rSortable(q('#mFavs'),sheet,favs,'mixes',mxSave);
+    if(q('#mBack'))q('#mBack').onclick=()=>{closeSheet();loadSource('auto')};
+    chips();favs();if(MX.res.length||MX.msg&&MX.msg!=='Searching…')show();
+  });
+}
 
 /* ---------- directory search ---------- */
 async function rGet(path,params){
@@ -4011,9 +4117,9 @@ function openRadio(){
   });
 }
 /* drag a station up or down by its handle */
-function rSortable(box,sheet,redraw){
+function rSortable(box,sheet,redraw,key='favs',keep=rSaveFavs){
   let row=null,id=null,y0=0,cy=0,raf=0;
-  const save=f=>{const L=[...box.querySelectorAll('.rrow')].map(r=>R.favs[+r.dataset.ri]);if(L.some((s,i)=>s!==R.favs[i])){R.favs=L;rSaveFavs()}redraw();f&&box.querySelectorAll('.rdrag')[f.i]?.focus()};
+  const save=f=>{const L=[...box.querySelectorAll('.rrow')].map(r=>R[key][+r.dataset.ri]);if(L.some((s,i)=>s!==R[key][i])){R[key]=L;keep()}redraw();f&&box.querySelectorAll('.rdrag')[f.i]?.focus()};
   const place=()=>{const top=()=>row.offsetTop-sheet.scrollTop;let d=cy-y0;
     for(;;){const n=row.nextElementSibling,p=row.previousElementSibling;
       if(n&&d>n.offsetHeight/2+4){const b=top();box.insertBefore(n,row);y0+=top()-b}else if(p&&d<-p.offsetHeight/2-4){const b=top();box.insertBefore(p,row.nextSibling);y0+=top()-b}else break;d=cy-y0}
@@ -4490,13 +4596,13 @@ addEventListener('resize',()=>{AMP.key=''});
 /* ================= GRÅ: grey hi-fi, own design ================= */
 PAL.gra={amber:{name:'Amber',c:'#ffc552',vars:{'--lamp':'#ffc552'}},red:{name:'Red',c:'#ff5a45',vars:{'--lamp':'#ff5a45'}},green:{name:'Green',c:'#5dea7c',vars:{'--lamp':'#5dea7c'}}};
 const GRA={b:LS.get('gbass',0),t:LS.get('gtreb',0),msg:'',until:0,vol:null,pk:[0,0],lv:[0,0],warned:false};
-const graSrc=()=>R.on?(R.st?.file?'files':'radio'):'spotify';
+const graSrc=()=>R.on?(R.st?.file?'files':R.st?.mix?'mixcloud':'radio'):'spotify';
 const graVal=k=>k==='bal'?Math.round(AMP.bal/10):GRA[k];
 const graTxt=(k,v)=>k==='bal'?(v?`BALANCE ${v<0?'L':'R'}${Math.abs(v)}`:'BALANCE MID'):`${k==='b'?'BASS':'TREBLE'} ${v>0?'+':''}${v}`;
 function graMsg(t){GRA.msg=t;GRA.until=performance.now()+1500}
 function graSet(k,v){v=Math.max(-10,Math.min(10,v));if(k==='bal')AMP.bal=Math.round(v)*10;else{GRA[k]=Math.round(v);LS.set(k==='b'?'gbass':'gtreb',GRA[k])}
   graMsg(graTxt(k,graVal(k)));eqApply();graKnobs()}
-function graWarn(){if(GRA.warned)return;const t=!R.on?'Spotify doesn’t let other apps change its sound - these knobs work on radio and your own files':R.mode==='plain'?(R.useEq?'This station doesn’t let web apps change its sound':'Real EQ is off - turn it on under Radio'):'';if(t){GRA.warned=true;toast(t)}}
+function graWarn(){if(GRA.warned)return;const t=rMix()?'Mixcloud plays in its own player - bass, treble and balance can’t reach it':!R.on?'Spotify doesn’t let other apps change its sound - these knobs work on radio and your own files':R.mode==='plain'?(R.useEq?'This station doesn’t let web apps change its sound':'Real EQ is off - turn it on under Radio'):'';if(t){GRA.warned=true;toast(t)}}
 function graKnobs(){document.querySelectorAll('.gkn').forEach(e=>{const v=graVal(e.dataset.gk);e.style.setProperty('--rot',v*13.5+'deg');e.setAttribute('aria-valuenow',v)});
   document.querySelectorAll('[data-gl]').forEach(e=>{e.value=graVal(e.dataset.gl)});document.querySelectorAll('[data-gv]').forEach(e=>{const v=graVal(e.dataset.gv);e.textContent=e.dataset.gv==='bal'?(v?(v<0?'L ':'R ')+Math.abs(v):'middle'):(v>0?'+':'')+v})}
 document.addEventListener('input',e=>{const k=e.target.dataset?.gl;if(k)graSet(k,+e.target.value)});
@@ -4515,17 +4621,17 @@ document.addEventListener('change',e=>{if(e.target.dataset?.gl)graWarn()});
 /* what GRÅ and the two cars share: volume read-out, lit source and station buttons, level */
 function graTick(root,src,p){const vol=p?.device?.volume_percent;
   if(vol!=null&&GRA.vol!=null&&vol!==GRA.vol)graMsg('VOLUME '+vol);if(vol!=null)GRA.vol=vol;
-  if(R.on&&!R.st.file&&GRA.last!==R.st.id){GRA.last=R.st.id;LS.set('glast',R.st.id)}
+  if(R.on&&!R.st.file&&GRA.last!==R.st.id){GRA.last=R.st.id;LS.set(R.st.mix?'mxlast':'glast',R.st.id)}
   const L=R.on?rList():null,ci=L?L.findIndex(f=>f.id===R.st.id):SRC.pls.findIndex(x=>x.uri===p?.context?.uri),key=src+ci;
   if(root._gk!==key){root._gk=key;root.querySelectorAll('[data-act=gsrc]').forEach(b=>b.classList.toggle('on',b.dataset.k===src));root.querySelectorAll('[data-act=gpre]').forEach((b,i)=>b.classList.toggle('on',i===ci))}
 }
 function graLv(i,t,on){const v=(AU.an?Math.max(0,Math.min(1,(20*Math.log10(AU.rms+1e-5)+38)/38+(i?-.02:.02))):proLv(i*3+1,t,on))*(1-Math.max(0,(i?-1:1)*AMP.bal/100)*(R.mode==='eq'&&R.on?1:0));return GRA.lv[i]+=(v-GRA.lv[i])*(v>GRA.lv[i]?.5:.14)}
 /* hold a station button: the station that plays moves there (they swap places) */
-function graStore(n){const s=R.st,L=R.favs,i=L.findIndex(f=>f.id===s.id||f.url===s.url);if(i===n)return toast(`${s.name} is already on button ${n+1}`);
+function graStore(n){const s=R.st,L=rList(),i=L.findIndex(f=>f.id===s.id||f.url===s.url);if(i===n)return toast(`${s.name} is already on button ${n+1}`);
   if(i>=0){n=Math.min(n,L.length-1);[L[i],L[n]]=[L[n],L[i]]}else if(n<L.length){const o=L[n];L[n]=s;L.push(o)}else{L.push(s);n=L.length-1}
-  rSaveFavs();toast(`${s.name} is now on button ${n+1}`)}
+  s.mix?mxSave():rSaveFavs();toast(`${s.name} is now on button ${n+1}`)}
 (function(){let tm=0,held=false,x=0,y=0;const off=()=>clearTimeout(tm);
-  document.addEventListener('pointerdown',e=>{held=false;off();const b=e.target.closest('[data-act=gpre]');if(!b||graSrc()!=='radio')return;x=e.clientX;y=e.clientY;tm=setTimeout(()=>{held=true;try{navigator.vibrate?.(30)}catch{}graStore(+b.dataset.n)},650)});
+  document.addEventListener('pointerdown',e=>{held=false;off();const b=e.target.closest('[data-act=gpre]');if(!b||!/radio|mixcloud/.test(graSrc()))return;x=e.clientX;y=e.clientY;tm=setTimeout(()=>{held=true;try{navigator.vibrate?.(30)}catch{}graStore(+b.dataset.n)},650)});
   document.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>12)off()});document.addEventListener('pointerup',off);document.addEventListener('pointercancel',off);
   document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-act=gpre]'))e.preventDefault()});
   document.addEventListener('click',e=>{if(held){held=false;if(e.target.closest('[data-act=gpre]')){e.stopPropagation();e.preventDefault()}}},true)})();
@@ -4596,7 +4702,9 @@ function drawGra(root,t,dt){
   const tx=(id,v)=>{const e=$(id);if(e.textContent!==v)e.textContent=v};
   graTick(root,src,p);
   if(GRA.pal!==getPal('gra')||!GRA.init){GRA.init=true;GRA.pal=getPal('gra');graKnobs();root.querySelectorAll('[data-act=glamp]').forEach(b=>b.classList.toggle('on',b.dataset.k===GRA.pal))}
-  tx('#gSrc',src.toUpperCase());tx('#gQ',R.on?rQual(R.st):'STEREO');tx('#gSt',R.on&&!R.st.file?(on?(R.t0?'LIVE':'TUNING'):'STOP'):on?'PLAY':p?'PAUSE':'STOP');
+  const mx=rMix();if(GRA.mx!==mx){GRA.mx=mx;root.classList.toggle('mixed',mx);tx('#gVl',mx?'Position in show':'Volume');root.querySelector('.gvol').title=mx?'Position in show - turn and let go to jump. Tap: play / pause':'Volume - turn. Tap: play / pause'}
+  if(mx){const i=R.mixes.findIndex(f=>f.id===R.st.id),d=R.st.dur;tx('#gQ',(i>=0?'SHOW '+(i+1)+'  ':'')+(d?hms(d):''));root.querySelector('.gvol i').style.setProperty('--rot',(-135+270*(d?mxPos()/d:0)).toFixed(1)+'deg')}
+  tx('#gSrc',src.toUpperCase());if(!mx)tx('#gQ',R.on?rQual(R.st):'STEREO');tx('#gSt',mx?(on?(MX.go?'PLAY':'LOADING'):'PAUSE'):R.on&&!R.st.file?(on?(R.t0?'LIVE':'TUNING'):'STOP'):on?'PLAY':p?'PAUSE':'STOP');
   const nm=tr?.name||'Nothing playing',te=$('#gTit');
   if(GRA.nm!==nm||GRA.w!==te.parentNode.clientWidth||now-GRA.mt>5000&&!GRA.scr){GRA.nm=nm;GRA.w=te.parentNode.clientWidth;te.textContent=nm;GRA.scr=te.offsetWidth>GRA.w;GRA.mt=now;GRA.mi=-1}
   if(GRA.scr){const f=nm+'   ·   ',i=Math.max(0,Math.floor((now-GRA.mt-1500)/260))%f.length;if(i!==GRA.mi){GRA.mi=i;te.textContent=(f+f).slice(i,i+f.length)}}
@@ -5039,11 +5147,12 @@ const ACT={
 Object.assign(ACT,{
   tnight:()=>{$('#sk-troll').classList.remove('wake');LS.set('tnight',!LS.get('tnight',false))},
   glamp:b=>setPal('gra',b.dataset.k),
-  gsrc:b=>{const k=b.dataset.k;if(k===graSrc())return openList();GRA.warned=false;
+  gsrc:b=>{const k=b.dataset.k;if(k===graSrc())return k==='mixcloud'?openMix():openList();GRA.warned=false;
     if(k==='spotify')loadSource('auto');
     else if(k==='radio')R.favs.length?radioPlay(R.favs.find(f=>f.id===LS.get('glast',''))||R.favs[0]):openRadio();
+    else if(k==='mixcloud')R.mixes.length?radioPlay(R.mixes.find(f=>f.id===LS.get('mxlast',''))||R.mixes[0]):openMix();
     else R.files.length?radioPlay(R.files[0]):filePick()},
-  gpre:b=>{const n=+b.dataset.n,k=graSrc();if(k==='spotify')return preset(n);const L=rList();L[n]?radioPlay(L[n]):toast(k==='radio'?`Button ${n+1} is empty - hold it while a station plays to store it`:`No file on button ${n+1}`)}
+  gpre:b=>{const n=+b.dataset.n,k=graSrc();if(k==='spotify')return preset(n);const L=rList();L[n]?radioPlay(L[n]):toast(k!=='files'?`Button ${n+1} is empty - hold it while a ${k==='radio'?'station':'show'} plays to store it`:`No file on button ${n+1}`)}
 });
 Object.assign(ACT,{
   spacc:()=>{const ks=Object.keys(SPACC),n=ks[(ks.indexOf(LS.get('spacc','green'))+1)%ks.length];LS.set('spacc',n);proExtras('studio');proExtras('djstudio');toast('LED colour: '+SPACC[n][0])},
@@ -5081,17 +5190,18 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('.bprog,.gs
   const r=b.getBoundingClientRect();seekTo((e.clientX-r.left)/r.width*S.pb.item.duration_ms);progressSkin()});
 function setupKnobs(){
   document.querySelectorAll('.knob').forEach(k=>{
-    let id=null,last=0,acc=0,moved=0;
+    let id=null,last=0,acc=0,moved=0,jump=false;
     const ang=e=>{const r=k.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))};
-    k.addEventListener('pointerdown',e=>{activateSdk();try{k.setPointerCapture(e.pointerId)}catch{}id=e.pointerId;last=ang(e);acc=0;moved=0});
+    k.addEventListener('pointerdown',e=>{activateSdk();try{k.setPointerCapture(e.pointerId)}catch{}id=e.pointerId;last=ang(e);acc=0;moved=0;jump=k.classList.contains('gvol')&&rMix()});
     k.addEventListener('pointermove',e=>{
       if(e.pointerId!==id)return;
       const a=ang(e);let d=a-last;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;last=a;acc+=d;moved+=Math.abs(d);
+      if(jump){if(rMix()&&R.st.dur&&MX.w&&moved>.06){MX.knob=Math.max(0,Math.min(R.st.dur-5000,(MX.knob??mxPos())+d*180/Math.PI/270*R.st.dur));graMsg('JUMP TO '+hms(MX.knob))}return}
       const step=.1;let ch=0;while(acc>step){acc-=step;ch+=2}while(acc<-step){acc+=step;ch-=2}
       if(ch&&S.pb?.device){setVol((S.pb.device.volume_percent??50)+ch);k.querySelector('i').style.setProperty('--rot',(-135+2.7*S.pb.device.volume_percent)+'deg')}
     });
-    k.addEventListener('pointerup',e=>{if(e.pointerId!==id)return;id=null;if(moved<.15)togglePlay()});
-    k.addEventListener('pointercancel',()=>{id=null});
+    k.addEventListener('pointerup',e=>{if(e.pointerId!==id)return;id=null;if(jump){const to=MX.knob;MX.knob=null;if(to!=null)mxJump(to,true);else if(moved<=.06)togglePlay();else toast('The show isn’t ready yet');return}if(moved<.15)togglePlay()});
+    k.addEventListener('pointercancel',()=>{id=null;if(jump)MX.knob=null});
   });
 }
 document.querySelectorAll('[data-ico]').forEach(b=>{const tx=b.textContent.trim();b.innerHTML=I[b.dataset.ico]+(tx?'<span>'+tx+'</span>':'')});
@@ -5718,7 +5828,7 @@ async function openDevices(msg){
     '<button class="opt" id="dRef">Refresh<span>↻</span></button>';
   openSheet('Play on…',h,m=>{
     m.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{
-      LS.set('device',b.dataset.id);closeSheet();activateSdk();const wasR=R.on;radioOff();if(wasR&&(SRC.val==='radio'||SRC.val==='files'))loadSource('auto');
+      LS.set('device',b.dataset.id);closeSheet();activateSdk();const wasR=R.on;radioOff();if(wasR&&(SRC.val==='radio'||SRC.val==='files'||SRC.val==='mix'))loadSource('auto');
       cmd(()=>api('/me/player',{method:'PUT',body:{device_ids:[b.dataset.id],play:!!S.pb?.is_playing}}));
     });
     m.querySelector('#dRef').onclick=()=>openDevices();
@@ -5759,12 +5869,12 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now(
    awake to send the stop: on a phone the screen is kept on, and goes almost black after a while. */
 const SL={at:0,min:0,fade:1,lock:null,want:false,idle:0,busy:false,shown:''};
 const slLeft=()=>Math.max(0,SL.at-Date.now());
-const slAwake=()=>!!SL.at&&IS_MOBILE&&!R.on&&!!S.pb?.is_playing;
+const slAwake=()=>!!SL.at&&IS_MOBILE&&(!R.on||rMix())&&!!S.pb?.is_playing;
 function slFade(f){if(f===SL.fade)return;SL.fade=f;if(R.on)radioVol(R.vol)}
 async function slLock(on){
   if(on&&!SL.lock&&!SL.want&&!document.hidden){
     SL.want=true;try{const l=await navigator.wakeLock.request('screen');SL.lock=l;l.addEventListener('release',()=>{if(SL.lock===l)SL.lock=null});if(!slAwake())slLock(false)}
-    catch{if(!SL.warned){SL.warned=true;toast('Keep the screen on, or the timer can’t stop Spotify')}}
+    catch{if(!SL.warned){SL.warned=true;toast(`Keep the screen on, or the timer can’t stop ${rMix()?'Mixcloud':'Spotify'}`)}}
     SL.want=false}
   else if(!on&&SL.lock){const l=SL.lock;SL.lock=null;l.release().catch(()=>{})}
 }
@@ -5794,7 +5904,7 @@ function openSleep(){
     `<div class="grid2" style="margin-bottom:8px">${[20,30,45,60].map(m=>`<button class="opt${SL.at&&SL.min===m?' on':''}" data-sl="${m}" style="justify-content:center;min-height:52px;font-weight:600">${m} minutes</button>`).join('')}</div>`+
     (SL.at?'<button class="opt" id="slOff" style="justify-content:center">Turn off the timer</button>':'')+
     `<p class="note"><b>Radio and your own files:</b> you can lock the screen. The sound fades out at the end.</p>`+
-    (IS_MOBILE?'<p class="note"><b>Spotify:</b> leave RetroSpin open and don’t lock the screen, or it can’t stop the music. The screen stays on and goes almost black after 30 seconds.</p>':'<p class="note"><b>Spotify:</b> leave RetroSpin open in the browser.</p>'),
+    (IS_MOBILE?'<p class="note"><b>Spotify and Mixcloud:</b> leave RetroSpin open and don’t lock the screen, or it can’t stop the music. The screen stays on and goes almost black after 30 seconds.</p>':'<p class="note"><b>Spotify and Mixcloud:</b> leave RetroSpin open in the browser.</p>'),
     m=>{m.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>{const n=+b.dataset.sl;slSet(n);closeSheet();toast(`Music stops in ${n} minutes`)});
       const o=m.querySelector('#slOff');if(o)o.onclick=()=>{slSet(0);closeSheet();toast('Sleep timer off')}})}
 (function(){
@@ -5899,6 +6009,7 @@ function openSettings(){
 }
 function setSkin(s){
   if(!SKINS[s])s='deck';
+  if(s!=='gra'){if(rMix()){radioOff();soon();toast('Mixcloud is only in GRÅ so far')}if(SRC.val==='mix')loadSource(R.on?graSrc():'auto')}
   S.skin=s;LS.set('skin3',s);document.body.dataset.skin=s;
   applyPal(s);
   if(s.startsWith('dj')||s==='termdj'){lastQUri=undefined;maybeQueue()}

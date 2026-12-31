@@ -17,6 +17,7 @@ Retro player skins for Spotify: Deck, Wheel, Recorder, Jukebox, 1-Bit, Chunky Pi
 On a computer the login screen shows a QR code, and Settings → *Open on another device* shows one inside the app. Scan it with the phone camera.
 
 ## Changelog
+- **2.9** - Mixcloud in GRÅ: search shows by DJ, title or genre, or paste a link; favourite shows on buttons 1-6; the big knob turns into the position in the show. Shows play in Mixcloud's own player bar, so volume, bass and treble don't reach them, and shows for Mixcloud subscribers don't play
 - **2.8** - Sleep timer: in Settings, for all skins. Stops the music after 20, 30, 45 or 60 minutes. Radio and your own files fade out and work with the screen locked; for Spotify the screen stays on but goes almost black
 - **2.7** - Two new skins: Trollhättan (dark car cockpit with green dials and a night button) and Göteborg (solid car dashboard with amber light, wood and glowing air vents); drag radio stations into the order you want, or hold button 1-6 to store the station that plays; calmer level meters in GRÅ
 - **2.6** - New skin GRÅ: a grey hi-fi with a dot display (amber, red or green), Spotify / Radio / Files buttons, six buttons for your stations or playlists, and knobs that turn - bass, treble and balance change the sound on your own files and most radio stations
