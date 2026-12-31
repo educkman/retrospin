@@ -2210,7 +2210,7 @@ body[data-skin=djpcr]{background:radial-gradient(ellipse at 50% 35%,#3d3832,#171
 'use strict';
 /* ===== CONFIG: paste your Spotify app's Client ID here (it is not a secret) ===== */
 const CLIENT_ID='a9a55538c1224a299e734cee7f424c0c';
-const VERSION='2.9.1';
+const VERSION='2.9.2';
 
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -4016,10 +4016,11 @@ async function mxGet(u){
   if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
 const mxLink=q=>q.match(/mixcloud\.com\/([^/?#\s]+)\/([^/?#\s]+)/i);
 const MXG=['trance','techno','house','ambient','90s','drum and bass','disco','lounge'];
+const MXH=['90s hip hop','boom bap','underground hip hop','alternative hip hop','svensk hiphop','norsk hiphop'];
 function mxRow(s,i,k){const f=mxFav(s);return`<div class="rrow" data-k="${k}" data-ri="${i}" data-u="${esc(rUri(s))}">${k==='f'?`<button class="rdrag" aria-label="Move ${esc(s.name)}, place ${i+1}. Drag, or use the arrow keys">${i+1}<i></i></button>`:''}<img class="mxc" src="${esc(s.pic||rArt(s))}" alt="" loading="lazy"><button class="rgo"><b>${esc(s.name)}</b><small>${esc(s.dj)}${s.ex?' · subscribers only':''}</small></button>${s.dur?`<span class="rq">${hms(s.dur)}</span>`:''}<button class="rfav${f?' on':''}" aria-label="${f?'Remove from':'Add to'} favourite shows">${f?'★':'☆'}</button></div>`}
 function openMix(){
   openSheet('Mixcloud',`<div class="rform" style="grid-template-columns:1fr auto"><input id="mQ" type="search" placeholder="DJ, show or genre" value="${esc(LS.get('mxq',''))}" autocomplete="off" aria-label="Search Mixcloud"><button class="opt primary" id="mGo" style="margin:0;padding:0 18px;width:auto;justify-content:center">Search</button></div>
-    <div class="rchips">${MXG.map(g=>`<button data-g="${g}">${g}</button>`).join('')}</div>
+    <div class="rchips">${MXG.map(g=>`<button data-g="${g}">${g}</button>`).join('')}</div><div class="rchips">${MXH.map(g=>`<button data-g="${g}">${g}</button>`).join('')}</div>
     <div id="mRes" aria-live="polite"></div><button class="opt" id="mMore" hidden style="justify-content:center">More shows</button>
     <div class="lbl">Your favourite shows</div><p class="note">The first six are on buttons 1-6. Drag ≡ to change the order, or hold a button to store the show that plays.</p><div id="mFavs"></div>
     ${R.on?'<button class="opt" id="mBack">Back to Spotify<span>stops the show</span></button>':''}
@@ -4062,13 +4063,22 @@ function rStation(x){
 const RGEN=['trance','techno','house','electronic','dance','drum and bass','ambient','lounge','80s','90s','rock','jazz','classical'];
 const RELEC=/electr|techno|trance|house|dance|edm|rave|club|drum|dnb|ambient|dubstep|hardstyle|hardcore|minimal/i;
 const RCC={DE:'Germany',FR:'France',NO:'Norway',SE:'Sweden',DK:'Denmark',FI:'Finland',GR:'Greece',GB:'United Kingdom',NL:'Netherlands',BE:'Belgium',CH:'Switzerland',AT:'Austria',IT:'Italy',ES:'Spain',PL:'Poland',CZ:'Czechia',IE:'Ireland',US:'United States',CA:'Canada',AU:'Australia'};
+// hip-hop chips: the directory tags are thin and spelled many ways, so each chip asks for a few of them
+const RHIP={'hip hop':['hip-hop',['hip hop','hiphop','hip-hop']],'90s hip hop':['90s golden era',['90s hip hop','golden era','classic hip hop']],
+  'boom bap':['boom bap',['boom bap','boombap']],'underground hip hop':['underground',['underground hip hop','abstract hip hop']],
+  'alternative hip hop':['alternative rap',['alternative hip hop','alternative rap']]};
+const RHIPNAME=/hip[ -]?hop|\brap\b|boom ?bap|g-?funk|golden era/i;
 async function rSearch(q){
   const base={hidebroken:'true',order:'clickcount',reverse:'true'},P='/json/stations/search',add=(o,k,v)=>{if(v)o[k]=v;return o};
   let raw;
   if(q.q==='ll'){ // the directory files most FLAC streams under OGG or "unknown", so gather and sort them out here
     const A=await Promise.allSettled([{codec:'FLAC'},{codec:'OGG'},{codec:'UNKNOWN'},{name:'flac'},{name:'lossless'},{tag:'flac'},{tag:'lossless'}].map(o=>rGet(P,add({...base,...o,limit:600},'countrycode',q.cc))));
     if(A.every(a=>a.status==='rejected'))throw A[0].reason;raw=A.flatMap(a=>a.value||[]);
-  }else raw=await rGet(P,add(add(add(add({...base,limit:150},'name',q.name),'tag',q.tag.toLowerCase()),'countrycode',q.cc),'bitrateMin',+q.q||''));
+  }else{
+    const hip=RHIP[q.tag.toLowerCase()],ask=t=>rGet(P,add(add(add(add({...base,limit:150},'name',q.name),'tag',t),'countrycode',q.cc),'bitrateMin',+q.q||''));
+    if(hip){const A=await Promise.allSettled(hip[1].map(ask));if(A.every(a=>a.status==='rejected'))throw A[0].reason;raw=A.flatMap(a=>a.value||[])}
+    else raw=await ask(q.tag.toLowerCase());
+  }
   const seen=new Set(),T=q.tag.toLowerCase(),out=[],loose=[];let http=0;
   for(const x of raw){const s=rStation(x);if(!s||seen.has(s.url))continue;seen.add(s.url);
     if(q.q==='ll'){if(!s.ll||(q.name&&!s.name.toLowerCase().includes(q.name.toLowerCase())))continue}
@@ -4076,6 +4086,7 @@ async function rSearch(q){
     if(q.q==='ll'&&T){const hay=(s.tags+' '+s.name).toLowerCase();if(!(hay.includes(T)||(/^electro/.test(T)&&RELEC.test(hay)))){if(s.tags)continue;s.nog=true;bucket=loose}}
     if(!s.url.startsWith('https:')&&location.protocol==='https:'){http++;continue}
     bucket.push(s)}
+  if(RHIP[T]&&q.q!=='ll')out.sort((a,b)=>RHIPNAME.test(b.name)-RHIPNAME.test(a.name)); // stations that are hip-hop by name first
   return{list:out.concat(loose),http};
 }
 function rRow(s,i,k){const f=rIsFav(s);return`<div class="rrow" data-k="${k}" data-ri="${i}" data-u="${esc(rUri(s))}">${k==='f'?`<button class="rdrag" aria-label="Move ${esc(s.name)}, place ${i+1}. Drag, or use the arrow keys">${i+1}<i></i></button>`:''}<button class="rgo"><b>${esc(s.name)}</b><small>${esc([RCC[s.cc]||s.cc,s.nog?'no genre listed':s.tags.split(',').slice(0,4).join(', ')].filter(Boolean).join(' · '))}</small></button><span class="rq${s.ll?' ll':''}">${esc(rQual(s))}</span><button class="rfav${f?' on':''}" aria-label="${f?'Remove from':'Add to'} radio playlist">${f?'★':'☆'}</button></div>`}
@@ -4087,6 +4098,7 @@ function openRadio(){
     <select id="rQ" aria-label="Quality">${[['0','Any quality'],['128','128 kbps or more'],['192','192 kbps or more'],['256','256 kbps or more'],['320','320 kbps or more'],['ll','Lossless (FLAC)']].map(([v,t])=>`<option value="${v}"${q.q===v?' selected':''}>${t}</option>`).join('')}</select>
     <select id="rCc" aria-label="Country"><option value="">Any country</option>${Object.entries(RCC).map(([v,t])=>`<option value="${v}"${q.cc===v?' selected':''}>${t}</option>`).join('')}</select></div>
     <div class="rchips">${RGEN.map(g=>`<button data-g="${g}">${g}</button>`).join('')}</div>
+    <div class="rchips">${Object.entries(RHIP).map(([g,v])=>`<button data-g="${g}">${v[0]}</button>`).join('')}</div>
     <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:8px"><button class="opt primary" id="rGo" style="justify-content:center;margin-top:0">Search</button><button class="opt" id="rAdd" style="justify-content:center;margin-top:0">+ Add link</button></div>
     <p class="note" id="rNow" aria-live="polite"></p><div id="rRes"></div>
     <div class="lbl">Your radio playlist</div><p class="note">Drag ≡ to change the order. The first six are on buttons 1-6 in GRÅ, Trollhättan and Göteborg. You can also hold one of those buttons to store the station that plays.</p><div id="rFavs"></div>
