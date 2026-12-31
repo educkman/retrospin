@@ -1360,6 +1360,8 @@ body:is([data-acc=ow],[data-acc=rw]) :is(#sk-hifi,#sk-vert,#sk-reel,#sk-wall,#sk
 body.mx #mxbar{display:block}body.mx{--mxb:calc(70px + env(safe-area-inset-bottom));--mxl:var(--mxb)}body.mx #modal{padding-bottom:calc(84px + env(safe-area-inset-bottom))}body.mx .sheet{max-height:calc(100dvh - 110px - env(safe-area-inset-bottom))}body.mx #toast{margin-bottom:70px}
 /* low screens (phone on its side): Mixcloud's bar sits at the top, beside the round buttons */
 @media (orientation:landscape) and (max-height:560px){body.mx{--mxb:14px;--mxt:14px;--mxl:0px}#mxbar{bottom:auto;top:0;left:142px;right:162px;padding:0;border-radius:0 0 8px 8px;overflow:hidden}body.mx #modal{padding:78px 16px 8px}body.mx .sheet{max-height:100%}body.mx #toast{margin-bottom:0}}
+.ltx{display:block;width:100%;min-height:132px;box-sizing:border-box;padding:10px;margin-bottom:10px;border-radius:10px;background:#272a30;color:#eee;border:0;font:16px/1.4 system-ui;resize:vertical}
+.lrow{display:flex;align-items:center;gap:10px;border-bottom:1px solid #2b2e35;padding:8px 0}.lrow>div{flex:1;min-width:0}.lrow input{width:100%;box-sizing:border-box;min-height:40px;padding:6px 9px;border-radius:8px;border:0;background:#272a30;color:#eee;font:600 16px system-ui}.lrow small{display:block;margin-top:4px;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lrow small b{color:#ddd}.lrow.ok small b{color:#6fdc8c}.lrow.bad small b{color:#ff8a75}.lrow button{flex:none;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:#2b2e35;color:#eee;font:600 13px system-ui;cursor:pointer}
 .mxc{flex:none;width:46px;height:46px;border-radius:5px;background:#2b2e35;object-fit:cover}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translate(-50%,20px);background:#2a2d33;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:30;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
@@ -2208,7 +2210,7 @@ body[data-skin=djpcr]{background:radial-gradient(ellipse at 50% 35%,#3d3832,#171
 'use strict';
 /* ===== CONFIG: paste your Spotify app's Client ID here (it is not a secret) ===== */
 const CLIENT_ID='a9a55538c1224a299e734cee7f424c0c';
-const VERSION='2.9.0';
+const VERSION='2.9.1';
 
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -4085,11 +4087,10 @@ function openRadio(){
     <select id="rQ" aria-label="Quality">${[['0','Any quality'],['128','128 kbps or more'],['192','192 kbps or more'],['256','256 kbps or more'],['320','320 kbps or more'],['ll','Lossless (FLAC)']].map(([v,t])=>`<option value="${v}"${q.q===v?' selected':''}>${t}</option>`).join('')}</select>
     <select id="rCc" aria-label="Country"><option value="">Any country</option>${Object.entries(RCC).map(([v,t])=>`<option value="${v}"${q.cc===v?' selected':''}>${t}</option>`).join('')}</select></div>
     <div class="rchips">${RGEN.map(g=>`<button data-g="${g}">${g}</button>`).join('')}</div>
-    <button class="opt primary" id="rGo" style="justify-content:center">Search</button>
+    <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:8px"><button class="opt primary" id="rGo" style="justify-content:center;margin-top:0">Search</button><button class="opt" id="rAdd" style="justify-content:center;margin-top:0">+ Add link</button></div>
     <p class="note" id="rNow" aria-live="polite"></p><div id="rRes"></div>
     <div class="lbl">Your radio playlist</div><p class="note">Drag ≡ to change the order. The first six are on buttons 1-6 in GRÅ, Trollhättan and Göteborg. You can also hold one of those buttons to store the station that plays.</p><div id="rFavs"></div>
     <button class="opt" id="rFile">Add station files<span>.pls / .m3u</span></button>
-    <button class="opt" id="rUrl">Add a stream link<span>›</span></button>
     <button class="opt" id="rExp">Save playlist as a file<span>.m3u</span></button>
     <button class="opt" id="rEq">Real EQ on radio<span>${R.useEq?'On':'Off'}</span></button>
     ${R.on?'<button class="opt" id="rBack">Back to Spotify<span>stops the radio</span></button>':''}
@@ -4109,7 +4110,7 @@ function openRadio(){
       else if(R.on&&R.want&&R.st.url===s.url)radioHalt();else radioPlay(s)});
     rSortable($m('#rFavs'),m.querySelector('.sheet'),favs);
     $m('#rFile').onclick=()=>{const i=document.createElement('input');i.type='file';i.multiple=true;i.onchange=async()=>{let n=0;for(const f of i.files){if(f.size>5e5)continue;n+=rImport(await f.text(),f.name.replace(/\.\w+$/,''))}toast(n?`Added ${n} station${n>1?'s':''}`:'No new stations found in that file');favs()};i.click()};
-    $m('#rUrl').onclick=()=>{const u=prompt('Stream link (https://…)');if(!u)return;const v=u.trim();if(/\.(pls|m3u)(\?|$)/i.test(v))return toast('That’s a station file - download it, then use “Add station files”');toast(rImport(v,prompt('Name for this station')||'')?'Station added':'That isn’t a new stream link');favs()};
+    $m('#rAdd').onclick=()=>openLinks();
     $m('#rExp').onclick=()=>{const t='#EXTM3U\n'+R.favs.map(s=>`#EXTINF:-1,${s.name}\n${s.url}`).join('\n')+'\n',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'audio/x-mpegurl'}));a.download='retrospin-radio.m3u';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
     $m('#rEq').onclick=()=>{R.useEq=!R.useEq;LS.set('radioeq',R.useEq);R.warned=false;if(R.on&&R.want)radioConnect(undefined,R.st.file?rPos()/1000:0);$m('#rEq span').textContent=R.useEq?'On':'Off'};
     if($m('#rBack'))$m('#rBack').onclick=()=>{closeSheet();loadSource('auto')};
@@ -4140,10 +4141,59 @@ function rImport(txt,fallback){
     else if(/^https?:\/\//i.test(l)){E.push([l,nm]);nm=''}}
   Object.values(P).forEach(p=>/^https?:\/\//i.test(p.file||'')&&E.push([p.file.trim(),p.title||'']));
   let n=0;for(let[url,name]of E){if(location.protocol==='https:')url=url.replace(/^http:/i,'https:');if(R.favs.some(f=>f.url===url))continue;
-    let host='Station';try{host=new URL(url).hostname}catch{continue}
-    const br=+(name+' '+url).match(/\b(64|96|128|192|256|320)\b/)?.[1]||0;
-    R.favs.push({id:'u'+hashStr(url),name:(name||fallback||host).replace(/^\(#\d[^)]*\)\s*/,'').slice(0,90),url,codec:/\.mp3/i.test(url)?'MP3':/aac/i.test(url)?'AAC':'',br,ll:/flac/i.test(url),hls:/\.m3u8/i.test(url),tags:'',cc:''});n++}
+    const st=rMake(url,name||fallback);if(!st)continue;R.favs.push(st);n++}
   if(n)rSaveFavs();return n;
+}
+function rMake(url,name){let host;try{host=new URL(url).hostname}catch{return null}
+  const br=+((name||'')+' '+url).match(/(?:^|[^\d])(64|96|128|192|256|320)(?!\d)/)?.[1]||0;
+  return{id:'u'+hashStr(url),name:(name||host).replace(/^\(#\d[^)]*\)\s*/,'').slice(0,90),url,codec:/mp3/i.test(url)?'MP3':/aac/i.test(url)?'AAC':'',br,ll:/flac/i.test(url),hls:/\.m3u8/i.test(url),tags:'',cc:''}}
+
+/* ---------- add links: one, or a whole list pasted from a chat or web page; each is tried before it is added ---------- */
+const LGEN=/^(?:(?:direct|audio|live|stream(?:ing)?|url|link|länk|lenke|lytt|lyssna|listen|play|website|homepage|adress|address|aac|he-aac|mp3|flac|ogg|opus|hls|https?|kbps|kbit\/s|kb\/s|high|low|quality|station|name|\d+)[\s:.,/()+-]*)+$/i;
+const lClean=t=>t.replace(/!?\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/https?:\/\/\S+/g,' ').replace(/[*_`#>|<\[\]]+/g,' ').replace(/\(\s*\)/g,' ').replace(/^\s*(?:[-•–—·+]\s+|\d{1,3}[.)]\s+)+/,'').replace(/\s+/g,' ').replace(/^[\s:=,;–—-]+|[\s:=,;–—-]+$/g,'').trim();
+function rParse(txt){
+  const out=[],seen=new Set(),P={};let head='',ext='';
+  const add=(u,nm)=>{u=u.replace(/[?&]utm_[a-z]+=[^&#]*/gi,(m,i)=>m[0]==='?'?'?':'').replace(/\?&/,'?').replace(/\?$/,'').replace(/[.,;:*_!]+$/,'');if(location.protocol==='https:')u=u.replace(/^http:/i,'https:');
+    if(seen.has(u))return;const s=rMake(u,nm.slice(0,90));if(s){seen.add(u);out.push(s)}};
+  for(const l0 of String(txt).replace(/^\uFEFF/,'').split(/\r?\n/)){const l=l0.trim();if(!l)continue;let k;
+    if((k=l.match(/^(File|Title)(\d+)\s*=\s*(.+)$/i))){(P[k[2]]=P[k[2]]||{})[k[1].toLowerCase()]=k[3];continue}
+    if((k=l.match(/^#EXTINF:[^,]*,(.*)$/i))){ext=k[1].trim();continue}
+    if(/^#EXT/i.test(l))continue;
+    const U=[...l.matchAll(/https?:\/\/[^\s<>"'`|)\]]+/gi)];
+    if(!U.length){const t=lClean(l);if(t&&!LGEN.test(t))head=t.length<91?t:'';continue}
+    const cell=l.includes('|')?l.split('|').map(lClean).find(c=>c&&!LGEN.test(c)):'',md=l.match(/\[([^\]]+)\]\(https?:/),mt=md&&!/^https?:/i.test(md[1])?lClean(md[1]):'',b4=lClean(l.slice(0,U[0].index).replace(/\[[^\]]*\]?\($/,''));
+    const nm=ext||cell||(b4&&!LGEN.test(b4)?b4:'')||(mt&&!LGEN.test(mt)?mt:'')||head;if(nm!==head)head='';ext='';U.forEach(u=>add(u[0],nm))}
+  Object.values(P).forEach(x=>/^https?:/i.test(x.file||'')&&add(x.file.trim(),x.title||''));
+  return out}
+/* does it give sound? 'ok', 'bad' or 'none' (no answer in time) */
+function rProbe(s){return new Promise(async ok=>{
+  const a=new Audio();let h=null,t=0;const end=r=>{if(!t)return;clearTimeout(t);t=0;h&&h.destroy();a.onloadedmetadata=a.oncanplay=a.onerror=null;a.removeAttribute('src');a.load();ok(r)};
+  t=setTimeout(end,12000,'none');a.preload='auto';a.muted=true;a.onloadedmetadata=a.oncanplay=()=>end('ok');a.onerror=()=>end('bad');
+  if(s.hls&&!a.canPlayType('application/vnd.apple.mpegurl')){try{await rHlsLib()}catch{return end('none')}if(!t)return;if(!Hls.isSupported())return end('bad');h=new Hls();h.on(Hls.Events.ERROR,(_,d)=>d.fatal&&end('bad'));h.loadSource(s.url);h.attachMedia(a)}
+  else{a.src=s.url;a.load()}})}
+function openLinks(){
+  openSheet('Add links',`<label class="note" for="lTx" style="display:block;margin-bottom:8px">Paste one stream link, or a whole list. A list from a chat or a web page works as it is, with names and other text around the links.</label>
+    <textarea class="ltx" id="lTx" placeholder="Din Gata: https://…" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
+    <button class="opt primary" id="lGo" style="justify-content:center">Test and add</button>
+    <p class="note" id="lMsg" aria-live="polite"></p><div id="lRes"></div>
+    <button class="opt" id="lBack">Back to Radio<span>›</span></button>`,m=>{
+    const q=s=>m.querySelector(s),here=q('#lRes');let run=0;q('#lBack').onclick=()=>{run++;openRadio()};
+    q('#lGo').onclick=async()=>{
+      const n=++run,L=rParse(q('#lTx').value).slice(0,60).map(s=>({s,st:'wait'}));q('#lTx').blur();
+      if(!L.length){here.innerHTML='';q('#lMsg').textContent='No links found. A link starts with https://';return}
+      const T={wait:'Waiting',test:'Testing…',ok:'Works - added',bad:'No sound from this link',none:'No answer from this link',list:'This is a station file. Download it, then use “Add station files”',have:'Already in your playlist',any:'Added without a check'};
+      const mine=new Set(),put=s=>{const last=s;if(R.favs.some(f=>f.url===s.url))return;mine.add(s);const A=L.map(x=>x.s).filter(s=>mine.has(s)&&(s===last||R.favs.includes(s)));R.favs=R.favs.filter(f=>!mine.has(f)).concat(A);rSaveFavs()};
+      here.innerHTML=L.map((x,i)=>`<div class="lrow" data-li="${i}"><div><input value="${esc(x.s.name)}" aria-label="Name of station ${i+1}" maxlength="90"><small><b></b> · ${esc(x.s.url.replace(/^https?:\/\//,''))}</small></div><button hidden></button></div>`).join('');
+      const draw=(x,i)=>{const r=here.querySelector(`[data-li="${i}"]`);if(!r)return;const on=/ok|have|any/.test(x.st);r.className='lrow'+(on?' ok':/bad|none|list/.test(x.st)?' bad':'');r.querySelector('b').textContent=T[x.st];const b=r.querySelector('button');b.hidden=!(on||/bad|none/.test(x.st));b.textContent=on?'▶ Play':'Add anyway'};
+      const sum=()=>{const c=k=>L.filter(x=>k.includes(x.st)).length,w=c(['wait','test']);q('#lMsg').textContent=w?`Testing ${L.length} link${L.length===1?'':'s'}, ${w} left…`:`${c(['ok','any'])} added${c(['have'])?`, ${c(['have'])} already there`:''}${c(['bad','none','list'])?`, ${c(['bad','none','list'])} not working`:''}. Tap a name to change it.`};
+      L.forEach((x,i)=>{const f=R.favs.find(f=>f.url===x.s.url);if(f){x.s=f;x.st='have';here.querySelector(`[data-li="${i}"] input`).value=f.name}else if(/\.(pls|m3u)(\?|$)/i.test(x.s.url))x.st='list';draw(x,i)});sum();
+      here.oninput=e=>{const x=L[+e.target.closest('.lrow').dataset.li],v=e.target.value.trim();if(v){x.s.name=v;if(R.favs.includes(x.s))rSaveFavs()}};
+      here.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.closest('.lrow').dataset.li,x=L[i];if(/ok|have|any/.test(x.st))radioPlay(x.s);else{put(x.s);x.st='any';draw(x,i);sum()}};
+      let k=0;const work=async()=>{while(k<L.length){const i=k++,x=L[i];if(x.st!=='wait')continue;x.st='test';draw(x,i);let r=await rProbe(x.s);if(n!==run||!m.contains(here))return;
+        if(r==='none'&&IS_IOS)r='any'; // iPhones may refuse to load sound before a tap
+        x.st=r;if(r==='ok'||r==='any')put(x.s);draw(x,i);sum()}};
+      await Promise.all([work(),work(),work()])};
+  });
 }
 
 /* ---------- EQ presets: classic set, own presets, .eqf files ---------- */
