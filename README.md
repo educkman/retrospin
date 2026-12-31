@@ -17,6 +17,7 @@ Retro player skins for Spotify: Deck, Wheel, Recorder, Jukebox, 1-Bit, Chunky Pi
 On a computer the login screen shows a QR code, and Settings → *Open on another device* shows one inside the app. Scan it with the phone camera.
 
 ## Changelog
+- **3.0** - YouTube in GRÅ: a video screen above the display; paste a link to a video or playlist (no key needed), search videos and playlists, list your own public playlists, favourites on buttons 1-6. Search uses your own free Google key, saved only on your device (100 searches a day). Videos play in YouTube's own player and pause when RetroSpin is out of sight; volume works, bass and treble don't reach them
 - **2.9.2** - Hip-hop buttons: a second row in the radio search (hip-hop, 90s golden era, boom bap, underground, alternative rap) and in Mixcloud, with Swedish and Norwegian hip-hop there
 - **2.9.1** - Radio: + Add link at the top of the panel. Paste one stream link or a whole list with names (for example from a chat); every link is tested, the ones that work are added and the rest are marked
 - **2.9** - Mixcloud in GRÅ: search shows by DJ, title or genre, or paste a link; favourite shows on buttons 1-6; the big knob turns into the position in the show. Shows play in Mixcloud's own player bar, so volume, bass and treble don't reach them, and shows for Mixcloud subscribers don't play

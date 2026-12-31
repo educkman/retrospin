@@ -137,11 +137,11 @@ body[data-skin=gra]{background:radial-gradient(ellipse at 50% 25%,#2b2c28,#0c0c0
 .live .gseek{visibility:hidden}
 .gmet{width:100%;height:calc(24*var(--u));display:block}
 .gk{border:0;border-radius:3px;min-width:0;padding:0;height:calc(44*var(--u));display:flex;align-items:center;justify-content:center;gap:9px;font:600 14px Archivo,Arial,sans-serif;color:#f4f3ec;cursor:pointer;background:linear-gradient(#5a5b55,#42433e 45%,#30312d);box-shadow:0 7px 9px rgba(0,0,0,.5),0 3px 2px rgba(0,0,0,.55),0 0 0 1.5px #1d1e1b,inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 -3px 3px rgba(0,0,0,.4),inset 1px 0 0 rgba(255,255,255,.1)}
-.gk:active,.gpre .gk.on{background:linear-gradient(#292a26,#3a3b36);box-shadow:inset 0 5px 7px rgba(0,0,0,.65),0 0 0 1.5px #1d1e1b,0 3px 0 rgba(255,255,255,.2)}
-.gpre .gk.on{box-shadow:inset 0 5px 7px rgba(0,0,0,.65),inset 0 -3px 0 var(--lamp),0 0 0 1.5px #1d1e1b,0 3px 0 rgba(255,255,255,.2)}
+.gk:active,:is(.gpre,.gsrc) .gk.on{background:linear-gradient(#292a26,#3a3b36);box-shadow:inset 0 5px 7px rgba(0,0,0,.65),0 0 0 1.5px #1d1e1b,0 3px 0 rgba(255,255,255,.2)}
+:is(.gpre,.gsrc) .gk.on{box-shadow:inset 0 5px 7px rgba(0,0,0,.65),inset 0 -3px 0 var(--lamp),0 0 0 1.5px #1d1e1b,0 3px 0 rgba(255,255,255,.2)}
 .gk svg{width:22px;height:22px;fill:currentColor;filter:drop-shadow(0 -1px 0 rgba(0,0,0,.7))}
 .gk:focus-visible,.gkn:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.gsrc,.gpre,.gtr{display:grid;gap:8px}.gsrc{grid-template-columns:.95fr .8fr 1.1fr .75fr;gap:7px}.gsrc .gk{font-size:13px;gap:6px}.mixed .gtone{opacity:.4}.mixed .gdisp .grow i{display:none}.gpre{grid-template-columns:repeat(6,minmax(0,1fr))}.gtr{grid-template-columns:1fr 1.6fr 1fr 1fr}.gtr .gk{height:calc(54*var(--u))}
+.gsrc,.gpre,.gtr{display:grid;gap:8px}.gsrc{grid-template-columns:.95fr .8fr 1.15fr 1.1fr .7fr;gap:6px}.gsrc .gk{font-size:12px}.gsrc .gled{display:none}.mixed .gtone{opacity:.4}.mixed .gdisp .grow i{display:none}.gpre{grid-template-columns:repeat(6,minmax(0,1fr))}.gtr{grid-template-columns:1fr 1.6fr 1fr 1fr}.gtr .gk{height:calc(54*var(--u))}
 .gled{width:7px;height:7px;border-radius:50%;background:#1c1d1a;box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,255,255,.2)}.gk.on .gled{background:var(--lamp);box-shadow:0 0 8px var(--lamp),inset 0 1px 1px rgba(255,255,255,.6)}
 .gknobs{display:flex;align-items:center;justify-content:space-evenly}
 .gvw{text-align:center;font:600 13px Archivo,Arial,sans-serif}
@@ -1362,6 +1362,24 @@ body.mx #mxbar{display:block}body.mx{--mxb:calc(70px + env(safe-area-inset-botto
 @media (orientation:landscape) and (max-height:560px){body.mx{--mxb:14px;--mxt:14px;--mxl:0px}#mxbar{bottom:auto;top:0;left:142px;right:162px;padding:0;border-radius:0 0 8px 8px;overflow:hidden}body.mx #modal{padding:78px 16px 8px}body.mx .sheet{max-height:100%}body.mx #toast{margin-bottom:0}}
 .ltx{display:block;width:100%;min-height:132px;box-sizing:border-box;padding:10px;margin-bottom:10px;border-radius:10px;background:#272a30;color:#eee;border:0;font:16px/1.4 system-ui;resize:vertical}
 .lrow{display:flex;align-items:center;gap:10px;border-bottom:1px solid #2b2e35;padding:8px 0}.lrow>div{flex:1;min-width:0}.lrow input{width:100%;box-sizing:border-box;min-height:40px;padding:6px 9px;border-radius:8px;border:0;background:#272a30;color:#eee;font:600 16px system-ui}.lrow small{display:block;margin-top:4px;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lrow small b{color:#ddd}.lrow.ok small b{color:#6fdc8c}.lrow.bad small b{color:#ff8a75}.lrow button{flex:none;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:#2b2e35;color:#eee;font:600 13px system-ui;cursor:pointer}
+/* YouTube in GRÅ: the video sits above the display. Nothing may lie on top of it, so panels open below it (or beside it on low screens) */
+.gvid,.glink,.gynote{display:none}
+body.yt .gvid{display:block;margin:5px;width:calc(100% - 10px);aspect-ratio:16/9;min-height:200px;background:#000;box-shadow:0 0 0 5px #2b2c28,0 -1px 0 5px #161714,0 2px 0 5px rgba(255,255,255,.32)}body.yt .gvid iframe{display:block;width:100%;height:100%;border:0}
+body.yt .skin.gra{--u:min(1.16px,calc((100dvh - 292px)/555))}body.yt .gp{gap:calc(12*var(--u));padding:calc(12*var(--u)) calc(17*var(--u)) calc(14*var(--u))}body.yt :is(.gl,.gr){gap:calc(12*var(--u));grid-template-columns:minmax(0,1fr)}
+body.yt .glink{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}body.yt .glink .gk{font-size:13px}
+body.yt :is(.glamp,.gtone,.gmet,.gdisp .grow i){display:none}
+body.yt .gl .gdisp{height:calc(104*var(--u));display:grid;grid-template-columns:auto 1fr auto auto;column-gap:12px;align-content:space-between;padding:calc(9*var(--u)) 13px}
+body.yt .gdisp .grow{display:contents}body.yt .gdisp>*{grid-column:1/-1}body.yt .grow>*{grid-row:1;font-size:max(11px,calc(14*var(--u)));line-height:1.2;white-space:nowrap;letter-spacing:0;padding:0;align-self:center}
+body.yt #gSrc{grid-column:1}body.yt #gQ{grid-column:2;text-align:center}body.yt .gtime{grid-column:3}body.yt #gSt{grid-column:4}
+body.yt .gtit{font-size:max(15px,calc(21*var(--u)))}body.yt .gart{font-size:max(11px,calc(14*var(--u)))}
+body.yt .gynote{display:block;max-width:170px;font:500 12px/1.45 Archivo,Arial,sans-serif}body.yt .knob.gvol{width:calc(112*var(--u));height:calc(104*var(--u))}
+@media (min-width:480px){body.yt .skin.gra{--u:min(1.16px,calc((100dvh - 84px)/790))}}
+@media (max-height:700px) and (orientation:portrait){body.yt .gknobs{display:none}body.yt .skin.gra{--u:min(1.16px,calc((100dvh - 292px)/423))}}
+@media (orientation:landscape) and (min-width:640px){body.yt .skin.gra{--u:min(1.5px,calc((100dvh - 84px)/452),calc((100vw - 60px)/900))}}
+@media (orientation:landscape) and (min-width:640px) and (max-height:560px){body.yt .ghead{display:none}body.yt .skin.gra{--u:min(1px,calc(100dvh/520),calc((100vw - 60px)/900));padding:56px 6px 4px}body.yt .gp{padding:8px 14px;row-gap:6px}body.yt .gl{gap:6px}body.yt .gr{gap:8px}body.yt .gl .gdisp{height:58px;padding:3px 13px}body.yt .gdisp .grow>*{font-size:11px;line-height:1.1}body.yt .gtit{font-size:14px;line-height:1.15}body.yt .gart{font-size:11px;line-height:1.15}body.yt .gseek{height:10px;margin:-3px 0;padding:3px 0}body.yt :is(.gk,.gtr .gk){height:min(50px,calc((100dvh - 206px)/4))}body.yt .knob.gvol{width:84px;height:78px}body.yt .gynote{font-size:11px;max-width:150px}}
+body.yt #modal{top:var(--yb,0px);left:var(--yl,0px);padding:10px 12px}body.yt .sheet{max-height:100%}
+.yth{flex:none;width:76px;height:44px;border-radius:6px;background:#2b2e35;object-fit:cover}.ypa{flex:none;min-height:40px;border:0;border-radius:10px;background:#272a30;color:#eee;font:600 13px system-ui;padding:0 12px;cursor:pointer}
+.sheet .ylb{display:block;font-size:13px;color:var(--muted);margin:2px 0 6px}.sheet ol.note{padding-left:20px}.sheet ol.note li{margin-bottom:6px}.sheet .note a{color:inherit}
 .mxc{flex:none;width:46px;height:46px;border-radius:5px;background:#2b2e35;object-fit:cover}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translate(-50%,20px);background:#2a2d33;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:30;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
@@ -2111,7 +2129,8 @@ body[data-skin=djpcr]{background:radial-gradient(ellipse at 50% 35%,#3d3832,#171
     </div><i class="ear r"></i></div>
   </div>
   <div id="sk-gra" class="skin gra"><div class="gp"><div class="gl">
-    <div class="ghead"><b>GRÅ</b><span>Stereo player</span></div>
+    <div class="ghead"><b>GRÅ</b><span id="gHd">Stereo player</span></div>
+    <div class="gvid" id="ytv"></div>
     <div class="gdisp">
       <div class="grow"><span id="gSrc"></span><i data-act="shuf" title="Shuffle">RND</i><i data-act="rep" title="Repeat" data-reptext="RPT">RPT</i><span id="gQ"></span></div>
       <div class="grow"><span class="gtime" data-bind="time" data-act="remain" title="Tap: elapsed / remaining">0:00</span><span class="gst" id="gSt"></span></div>
@@ -2121,10 +2140,11 @@ body[data-skin=djpcr]{background:radial-gradient(ellipse at 50% 35%,#3d3832,#171
     </div>
     <div class="glamp"><span>Display colour</span><div><button data-act="glamp" data-k="amber" style="--c:#ffc552" aria-label="Amber display"><span></span></button><button data-act="glamp" data-k="red" style="--c:#ff5a45" aria-label="Red display"><span></span></button><button data-act="glamp" data-k="green" style="--c:#5dea7c" aria-label="Green display"><span></span></button></div></div>
   </div><div class="gr">
-    <div class="gsrc"><button class="gk" data-act="gsrc" data-k="spotify"><span class="gled"></span>Spotify</button><button class="gk" data-act="gsrc" data-k="radio"><span class="gled"></span>Radio</button><button class="gk" data-act="gsrc" data-k="mixcloud"><span class="gled"></span>Mixcloud</button><button class="gk" data-act="gsrc" data-k="files"><span class="gled"></span>Files</button></div>
+    <div class="gsrc"><button class="gk" data-act="gsrc" data-k="spotify"><span class="gled"></span>Spotify</button><button class="gk" data-act="gsrc" data-k="radio"><span class="gled"></span>Radio</button><button class="gk" data-act="gsrc" data-k="mixcloud"><span class="gled"></span>Mixcloud</button><button class="gk" data-act="gsrc" data-k="youtube"><span class="gled"></span>YouTube</button><button class="gk" data-act="gsrc" data-k="files"><span class="gled"></span>Files</button></div>
     <div class="gpre"><button class="gk" data-act="gpre" data-n="0">1</button><button class="gk" data-act="gpre" data-n="1">2</button><button class="gk" data-act="gpre" data-n="2">3</button><button class="gk" data-act="gpre" data-n="3">4</button><button class="gk" data-act="gpre" data-n="4">5</button><button class="gk" data-act="gpre" data-n="5">6</button></div>
     <div class="gtr"><button class="gk" data-act="prev" data-ico="prev" aria-label="Previous"></button><button class="gk" data-act="toggle" data-bind="ppicon" aria-label="Play or pause"></button><button class="gk" data-act="stop" data-ico="stop" aria-label="Stop"></button><button class="gk" data-act="next" data-ico="next" aria-label="Next"></button></div>
-    <div class="gknobs"><div class="gvw"><div class="knob gvol" title="Volume - turn. Tap: play / pause"><i><svg viewBox="-95 -92 190 184" aria-hidden="true"><defs><radialGradient id="gks"><stop offset=".55" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><linearGradient id="gkr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3a49c"/><stop offset=".25" stop-color="#5c5d57"/><stop offset="1" stop-color="#121310"/></linearGradient><linearGradient id="gke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d8e87"/><stop offset=".5" stop-color="#3b3c38"/><stop offset="1" stop-color="#191a17"/></linearGradient><radialGradient id="gkf" cx=".5" cy=".95" r=".95"><stop offset="0" stop-color="#5a5b55"/><stop offset=".6" stop-color="#40413c"/><stop offset="1" stop-color="#2b2c28"/></radialGradient><linearGradient id="gre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a86"/><stop offset=".45" stop-color="#b3261a"/><stop offset="1" stop-color="#560c07"/></linearGradient><radialGradient id="grf" cx=".5" cy=".95" r=".95"><stop offset="0" stop-color="#e2473a"/><stop offset=".6" stop-color="#bf2a1e"/><stop offset="1" stop-color="#8c1810"/></radialGradient></defs><g stroke="#f4f3ec" stroke-width="1.6"><path d="M0 -88V-80" transform="rotate(-135)"/><path d="M0 -88V-80" transform="rotate(-121.5)"/><path d="M0 -88V-80" transform="rotate(-108)"/><path d="M0 -88V-80" transform="rotate(-94.5)"/><path d="M0 -88V-80" transform="rotate(-81)"/><path d="M0 -88V-80" transform="rotate(-67.5)"/><path d="M0 -88V-80" transform="rotate(-54)"/><path d="M0 -88V-80" transform="rotate(-40.5)"/><path d="M0 -88V-80" transform="rotate(-27)"/><path d="M0 -88V-80" transform="rotate(-13.5)"/><path d="M0 -88V-80" transform="rotate(0)"/><path d="M0 -88V-80" transform="rotate(13.5)"/><path d="M0 -88V-80" transform="rotate(27)"/><path d="M0 -88V-80" transform="rotate(40.5)"/><path d="M0 -88V-80" transform="rotate(54)"/><path d="M0 -88V-80" transform="rotate(67.5)"/><path d="M0 -88V-80" transform="rotate(81)"/><path d="M0 -88V-80" transform="rotate(94.5)"/><path d="M0 -88V-80" transform="rotate(108)"/><path d="M0 -88V-80" transform="rotate(121.5)"/><path d="M0 -88V-80" transform="rotate(135)"/></g><ellipse cy="17" rx="82" ry="74" fill="url(#gks)"/><circle r="71" fill="#1b1c19"/><circle r="70" fill="url(#gkr)"/><circle r="66.5" fill="none" stroke="#0e0f0d" stroke-opacity=".55" stroke-width="6" stroke-dasharray="1.6 2.6"/><circle r="60" fill="url(#gke)"/><circle r="56.5" fill="url(#gkf)"/><g class="gptr"><path d="M0 -53V-31" stroke="#0e0f0d" stroke-width="6.5" stroke-linecap="round"/><path d="M0 -52V-32" stroke="#f4f3ec" stroke-width="3.6" stroke-linecap="round"/></g></svg></i></div><span id="gVl">Volume</span></div><div class="gtone"><div><div class="gkn" data-gk="b" role="slider" tabindex="0" aria-label="Bass" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" title="Bass - turn. Double-tap: back to the middle"><svg viewBox="-31 -29 62 62" aria-hidden="true"><ellipse cy="7" rx="29" ry="25" fill="url(#gks)"/><circle r="23.5" fill="#1b1c19"/><circle r="22.8" fill="url(#gkr)"/><circle r="18.5" fill="url(#gke)"/><circle r="17" fill="url(#gkf)"/><g class="gptr"><path d="M0 -15V-6" stroke="#0e0f0d" stroke-width="4.4" stroke-linecap="round"/><path d="M0 -14.5V-6.5" stroke="#f4f3ec" stroke-width="2.4" stroke-linecap="round"/></g></svg></div>Bass</div><div><div class="gkn" data-gk="t" role="slider" tabindex="0" aria-label="Treble" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" title="Treble - turn. Double-tap: back to the middle"><svg viewBox="-31 -29 62 62" aria-hidden="true"><ellipse cy="7" rx="29" ry="25" fill="url(#gks)"/><circle r="23.5" fill="#1b1c19"/><circle r="22.8" fill="url(#gkr)"/><circle r="18.5" fill="url(#gke)"/><circle r="17" fill="url(#gkf)"/><g class="gptr"><path d="M0 -15V-6" stroke="#0e0f0d" stroke-width="4.4" stroke-linecap="round"/><path d="M0 -14.5V-6.5" stroke="#f4f3ec" stroke-width="2.4" stroke-linecap="round"/></g></svg></div>Treble</div><div><div class="gkn" data-gk="bal" role="slider" tabindex="0" aria-label="Balance" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" title="Balance - turn. Double-tap: back to the middle"><svg viewBox="-31 -29 62 62" aria-hidden="true"><ellipse cy="7" rx="29" ry="25" fill="url(#gks)"/><circle r="23.5" fill="#1b1c19"/><circle r="22.8" fill="url(#gkr)"/><circle r="18.5" fill="url(#gre)"/><circle r="17" fill="url(#grf)"/><g class="gptr"><path d="M0 -15V-6" stroke="#0e0f0d" stroke-width="4.4" stroke-linecap="round"/><path d="M0 -14.5V-6.5" stroke="#f4f3ec" stroke-width="2.4" stroke-linecap="round"/></g></svg></div>Balance</div></div></div>
+    <div class="glink"><button class="gk" data-act="ytsearch">Search</button><button class="gk" data-act="ytpaste">Paste link</button><button class="gk" data-act="ytlists">Playlists</button></div>
+    <div class="gknobs"><div class="gvw"><div class="knob gvol" title="Volume - turn. Tap: play / pause"><i><svg viewBox="-95 -92 190 184" aria-hidden="true"><defs><radialGradient id="gks"><stop offset=".55" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><linearGradient id="gkr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3a49c"/><stop offset=".25" stop-color="#5c5d57"/><stop offset="1" stop-color="#121310"/></linearGradient><linearGradient id="gke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d8e87"/><stop offset=".5" stop-color="#3b3c38"/><stop offset="1" stop-color="#191a17"/></linearGradient><radialGradient id="gkf" cx=".5" cy=".95" r=".95"><stop offset="0" stop-color="#5a5b55"/><stop offset=".6" stop-color="#40413c"/><stop offset="1" stop-color="#2b2c28"/></radialGradient><linearGradient id="gre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a86"/><stop offset=".45" stop-color="#b3261a"/><stop offset="1" stop-color="#560c07"/></linearGradient><radialGradient id="grf" cx=".5" cy=".95" r=".95"><stop offset="0" stop-color="#e2473a"/><stop offset=".6" stop-color="#bf2a1e"/><stop offset="1" stop-color="#8c1810"/></radialGradient></defs><g stroke="#f4f3ec" stroke-width="1.6"><path d="M0 -88V-80" transform="rotate(-135)"/><path d="M0 -88V-80" transform="rotate(-121.5)"/><path d="M0 -88V-80" transform="rotate(-108)"/><path d="M0 -88V-80" transform="rotate(-94.5)"/><path d="M0 -88V-80" transform="rotate(-81)"/><path d="M0 -88V-80" transform="rotate(-67.5)"/><path d="M0 -88V-80" transform="rotate(-54)"/><path d="M0 -88V-80" transform="rotate(-40.5)"/><path d="M0 -88V-80" transform="rotate(-27)"/><path d="M0 -88V-80" transform="rotate(-13.5)"/><path d="M0 -88V-80" transform="rotate(0)"/><path d="M0 -88V-80" transform="rotate(13.5)"/><path d="M0 -88V-80" transform="rotate(27)"/><path d="M0 -88V-80" transform="rotate(40.5)"/><path d="M0 -88V-80" transform="rotate(54)"/><path d="M0 -88V-80" transform="rotate(67.5)"/><path d="M0 -88V-80" transform="rotate(81)"/><path d="M0 -88V-80" transform="rotate(94.5)"/><path d="M0 -88V-80" transform="rotate(108)"/><path d="M0 -88V-80" transform="rotate(121.5)"/><path d="M0 -88V-80" transform="rotate(135)"/></g><ellipse cy="17" rx="82" ry="74" fill="url(#gks)"/><circle r="71" fill="#1b1c19"/><circle r="70" fill="url(#gkr)"/><circle r="66.5" fill="none" stroke="#0e0f0d" stroke-opacity=".55" stroke-width="6" stroke-dasharray="1.6 2.6"/><circle r="60" fill="url(#gke)"/><circle r="56.5" fill="url(#gkf)"/><g class="gptr"><path d="M0 -53V-31" stroke="#0e0f0d" stroke-width="6.5" stroke-linecap="round"/><path d="M0 -52V-32" stroke="#f4f3ec" stroke-width="3.6" stroke-linecap="round"/></g></svg></i></div><span id="gVl">Volume</span></div><p class="gynote">Bass and treble can’t reach YouTube’s sound. The video pauses when the screen is locked.</p><div class="gtone"><div><div class="gkn" data-gk="b" role="slider" tabindex="0" aria-label="Bass" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" title="Bass - turn. Double-tap: back to the middle"><svg viewBox="-31 -29 62 62" aria-hidden="true"><ellipse cy="7" rx="29" ry="25" fill="url(#gks)"/><circle r="23.5" fill="#1b1c19"/><circle r="22.8" fill="url(#gkr)"/><circle r="18.5" fill="url(#gke)"/><circle r="17" fill="url(#gkf)"/><g class="gptr"><path d="M0 -15V-6" stroke="#0e0f0d" stroke-width="4.4" stroke-linecap="round"/><path d="M0 -14.5V-6.5" stroke="#f4f3ec" stroke-width="2.4" stroke-linecap="round"/></g></svg></div>Bass</div><div><div class="gkn" data-gk="t" role="slider" tabindex="0" aria-label="Treble" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" title="Treble - turn. Double-tap: back to the middle"><svg viewBox="-31 -29 62 62" aria-hidden="true"><ellipse cy="7" rx="29" ry="25" fill="url(#gks)"/><circle r="23.5" fill="#1b1c19"/><circle r="22.8" fill="url(#gkr)"/><circle r="18.5" fill="url(#gke)"/><circle r="17" fill="url(#gkf)"/><g class="gptr"><path d="M0 -15V-6" stroke="#0e0f0d" stroke-width="4.4" stroke-linecap="round"/><path d="M0 -14.5V-6.5" stroke="#f4f3ec" stroke-width="2.4" stroke-linecap="round"/></g></svg></div>Treble</div><div><div class="gkn" data-gk="bal" role="slider" tabindex="0" aria-label="Balance" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" title="Balance - turn. Double-tap: back to the middle"><svg viewBox="-31 -29 62 62" aria-hidden="true"><ellipse cy="7" rx="29" ry="25" fill="url(#gks)"/><circle r="23.5" fill="#1b1c19"/><circle r="22.8" fill="url(#gkr)"/><circle r="18.5" fill="url(#gre)"/><circle r="17" fill="url(#grf)"/><g class="gptr"><path d="M0 -15V-6" stroke="#0e0f0d" stroke-width="4.4" stroke-linecap="round"/><path d="M0 -14.5V-6.5" stroke="#f4f3ec" stroke-width="2.4" stroke-linecap="round"/></g></svg></div>Balance</div></div></div>
   </div></div></div>
   <div id="sk-troll" class="skin cr troll"><div class="cp"><div class="cl">
     <div class="tdial" title="Tap the scale to jump in the song"><svg viewBox="-179 -179 358 358" aria-hidden="true"><defs><linearGradient id="ttrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6267"/><stop offset=".3" stop-color="#2a2d30"/><stop offset="1" stop-color="#08090a"/></linearGradient><radialGradient id="tface" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#17211b"/><stop offset=".7" stop-color="#0b0f0d"/><stop offset="1" stop-color="#040505"/></radialGradient><radialGradient id="thub" cx=".5" cy=".25" r=".9"><stop offset="0" stop-color="#4a4f53"/><stop offset=".6" stop-color="#1b1d1f"/><stop offset="1" stop-color="#08090a"/></radialGradient><filter id="tgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><ellipse cy="10" rx="172" ry="168" fill="#000" fill-opacity=".6"/><circle r="170" fill="url(#ttrim)"/><circle r="160" fill="#030404"/><circle r="156" fill="url(#tface)"/><g id="tSc" filter="url(#tgl)"></g>
@@ -2210,7 +2230,7 @@ body[data-skin=djpcr]{background:radial-gradient(ellipse at 50% 35%,#3d3832,#171
 'use strict';
 /* ===== CONFIG: paste your Spotify app's Client ID here (it is not a secret) ===== */
 const CLIENT_ID='a9a55538c1224a299e734cee7f424c0c';
-const VERSION='2.9.2';
+const VERSION='3.0.0';
 
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -2365,7 +2385,7 @@ async function demoApi(path,method,body,query){
 
 /* ================= STATE / PLAYBACK ================= */
 const S={pb:null,at:0,sdkId:null,player:null,skin:LS.get('skin3','amp'),clicks:LS.get('clicks',!IS_MOBILE),npMode:'vol',ovUntil:0,volWarned:false};
-const pos=()=>{const p=S.pb;if(!p)return 0;if(p.radio||R.on&&p.item?.mix)return rPos();return Math.min((p.progress_ms||0)+(p.is_playing?Date.now()-S.at:0),p.item?.duration_ms||0)};
+const pos=()=>{const p=S.pb;if(!p)return 0;if(p.radio||R.on&&(p.item?.mix||p.item?.yt))return rPos();return Math.min((p.progress_ms||0)+(p.is_playing?Date.now()-S.at:0),p.item?.duration_ms||0)};
 
 async function poll(){
   try{const was=R.on,pb=await api('/me/player',{query:{additional_types:'episode'}});if(was!==R.on)return;
@@ -2415,7 +2435,7 @@ const togglePlay=()=>cmd(async()=>{
 });
 const nextT=()=>cmd(()=>api('/me/player/next',{method:'POST'}));
 const prevT=()=>cmd(async()=>{if(pos()>3000&&(!R.on||R.st.file))await api('/me/player/seek',{method:'PUT',query:{position_ms:0}});else await api('/me/player/previous',{method:'POST'})});
-const stopT=()=>cmd(async()=>{S.seekHold=null;if(rMix())return radioHalt();if(S.pb?.is_playing)await api('/me/player/pause',{method:'PUT'});await api('/me/player/seek',{method:'PUT',query:{position_ms:0}})});
+const stopT=()=>cmd(async()=>{S.seekHold=null;if(rMix())return radioHalt();if(rYt()){radioHalt();return ytSeek(0,true)}if(S.pb?.is_playing)await api('/me/player/pause',{method:'PUT'});await api('/me/player/seek',{method:'PUT',query:{position_ms:0}})});
 const toggleShuffle=()=>cmd(async()=>{const v=!S.pb?.shuffle_state;if(S.pb)S.pb.shuffle_state=v;render();await api('/me/player/shuffle',{method:'PUT',query:{state:v}})});
 const cycleRepeat=()=>cmd(async()=>{const n={off:'context',context:'track',track:'off'}[S.pb?.repeat_state||'off'];if(S.pb)S.pb.repeat_state=n;render();await api('/me/player/repeat',{method:'PUT',query:{state:n}})});
 
@@ -2429,6 +2449,7 @@ function setVol(v){
 }
 function seekTo(ms,now){
   if(rMix())return mxJump(ms,now);
+  if(rYt())return ytSeek(ms,now);
   if(!S.pb?.item||R.on&&!R.st.file)return;
   const d=S.pb.item.duration_ms;ms=Math.max(0,Math.min(d-500,ms));
   S.pb.progress_ms=ms;S.at=Date.now();S.seekHold={ms,at:Date.now(),uri:S.pb.item.uri};
@@ -2866,7 +2887,7 @@ function cyclePal(skin){
 const D={remain:false};
 
 /* ================= SOURCES & TRACK LISTS (all non-wheel skins) ================= */
-const SRC={ready:false,pls:[],list:null,val:(v=>v==='files'||v==='mix'?'auto':v)(LS.get('src2','auto')),idx:{},cur:null,autoName:'',autoKey:null};
+const SRC={ready:false,pls:[],list:null,val:(v=>v==='files'||v==='mix'||v==='yt'?'auto':v)(LS.get('src2','auto')),idx:{},cur:null,autoName:'',autoKey:null};
 function srcName(){
   if(SRC.val==='auto')return SRC.autoName||'Now playing';
   if(SRC.val==='liked')return 'Liked Songs';
@@ -2874,6 +2895,7 @@ function srcName(){
   if(SRC.val==='radio')return 'Radio';
   if(SRC.val==='files')return 'Music files';
   if(SRC.val==='mix')return 'Mixcloud';
+  if(SRC.val==='yt')return 'YouTube';
   return SRC.pls.find(p=>'pl:'+p.id===SRC.val)?.name||'Playlist';
 }
 function srcShort(){
@@ -2881,7 +2903,7 @@ function srcShort(){
   return (i>=0&&i<6?'P'+(i+1)+' ':'')+srcName();
 }
 function fillSelects(only){
-  const opts=`<option value="auto">▶ Now playing${SRC.autoName?': '+esc(SRC.autoName):''}</option>`+'<option value="liked">♥ Liked Songs</option><option value="recent">◷ Recently Played</option><option value="radio">📻 Radio</option>'+(R.files.length?'<option value="files">🎵 Music files</option>':'')+(S.skin==='gra'?'<option value="mix">🎧 Mixcloud</option>':'')+
+  const opts=`<option value="auto">▶ Now playing${SRC.autoName?': '+esc(SRC.autoName):''}</option>`+'<option value="liked">♥ Liked Songs</option><option value="recent">◷ Recently Played</option><option value="radio">📻 Radio</option>'+(R.files.length?'<option value="files">🎵 Music files</option>':'')+(S.skin==='gra'?'<option value="mix">🎧 Mixcloud</option><option value="yt">📺 YouTube</option>':'')+
     SRC.pls.map(p=>`<option value="pl:${esc(p.id)}">${esc(p.name)}</option>`).join('');
   (only?[only]:document.querySelectorAll('select.src')).forEach(s=>{s.innerHTML=opts;s.value=SRC.val});
 }
@@ -2928,6 +2950,7 @@ function loadSource(v){
   if(v==='radio')L=radioList();
   else if(v==='files')L=filesList();
   else if(v==='mix')L=mixList();
+  else if(v==='yt')L=ytList();
   else if(v==='auto'){L=autoList();fillSelects()}
   else if(v==='recent')L=recentList();
   else if(v.startsWith('pl:')){const p=SRC.pls.find(x=>'pl:'+x.id===v);L=p?playlistList(p):likedList()}
@@ -2948,7 +2971,7 @@ function renderLists(){
   });
   if(!h)h=`<div class="trk msg">${L.next||L.loading?'Loading…':'No tracks'}</div>`;
   visibleLists().forEach(el=>el.innerHTML=h);
-  const foot=L.isMix?`${n} show${n===1?'':'s'}`:L.isRadio?`${n} station${n===1?'':'s'}`:`${n}${L.next?'+':''} tracks · ${fmt(tot)}`;
+  const foot=L.isYt?`${n} favourite${n===1?'':'s'}`:L.isMix?`${n} show${n===1?'':'s'}`:L.isRadio?`${n} station${n===1?'':'s'}`:`${n}${L.next?'+':''} tracks · ${fmt(tot)}`;
   document.querySelectorAll(`#sk-${S.skin} .tfoot, #modal .tfoot`).forEach(f=>f.textContent=foot);
   SRC.cur=cur;
   renderSkin();
@@ -3015,7 +3038,7 @@ function progressSkin(){
   const p=S.pb,d=p?.item?.duration_ms||0,e=pos(),on=!!p?.is_playing;
   const set=(b,fn)=>root.querySelectorAll(`[data-bind="${b}"]`).forEach(fn);
   if(!S.sdrag){
-    const F=p?.item?.mix?hms:fmt;set('time',x=>x.textContent=(D.remain&&x.closest('[data-act=remain]'))?'-'+F(d-e):F(e));
+    const F=p?.item?.mix||p?.item?.yt?hms:fmt;set('time',x=>x.textContent=(D.remain&&x.closest('[data-act=remain]'))?'-'+F(d-e):F(e));
     root.querySelectorAll('.seek').forEach(s=>s.value=d?Math.round(e/d*1000):0);
   }
   set('remainneg',x=>x.textContent='-'+fmt(d-e));
@@ -3790,11 +3813,12 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.classList?.contain
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const R={files:[],fn:0,shuf:false,rep:'off',song:'',khz:0,tk:{},on:false,st:null,want:false,t0:0,n:0,vol:LS.get('rvol',80),mode:'',els:{},ctx:null,eq:null,retry:0,noCors:{},warned:false,res:[],
   useEq:LS.get('radioeq',!IS_IOS),q:LS.get('rq',{name:'',tag:'',cc:'',q:'0'}),
-  mixes:LS.get('mxfavs',[]),
+  mixes:LS.get('mxfavs',[]),yts:LS.get('ytfavs',[]),
   favs:LS.get('rfavs',null)||[['PulsRadio Dance','https://sc5.gergosnet.com/pulsHD.mp3','dance'],['PulsRadio Trance','https://sc4.gergosnet.com/pulstranceHD.mp3','trance'],['PulsRadio Club','https://sc7.gergosnet.com/mxHD.mp3','club, house'],['PulsRadio 90s','https://sc4.gergosnet.com/puls90HD.mp3','90s'],['PulsRadio 2000','https://sc7.gergosnet.com/puls00HD.mp3','2000s, trance'],['PulsRadio Lounge','https://sc7.gergosnet.com/relaxHD.mp3','lounge']]
     .map(([name,url,tags])=>({id:'u'+hashStr(url),name,url,codec:'MP3',br:192,ll:false,hls:false,tags,cc:'FR'}))};
 const rUri=s=>'radio:'+s.id;
 const rMix=()=>R.on&&!!R.st?.mix;
+const rYt=()=>R.on&&!!R.st?.yt;
 const hms=ms=>{const s=Math.max(0,Math.floor((ms||0)/1000)),h=Math.floor(s/3600);return h?h+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0'):fmt(ms)};
 const rQual=s=>s.ll?(s.codec==='WAV'?'WAV':'FLAC'):[s.codec&&s.codec!=='UNKNOWN'?s.codec:'',s.br||''].filter(Boolean).join(' ')||'stream';
 const rKbps=s=>!s?.br?(s?.ll?'14H':'---'):s.br>999?Math.floor(s.br/100)+'H':String(s.br).padStart(3,' ');
@@ -3803,7 +3827,7 @@ function rSaveFavs(){LS.set('rfavs',R.favs);if(SRC.list?.isRadio){const L=radioL
 function rToggleFav(s){if(rIsFav(s)){R.favs=R.favs.filter(f=>f.id!==s.id&&f.url!==s.url);toast('Removed: '+s.name)}else{R.favs.push(s);toast('★ In your radio playlist: '+s.name)}rSaveFavs()}
 function rArt(s){const h=hashStr(s.name)%360,ini=s.name.replace(/[^\p{L}\p{N} ]/gu,' ').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'R';
   return'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 100 100"><rect width="100" height="100" fill="hsl(${h},55%,28%)"/><g fill="none" stroke="hsl(${h},80%,70%)" stroke-width="3" opacity=".55"><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="50"/></g><circle cx="50" cy="50" r="22" fill="hsl(${h},70%,48%)"/><text x="50" y="57" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="20" fill="#fff">${esc(ini)}</text></svg>`)}
-function rItem(s){if(s.mix)return{id:rUri(s),uri:rUri(s),file:true,mix:true,name:s.name,duration_ms:s.dur||0,artists:[{name:s.dj}],album:{name:'Mixcloud',images:[{url:s.pic||rArt(s)}]}};
+function rItem(s){if(s.yt)return ytItem(s);if(s.mix)return{id:rUri(s),uri:rUri(s),file:true,mix:true,name:s.name,duration_ms:s.dur||0,artists:[{name:s.dj}],album:{name:'Mixcloud',images:[{url:s.pic||rArt(s)}]}};
   if(s.file){const m=s.name.match(/^(?:\d{1,3}[.)\s-]+)?(.+?)\s+-\s+(.+)$/);return{id:rUri(s),uri:rUri(s),file:true,name:m?m[2]:s.name,duration_ms:s.dur||0,artists:[{name:m?m[1]:'Unknown artist'}],album:{name:'Music files',images:[{url:rArt(s)}]}}}
   const it={id:rUri(s),uri:rUri(s),radio:true,station:s.name,name:s.name,duration_ms:0,artists:[{name:rQual(s)}],album:{name:'Internet radio',images:[{url:rArt(s)}]}};
   if(R.on&&s===R.st&&R.song){it.song=R.song;const m=R.song.match(/^(.+?)\s+[-–—]\s+(.+)$/);it.name=m?m[2]:R.song;it.artists=[{name:m?m[1]:s.name}];it.album.name=s.name}
@@ -3840,40 +3864,40 @@ async function rTitle(n){
 function radioList(){const L={title:'Radio',isRadio:true,uris:[],next:null,items:[{label:'Find stations…',chev:true,action:()=>openRadio()},
     ...R.favs.map(s=>({label:s.name,sub:rQual(s),dur:0,radio:true,uri:rUri(s),art:rArt(s),action:()=>radioPlay(s)}))]};
   L.playAll=()=>R.favs[0]&&radioPlay(R.favs[0]);return L}
-function rPb(){const f=!!R.st.file,x=!!R.st.mix;return{radio:!f&&!x,context:null,is_playing:R.want,progress_ms:rPos(),shuffle_state:f&&R.shuf,repeat_state:f?R.rep:'off',device:{id:'radio',name:f?'This device':'Radio on this device',type:'Radio',volume_percent:R.vol,supports_volume:!x},item:rItem(R.st)}}
-const rList=()=>R.st?.file?R.files:R.st?.mix?R.mixes:R.favs;
-const rPos=()=>{if(R.st?.mix)return mxPos();if(R.st?.file){const a=R.els[R.mode];return a&&a.src===R.st.url?a.currentTime*1000:0}return R.want&&R.t0?Date.now()-R.t0:0};
+function rPb(){const f=!!R.st.file,x=!!R.st.mix;return{radio:!f&&!x&&!R.st.yt,context:null,is_playing:R.want,progress_ms:rPos(),shuffle_state:f&&R.shuf,repeat_state:f?R.rep:'off',device:{id:'radio',name:f||R.st.yt?'This device':'Radio on this device',type:'Radio',volume_percent:R.vol,supports_volume:!x},item:rItem(R.st)}}
+const rList=()=>R.st?.yt?R.yts:R.st?.file?R.files:R.st?.mix?R.mixes:R.favs;
+const rPos=()=>{if(R.st?.mix)return mxPos();if(R.st?.yt)return ytPos();if(R.st?.file){const a=R.els[R.mode];return a&&a.src===R.st.url?a.currentTime*1000:0}return R.want&&R.t0?Date.now()-R.t0:0};
 const rHandles=(path,method,body)=>R.on&&/^\/me\/player(\/(play|pause|next|previous|seek|shuffle|repeat|volume|queue))?$/.test(path)&&!body;
 function radioApi(path,query){
   switch(path){
     case'/me/player':return rPb();
-    case'/me/player/play':R.st.file?fileResume():R.st.mix?mxResume():radioConnect();return null;
+    case'/me/player/play':R.st.file?fileResume():R.st.mix?mxResume():R.st.yt?ytResume():radioConnect();return null;
     case'/me/player/pause':radioHalt();return null;
     case'/me/player/next':radioStep(1);return null;
     case'/me/player/previous':radioStep(-1);return null;
     case'/me/player/volume':radioVol(+query.volume_percent);return null;
     case'/me/player/queue':{const L=rList(),i=L.findIndex(f=>f.id===R.st.id);return{queue:L.slice(i+1).concat(L.slice(0,Math.max(0,i))).map(rItem)}}
     case'/me/player/seek':{const a=R.els[R.mode];if(R.st.file&&a&&a.src===R.st.url){a.currentTime=(+query.position_ms||0)/1000;rRefresh()}return null}
-    case'/me/player/shuffle':if(R.st.file){R.shuf=String(query.state)==='true';return null}throw new Error(R.st.mix?'No shuffle or repeat on Mixcloud shows':'Radio is live - nothing to shuffle or repeat');
-    case'/me/player/repeat':if(R.st.file){R.rep=query.state;return null}throw new Error(R.st.mix?'No shuffle or repeat on Mixcloud shows':'Radio is live - nothing to shuffle or repeat');
+    case'/me/player/shuffle':if(R.st.file){R.shuf=String(query.state)==='true';return null}throw new Error(R.st.yt?'No shuffle or repeat on YouTube here':R.st.mix?'No shuffle or repeat on Mixcloud shows':'Radio is live - nothing to shuffle or repeat');
+    case'/me/player/repeat':if(R.st.file){R.rep=query.state;return null}throw new Error(R.st.yt?'No shuffle or repeat on YouTube here':R.st.mix?'No shuffle or repeat on Mixcloud shows':'Radio is live - nothing to shuffle or repeat');
   }
   return null;
 }
 function radioPlay(s){
   if(!R.on&&S.pb?.is_playing)api('/me/player/pause',{method:'PUT'}).catch(()=>{});
   R.on=true;R.st=s;R.retry=0;radioConnect();
-  const src=s.file?'files':s.mix?'mix':'radio';if(SRC.val!==src)loadSource(src);
+  const src=s.file?'files':s.mix?'mix':s.yt?'yt':'radio';if(SRC.val!==src)loadSource(src);
   if(/^[0-9a-f]{8}-/.test(s.id))rGet('/json/url/'+s.id).catch(()=>{});
   soon();
 }
-function radioStep(d){const L=rList();if(!L.length)return toast(R.st?.file?'No music files open':R.st?.mix?'No favourite shows yet':'No favourite stations yet');const i=L.findIndex(f=>f.id===R.st.id);
+function radioStep(d){if(ytStep(d))return;const L=rList();if(!L.length)return toast(R.st?.yt?'No favourites on the buttons yet':R.st?.file?'No music files open':R.st?.mix?'No favourite shows yet':'No favourite stations yet');const i=L.findIndex(f=>f.id===R.st.id);
   if(R.st.file&&R.shuf&&d>0&&L.length>1){let j;do{j=Math.floor(Math.random()*L.length)}while(j===i);return radioPlay(L[j])}
   radioPlay(L[i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length])}
-function radioVol(v){R.vol=v;LS.set('rvol',v);const f=Math.pow(v/100,1.6)*SL.fade;if(R.els.plain)R.els.plain.volume=f;if(R.eq)R.eq.out.gain.setTargetAtTime(f,R.ctx.currentTime,.02)}
-function rDrop(keepMx){if(!keepMx)mxOff();R.n++;R.song='';R.khz=0;clearTimeout(R.tm);clearTimeout(R.tt);if(R.hls){R.hls.destroy();R.hls=null}
+function radioVol(v){R.vol=v;LS.set('rvol',v);ytVol();const f=Math.pow(v/100,1.6)*SL.fade;if(R.els.plain)R.els.plain.volume=f;if(R.eq)R.eq.out.gain.setTargetAtTime(f,R.ctx.currentTime,.02)}
+function rDrop(keep){if(keep!=='mix')mxOff();if(keep!=='yt')ytOff();R.n++;R.song='';R.khz=0;clearTimeout(R.tm);clearTimeout(R.tt);if(R.hls){R.hls.destroy();R.hls=null}
   Object.values(R.els).forEach(a=>{a.pause();if(a.getAttribute('src')){a.removeAttribute('src');a.load()}});
   if(AU.mode==='radio'){AU.an=null;AU.mode='sim';updAudChips()}}
-function radioHalt(){if(R.st?.mix)mxPause();R.want=false;if(R.st?.mix){}else if(R.st?.file){clearTimeout(R.tm);R.els[R.mode]?.pause()}else{R.t0=0;rDrop()}rMedia();rRefresh()}
+function radioHalt(){if(R.st?.mix)mxPause();if(R.st?.yt)ytPause();R.want=false;if(R.st?.mix||R.st?.yt){}else if(R.st?.file){clearTimeout(R.tm);R.els[R.mode]?.pause()}else{R.t0=0;rDrop()}rMedia();rRefresh()}
 function radioOff(){if(!R.on)return;radioHalt();rDrop();R.on=false;R.st=null;S.pb=null;S.next=null;S.queue=[];
   if(navigator.mediaSession){navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}}
 function rRefresh(){if(R.on){S.pb=rPb();S.at=Date.now();render()}rMark()}
@@ -3900,7 +3924,7 @@ function eqApply(){
 function eqTouched(){eqApply();if(R.on&&R.want&&R.mode==='plain'&&!R.warned){R.warned=true;toast(R.useEq?'This station doesn’t let web apps change its sound, so the EQ is look only here':'Real EQ is off - turn it on under Radio')}}
 function rHlsLib(){return window.Hls?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js';s.onload=ok;s.onerror=()=>no(new Error('Couldn’t load the HLS player'));document.head.appendChild(s)})}
 function radioConnect(kind,at){
-  const s=R.st;if(!s)return;if(s.mix)return mxConnect();rDrop();const n=R.n;R.want=true;R.t0=0;
+  const s=R.st;if(!s)return;if(s.mix)return mxConnect();if(s.yt)return ytConnect();rDrop();const n=R.n;R.want=true;R.t0=0;
   kind=kind||(R.useEq&&!R.noCors[s.url]?'eq':'plain');R.mode=kind;
   const a=rEl(kind),live=()=>n===R.n;radioVol(R.vol);
   if(kind==='eq')R.ctx.resume();
@@ -3921,7 +3945,7 @@ function radioConnect(kind,at){
   else{a.src=s.url;go()}
   rRefresh();
 }
-function rMedia(){const m=navigator.mediaSession;if(!m||!R.st)return;if(R.st.mix){m.metadata=null;return} // Mixcloud's player shows its own
+function rMedia(){const m=navigator.mediaSession;if(!m||!R.st)return;if(R.st.mix||R.st.yt){m.metadata=null;return} // these players show their own
   try{m.metadata=new MediaMetadata({title:rItem(R.st).name,artist:artists(rItem(R.st)),album:R.song?R.st.name:R.st.file?'Music files':'RetroSpin radio',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});m.playbackState=R.want?'playing':'paused';
     Object.entries({play:()=>R.st.file?fileResume():radioConnect(),pause:radioHalt,stop:radioHalt,nexttrack:()=>radioStep(1),previoustrack:()=>radioStep(-1)}).forEach(([k,f])=>m.setActionHandler(k,()=>R.on&&f()))}catch{}}
 
@@ -3979,7 +4003,7 @@ async function mxMake(s){
   MX.w=w;
 }
 async function mxConnect(){
-  const s=R.st;rDrop(true);const n=R.n,live=()=>n===R.n&&R.st===s;clearTimeout(MX.tm);clearTimeout(MX.tw);
+  const s=R.st;rDrop('mix');const n=R.n,live=()=>n===R.n&&R.st===s;clearTimeout(MX.tm);clearTimeout(MX.tw);
   R.want=true;R.t0=0;R.mode='mix';Object.assign(MX,{pos:0,at:0,go:false,busy:true,got:false,pend:null,knob:null,hold:0});rMedia();rRefresh();
   const late=()=>{MX.busy=false;MX.go=false;R.want=false;rRefresh()};
   try{await Promise.race([MX.mk=MX.mk||mxMake(s),new Promise((_,no)=>{MX.tw=setTimeout(()=>no(new Error('time')),20000)})])}
@@ -4044,6 +4068,199 @@ function openMix(){
     rSortable(q('#mFavs'),sheet,favs,'mixes',mxSave);
     if(q('#mBack'))q('#mBack').onclick=()=>{closeSheet();loadSource('auto')};
     chips();favs();if(MX.res.length||MX.msg&&MX.msg!=='Searching…')show();
+  });
+}
+
+/* ================= YOUTUBE (only in GRÅ so far) =================
+   Videos play in YouTube's own player, which must stay visible with nothing on top and may not play in the background.
+   Pasted links need nothing. Search and "my playlists" use the listener's own free Google key, kept on this device. */
+const YV={el:null,p:null,ready:false,key:'',go:false,busy:false,got:false,dur:0,title:'',by:'',idx:0,cnt:0,bad:0,pend:null,tw:0,ts:0,iv:0,lib:null,hid:false,res:[],next:'',msg:'',kind:LS.get('ytkind','')||'video',q:LS.get('ytq','')||'',mine:null,mineMsg:''};
+const ytCall=(f,...a)=>{try{return YV.ready?YV.p[f](...a):undefined}catch{}};
+const ytPos=()=>YV.pend??(YV.got?(ytCall('getCurrentTime')||0)*1000:0);
+function ytVol(){ytCall('setVolume',Math.round(R.vol*SL.fade))}
+function ytItem(s){const me=R.on&&s===R.st,n=me&&YV.title||s.name,by=me&&YV.by||s.by||'YouTube';
+  return{id:rUri(s),uri:rUri(s),file:true,yt:true,name:n,duration_ms:me&&YV.dur||s.dur||0,artists:[{name:s.list&&n!==s.name?by+' · '+s.name:by}],album:{name:'YouTube',images:[{url:s.pic||rArt(s)}]}}}
+function ytLib(){return YV.lib||(YV.lib=window.YT?.Player?Promise.resolve():new Promise((ok,no)=>{window.onYouTubeIframeAPIReady=ok;const e=document.createElement('script');e.src='https://www.youtube.com/iframe_api';e.onerror=()=>{e.remove();YV.lib=null;no(new Error('script'))};document.head.appendChild(e)}))}
+/* where panels may open: below the video, or to the right of it on a wide screen */
+function ytFit(){const b=document.body;if(!b.classList.contains('yt'))return;const r=$('#ytv').getBoundingClientRect(),side=innerWidth>innerHeight&&innerWidth>=640;
+  b.style.setProperty('--yb',side?'0px':Math.round(r.bottom+6)+'px');b.style.setProperty('--yl',side?Math.round(r.right+6)+'px':'0px')}
+addEventListener('resize',()=>requestAnimationFrame(ytFit));
+function ytOff(){if(!YV.el)return;clearTimeout(YV.tw);clearTimeout(YV.ts);clearInterval(YV.iv);try{YV.p?.destroy()}catch{}$('#ytv').replaceChildren();
+  Object.assign(YV,{el:null,p:null,ready:false,key:'',go:false,busy:false,got:false,dur:0,title:'',by:'',pend:null});document.body.classList.remove('yt')}
+async function ytMake(s){
+  const f=YV.el=document.createElement('iframe'),q=new URLSearchParams({autoplay:1,playsinline:1,rel:0,enablejsapi:1,origin:location.origin,...(s.list?{listType:'playlist',list:s.list}:s.start?{start:s.start}:{})});
+  f.id='ytf';f.title='YouTube video';f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+  f.src='https://www.youtube.com/embed'+(s.list?'':'/'+s.vid)+'?'+q;$('#ytv').replaceChildren(f);document.body.classList.add('yt');ytFit();
+  try{await ytLib()}catch{if(YV.el===f){YV.busy=false;toast('Couldn’t reach YouTube - check your connection, or an ad blocker may stop it')}return}
+  if(YV.el!==f)return;
+  const mine=g=>e=>{if(YV.el===f&&rYt())g(e)};
+  YV.p=new YT.Player(f,{events:{onReady:mine(()=>{YV.ready=true;ytVol();if(YV.halt){YV.halt=false;ytCall('pauseVideo')}}),onStateChange:mine(e=>ytState(e.data)),onError:mine(e=>ytErr(e.data)),onAutoplayBlocked:mine(ytSay)}});
+  clearInterval(YV.iv);YV.iv=setInterval(ytLook,500)}
+function ytSay(){if(YV.got)return;clearTimeout(YV.tw);YV.busy=false;R.want=false;rRefresh();toast('Tap ▶ on the video to start it')}
+/* reads title, length and place in the playlist from the player */
+function ytLook(){
+  if(!rYt()||!YV.ready)return;slTick();const s=R.st;if(!YV.got)return;
+  const d=Math.round((ytCall('getDuration')||0)*1000),v=ytCall('getVideoData')||{},t=String(v.title||'').slice(0,160),by=String(v.author||'').slice(0,80),L=s.list&&ytCall('getPlaylist')||[],i=s.list?Math.max(0,ytCall('getPlaylistIndex')||0):0;
+  if(!s.list&&v.video_id&&v.video_id!==s.vid)return;
+  if(Math.abs(d-YV.dur)<1500&&(t||YV.title)===YV.title&&i===YV.idx&&L.length===YV.cnt)return;
+  Object.assign(YV,{dur:d,title:t||YV.title,by:by||YV.by,idx:i,cnt:L.length});
+  if(!s.list){if(d>0)s.dur=d;if(t){s.name=t;s.by=by||s.by;delete s.tmp}if(R.yts.includes(s))ytSave()}
+  rRefresh()}
+function ytState(n){
+  if(n===1){YV.bad=0;YV.busy=false;YV.got=true;YV.go=true;YV.pend=null;clearTimeout(YV.tw);const c=!R.want||!R.t0;R.want=true;R.t0=R.t0||Date.now();ytLook();if(c)rRefresh()}
+  else if(n===2){if(YV.busy)return;YV.go=false;if(R.want){R.want=false;rRefresh()}}
+  else if(n===0&&!YV.busy){const L=R.st.list&&ytCall('getPlaylist')||[];if(R.st.list&&(ytCall('getPlaylistIndex')||0)<L.length-1)return; // YouTube goes on to the next one itself
+    ytEnd()}}
+function ytEnd(){const i=R.yts.findIndex(x=>x.id===R.st.id);YV.go=false;if(i>=0&&i<R.yts.length-1)radioPlay(R.yts[i+1]);else{R.want=false;rRefresh()}}
+function ytErr(c){
+  const why={100:'This video is gone or private',101:'The owner only lets this video play on YouTube itself',150:'The owner only lets this video play on YouTube itself',153:'YouTube didn’t accept the request from this browser',5:'This browser can’t play the video',2:'That link doesn’t lead to a video'}[c]||'YouTube can’t play this video';
+  YV.busy=false;YV.go=false;clearTimeout(YV.tw);const n=R.n,halt=()=>{R.want=false;rRefresh()};
+  if(R.st.list&&c!==153&&++YV.bad<6){toast(why+' - trying the next one');setTimeout(()=>{if(n===R.n&&rYt())ytStep(1)||halt()},1500);return}
+  halt();toast(why)}
+function ytConnect(){
+  const s=R.st;rDrop('yt');const n=R.n;clearTimeout(YV.tw);clearTimeout(YV.ts);
+  R.want=true;R.t0=0;R.mode='yt';Object.assign(YV,{go:false,busy:true,got:false,dur:0,title:'',by:'',idx:0,cnt:0,bad:0,pend:null,halt:false});rMedia();
+  if(YV.ready){s.list?ytCall('loadPlaylist',{listType:'playlist',list:s.list,index:0}):ytCall('loadVideoById',s.vid,s.start||0)}
+  else{ytOff();YV.busy=true;ytMake(s)}
+  YV.key=s.key;rRefresh();
+  YV.tw=setTimeout(()=>{if(n===R.n&&rYt()&&!YV.got&&R.want)toast('If the video doesn’t start, tap ▶ on it')},12000)}
+function ytResume(){if(YV.key!==R.st.key||!YV.el)return ytConnect();if(!YV.ready)return toast('Use the buttons on the video');R.want=true;ytCall('playVideo');rRefresh()}
+function ytPause(){YV.go=false;YV.busy=false;clearTimeout(YV.tw);if(!YV.ready&&YV.el)YV.halt=true;ytCall('pauseVideo')}
+function ytStep(d){if(!rYt()||!R.st.list)return false;const L=ytCall('getPlaylist')||[],i=ytCall('getPlaylistIndex')||0;if(!L[i+d])return false;
+  YV.got=false;YV.title='';R.want=true;ytCall('playVideoAt',i+d);rRefresh();return true}
+function ytSeek(ms,now){if(!YV.ready||!YV.dur)return;YV.pend=Math.max(0,Math.min(YV.dur-1000,ms));clearTimeout(YV.ts);
+  YV.ts=setTimeout(()=>{ytCall('seekTo',YV.pend/1000,true);YV.ts=setTimeout(()=>{YV.pend=null;rRefresh()},500)},now?0:200)}
+/* YouTube allows no playing out of sight */
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(rYt()&&R.want){YV.hid=true;radioHalt()}}else if(YV.hid){YV.hid=false;if(rYt()&&!R.want)toast('YouTube pauses when RetroSpin is out of sight. Press play to go on')}});
+
+function ytList(){const L={title:'YouTube',isYt:true,uris:[],next:null,items:[{label:'Find videos…',chev:true,action:()=>openYt()},
+    ...R.yts.map(s=>({label:s.name,sub:s.by,dur:s.dur||0,file:true,uri:rUri(s),art:s.pic||rArt(s),action:()=>radioPlay(s)}))]};
+  L.playAll=()=>R.yts[0]&&radioPlay(R.yts[0]);return L}
+function ytSave(){LS.set('ytfavs',R.yts);if(SRC.list?.isYt){const L=ytList();L.onUpdate=renderLists;SRC.list=L;SRC.cur=undefined;renderLists()}}
+const ytFav=s=>R.yts.some(f=>f.key===s.key);
+function ytToggle(s){if(ytFav(s)){R.yts=R.yts.filter(f=>f.key!==s.key);toast('Removed: '+s.name)}else{R.yts.push(s);toast(R.yts.length<7?`★ ${s.name} is on button ${R.yts.length}`:'★ In your favourites: '+s.name)}ytSave()}
+
+/* links: watch, youtu.be, shorts, live, embed, playlist, music.youtube.com */
+function ytParse(t){
+  const m=String(t).match(/(?:^|[^\w.-])((?:https?:\/\/)?(?:[\w-]+\.)*(?:youtube(?:-nocookie)?\.com|youtu\.be)\/[^\s<>"']*)/i);if(!m)return null;
+  let u;try{u=new URL(/^https?:/i.test(m[1])?m[1]:'https://'+m[1])}catch{return null}
+  if(!/(^|\.)(youtube(-nocookie)?\.com|youtu\.be)$/i.test(u.hostname))return null;
+  const P=u.pathname.split('/').filter(Boolean),v=/youtu\.be$/i.test(u.hostname)?P[0]:u.searchParams.get('v')||(/^(shorts|live|embed|v)$/.test(P[0]||'')?P[1]:''),l=u.searchParams.get('list')||'',tm=(u.searchParams.get('t')||u.searchParams.get('start')||'').match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/);
+  return{vid:/^[\w-]{11}$/.test(v||'')&&v!=='videoseries'?v:'',list:/^[\w-]{12,64}$/.test(l)&&!/^RD/.test(l)?l:'',priv:/^(WL|LL|LM|RD)/.test(l),start:tm?(+tm[1]||0)*3600+(+tm[2]||0)*60+(+tm[3]||0):0}}
+const ytMk=(o)=>{const key=o.list||o.vid;return{id:'y'+hashStr(key),yt:true,key,url:'https://www.youtube.com/'+(o.list?'playlist?list=':'watch?v=')+key,name:'YouTube '+(o.list?'playlist':'video'),by:'',dur:0,pic:o.vid?`https://i.ytimg.com/vi/${o.vid}/mqdefault.jpg`:'',...o}};
+const ytTxt=t=>{const d=document.createElement('textarea');d.innerHTML=String(t??'').replace(/</g,'&lt;');return d.value.trim().slice(0,160)};
+const ytIso=t=>{const m=String(t||'').match(/^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);return m?((+m[1]||0)*86400+(+m[2]||0)*3600+(+m[3]||0)*60+(+m[4]||0))*1000:0};
+function ytShow(x){ // one item from Google's answer, a video or a playlist
+  const i=x?.id,vid=i?.videoId||(x?.kind==='youtube#video'?i:''),list=i?.playlistId||(x?.kind==='youtube#playlist'?i:''),n=x?.snippet||{};
+  if(!/^[\w-]{11}$/.test(vid||'')&&!/^[\w-]{12,64}$/.test(list||''))return null;
+  const pic=[n.thumbnails?.medium?.url,n.thumbnails?.default?.url].find(u=>/^https:\/\/i\d*\.ytimg\.com\//.test(u||''))||'',o={name:ytTxt(n.title)||'Untitled',by:ytTxt(n.channelTitle),pic,api:Date.now()};
+  return ytMk(list?{list,...o,num:x.contentDetails?.itemCount}:{vid,...o,dur:ytIso(x.contentDetails?.duration)})}
+
+/* ---------- Google's search, with the listener's own key: 100 searches a day, counted from midnight in California ---------- */
+const ytKey=()=>LS.get('ytkey','');
+const ytDay=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'});
+const ytLeft=()=>{const c=LS.get('ytn',null);return Math.max(0,100-(c?.d===ytDay()?c.n:0))};
+const ytCount=()=>LS.set('ytn',{d:ytDay(),n:101-ytLeft()});
+async function ytApi(path,q){
+  const r=await fetch(`https://www.googleapis.com/youtube/v3/${path}?`+new URLSearchParams({...q,key:ytKey()}),{signal:AbortSignal.timeout(12000),credentials:'omit'});
+  if(r.ok)return r.json();
+  const e=(await r.json().catch(()=>({})))?.error||{},y=JSON.stringify(e);
+  throw Object.assign(new Error('yt'),{code:r.status,say:/quota|rateLimit/i.test(y)?'The searches for today are used up. New ones come at midnight in California (about 9 in the morning in Norway). Links still work.'
+    :/API_KEY_INVALID|API key not valid|keyInvalid|API key expired/i.test(y)?'Google doesn’t accept the key. Check that you copied all of it.'
+    :/SERVICE_DISABLED|accessNotConfigured|has not been used/i.test(y)?'The key works, but “YouTube Data API v3” isn’t switched on for it (step 2). It can take a few minutes after you switch it on.'
+    :/REFERRER|referer|API_KEY_SERVICE_BLOCKED|are blocked/i.test(y)?'The key is limited to other websites or services. Check step 4.':r.status===404?'YouTube didn’t find that.':`Google answered with an error (${r.status}). Try again in a moment.`})}
+const ytOops=e=>e.say||'Couldn’t reach YouTube - check your connection and try again.';
+/* full titles, lengths and number of videos; costs no searches */
+async function ytFull(A){
+  for(const k of['vid','list']){const B=A.filter(s=>s[k]).slice(0,50);if(!B.length)continue;
+    const j=await ytApi(k==='vid'?'videos':'playlists',{part:'snippet,contentDetails',id:B.map(s=>s.key).join(','),maxResults:50});
+    (j.items||[]).map(ytShow).forEach(n=>{const s=n&&B.find(b=>b.key===n.key);if(s){Object.assign(s,{name:n.name,by:n.by,pic:n.pic||s.pic,api:n.api},k==='vid'?{dur:n.dur||s.dur}:{num:n.num});delete s.tmp}})}
+  return A}
+/* YouTube wants saved titles to be fetched again within 30 days */
+async function ytFresh(){if(!ytKey())return false;const A=R.yts.filter(s=>s.tmp||Date.now()-(s.api||0)>25*864e5).slice(0,50);if(!A.length)return false;try{await ytFull(A);A.forEach(s=>s.api=Date.now());ytSave();return true}catch{return false}}
+async function ytName(s){ // title of a pasted link
+  try{if(ytKey())return void await ytFull([s])}catch{}
+  try{const r=await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent(s.url),{signal:AbortSignal.timeout(8000),credentials:'omit'});if(r.ok){const j=await r.json();if(j.title){s.name=ytTxt(j.title);s.by=ytTxt(j.author_name);delete s.tmp;if(/^https:\/\/i\d*\.ytimg\.com\//.test(j.thumbnail_url||'')&&!s.pic)s.pic=j.thumbnail_url}}}catch{}}
+
+function ytRow(s,i,k){const f=ytFav(s),sub=[s.list?'Playlist':'',s.by,s.list&&s.num!=null?`${s.num} video${s.num===1?'':'s'}`:''].filter(Boolean).join(' · ');
+  return`<div class="rrow" data-k="${k}" data-ri="${i}" data-u="${esc(rUri(s))}">${k==='f'?`<button class="rdrag" aria-label="Move ${esc(s.name)}, place ${i+1}. Drag, or use the arrow keys">${i+1}<i></i></button>`:''}${k==='m'||k==='o'?'':`<img class="yth" src="${esc(s.pic||rArt(s))}" alt="" loading="lazy">`}<button class="rgo"><b>${esc(s.name)}</b><small>${esc(sub)}</small></button>${s.dur&&!s.list?`<span class="rq">${hms(s.dur)}</span>`:''}${k==='m'||k==='o'?'<button class="ypa">Play all</button>':''}<button class="rfav${f?' on':''}" aria-label="${f?'Remove from':'Add to'} favourites">${f?'★':'☆'}</button></div>`}
+const ytA=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const ytKeyBox=()=>ytKey()?`<button class="opt" id="yDel">Remove my Google key<span>saved on this device</span></button>`:
+  `<div class="lbl">Google key</div><label class="ylb" for="yK">Needed for search and your playlists. Free, and it stays on this device.</label><div class="rform" style="grid-template-columns:1fr auto"><input id="yK" type="text" placeholder="Paste your key" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="opt primary" id="yKs" style="margin:0;padding:0 18px;width:auto;justify-content:center">Save</button></div><p class="note" id="yKm" aria-live="polite"></p>
+  <details><summary>How to get a key (about 5 minutes, once)</summary><ol class="note"><li>Open ${ytA('https://console.cloud.google.com/projectcreate','Google Cloud')}, log in and create a project. Any name works. You don’t need to add a payment card.</li><li>Open ${ytA('https://console.cloud.google.com/apis/library/youtube.googleapis.com','YouTube Data API v3')} and press Enable.</li><li>Open ${ytA('https://console.cloud.google.com/apis/credentials','Credentials')}, press Create credentials and choose API key.</li><li>Limit the key so nobody else can use it: under websites add <b>${esc(location.origin)}/*</b>, and under APIs choose YouTube Data API v3.</li><li>Copy the key and paste it here.</li></ol></details>`;
+const ytLegal=()=>`<details><summary>Privacy and terms</summary><p class="note">This part uses YouTube API Services. By using it you agree to ${ytA('https://www.youtube.com/t/terms','YouTube’s Terms of Service')}. When you search or play, your browser talks directly to Google, which may use cookies - see ${ytA('https://policies.google.com/privacy','Google’s Privacy Policy')}. RetroSpin has no server and sends nothing anywhere else. Your key, favourites, channel name and search count are saved only on this device.</p><button class="opt" id="yWipe">Delete my YouTube data<span>key, favourites, channel</span></button></details>`;
+function ytBind(m,again){ // what both panels share
+  const q=x=>m.querySelector(x);
+  if(q('#yKs')){const go=async()=>{const k=q('#yK').value.trim(),t=q('#yKm');if(!/^[\w-]{30,60}$/.test(k))return t.textContent='That doesn’t look like a whole key. It is about 39 characters without spaces.';
+      const old=ytKey();LS.set('ytkey',k);t.textContent='Testing the key…';
+      try{await ytApi('videos',{part:'id',id:'dQw4w9WgXcQ'});if(m.contains(t)){toast('The key works');again()}}
+      catch(e){if(e.say&&/accept|limited/.test(e.say))LS.set('ytkey',old);if(m.contains(t))t.textContent=ytOops(e)+(ytKey()===k?' The key is saved.':'')}};
+    q('#yKs').onclick=go;q('#yK').onkeydown=e=>{if(e.key==='Enter')go()}}
+  if(q('#yDel'))q('#yDel').onclick=()=>{LS.set('ytkey','');YV.mine=null;again()};
+  q('#yWipe').onclick=()=>{if(rYt())loadSource('auto');['ytkey','ytme','ytn','ytq','ytlast','ytkind'].forEach(k=>LS.set(k,null));R.yts=[];ytSave();Object.assign(YV,{res:[],msg:'',next:'',q:'',kind:'video',mine:null,mineMsg:''});toast('YouTube data deleted');again()};
+  if(q('#yBack'))q('#yBack').onclick=()=>{closeSheet();loadSource('auto')}}
+function ytTap(e,pick,redraw){const r=e.target.closest('.rrow');if(!r||e.target.closest('.rdrag'))return;const s=pick(r.dataset.k)[+r.dataset.ri];if(!s)return;const sh=r.closest('.sheet');
+  if(e.target.closest('.rfav')){ytToggle(s);const y=sh.scrollTop;redraw();sh.scrollTop=y}
+  else if(rYt()&&R.want&&R.st.key===s.key)radioHalt();else{radioPlay(R.yts.find(f=>f.key===s.key)||s);sh.scrollTop=0}}
+function openYt(focus){
+  openSheet('YouTube',`<label class="ylb" for="yL">Paste a video or playlist link - no key needed</label><div class="rform" style="grid-template-columns:1fr auto"><input id="yL" type="text" inputmode="url" placeholder="https://youtu.be/…" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="opt primary" id="yLg" style="margin:0;padding:0 22px;width:auto;justify-content:center">Play</button></div>
+    ${ytKey()?`<label class="ylb" for="yQ">Or search YouTube</label><div class="rform" style="grid-template-columns:1fr auto"><input id="yQ" type="search" placeholder="Artist, mix or live set" value="${esc(YV.q||'')}" autocomplete="off"><button class="opt primary" id="yGo" style="margin:0;padding:0 18px;width:auto;justify-content:center">Search</button></div>
+    <div class="rchips" style="align-items:center"><button data-t="video">Videos</button><button data-t="playlist">Playlists</button><span id="yN" style="font-size:12px;color:var(--muted);margin-left:auto"></span></div>`:''}
+    <div id="yRes" aria-live="polite"></div><button class="opt" id="yMore" hidden style="justify-content:center">More<span>uses one search</span></button>
+    ${ytKey()?'':ytKeyBox()}
+    <button class="opt" id="yPl">Playlists<span>›</span></button>
+    <div class="lbl">Your favourites</div><p class="note">The first six are on buttons 1-6. Drag ≡ to change the order, or hold a button to store what plays.</p><div id="yFavs"></div>
+    ${R.on?'<button class="opt" id="yBack">Back to Spotify<span>stops the '+(rYt()?'video':'sound')+'</span></button>':''}
+    <p class="note">Videos from YouTube. They only play while RetroSpin is on the screen, and YouTube may show ads.</p>${ytKey()?ytKeyBox():''}${ytLegal()}`,m=>{
+    const q=x=>m.querySelector(x),sheet=q('.sheet');let sn=0;const live=()=>m.contains(sheet);
+    const favs=()=>{q('#yFavs').innerHTML=R.yts.map((s,i)=>ytRow(s,i,'f')).join('')||'<p class="note">Empty - tap ☆ on a video or playlist.</p>';rMark()};
+    const show=()=>{q('#yRes').innerHTML=(YV.msg?`<p class="note">${esc(YV.msg)}</p>`:'')+YV.res.map((s,i)=>ytRow(s,i,'r')).join('');q('#yMore').hidden=!YV.next;
+      if(q('#yN')){const n=ytLeft();q('#yN').textContent=`${n} search${n===1?'':'es'} left today`;m.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===YV.kind))}rMark()};
+    const link=async t=>{
+      const l=ytParse(t);if(!l||!l.vid&&!l.list){++sn;YV.res=[];YV.next='';YV.msg=l?.priv?'That list is private to YouTube (Watch Later, Liked videos or an automatic mix), so other apps can’t open it.':'That isn’t a link to a YouTube video or playlist.';return show()}
+      const n=++sn,A=[l.vid&&ytMk({vid:l.vid,start:l.start,tmp:true}),l.list&&ytMk({list:l.list,tmp:true})].filter(Boolean);
+      YV.res=A;YV.next='';YV.msg=l.vid&&l.list?'The link has both a video and its playlist. The video plays - tap the playlist to play all of it.':'';show();
+      radioPlay(R.yts.find(f=>f.key===A[0].key)||A[0]);sheet.scrollTop=0;
+      await Promise.all(A.map(ytName));if(rYt()&&A.includes(R.st))rRefresh();if(live()&&n===sn){show();favs()}};
+    const run=async more=>{
+      const t=q('#yQ').value.trim();if(!more){if(!t)return q('#yQ').focus();if(ytParse(t)){q('#yQ').value='';return link(t)}}
+      const n=++sn,k=YV.kind;if(!more){YV.q=t;LS.set('ytq',t);YV.res=[];YV.next='';YV.msg='Searching…';show()}else q('#yMore').firstChild.textContent='Loading…';
+      try{const j=await ytApi('search',{part:'snippet',type:k,q:YV.q,maxResults:20,...(k==='video'?{videoEmbeddable:'true'}:{}),...(more?{pageToken:YV.next}:{})});ytCount();
+        const A=(j.items||[]).map(ytShow).filter(s=>s&&!YV.res.some(r=>r.key===s.key));
+        try{await ytFull(A)}catch{}
+        if(n!==sn)return;YV.res=YV.res.concat(A);YV.next=j.nextPageToken||'';YV.msg=YV.res.length?'':'Nothing found.'}
+      catch(e){if(n!==sn)return;if(/used up/.test(e.say||''))LS.set('ytn',{d:ytDay(),n:100});YV.msg=ytOops(e)}
+      if(!live())return;q('#yMore').firstChild.textContent='More';const y=sheet.scrollTop;show();sheet.scrollTop=y};
+    q('#yLg').onclick=()=>{const t=q('#yL').value.trim();t?link(t):q('#yL').focus()};q('#yL').onkeydown=e=>{if(e.key==='Enter'){e.target.blur();q('#yLg').onclick()}};
+    if(q('#yGo')){q('#yGo').onclick=()=>run();q('#yQ').onkeydown=e=>{if(e.key==='Enter'){e.target.blur();run()}};
+      m.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(YV.kind===b.dataset.t)return;YV.kind=b.dataset.t;LS.set('ytkind',YV.kind);q('#yQ').value.trim()?run():show()})}
+    q('#yMore').onclick=()=>run(true);q('#yPl').onclick=()=>openYtLists();
+    sheet.addEventListener('click',e=>ytTap(e,k=>k==='f'?R.yts:YV.res,()=>{favs();show()}));
+    rSortable(q('#yFavs'),sheet,favs,'yts',ytSave);ytBind(m,()=>openYt());
+    favs();if(YV.msg==='Searching…')YV.msg='';show();ytFresh().then(c=>{if(c&&live())favs()});if(focus)q('#yL').focus();
+  });
+}
+/* own public playlists by channel name, and playlists saved from others */
+function openYtLists(){
+  const me=LS.get('ytme','')||'';
+  openSheet('YouTube playlists',(ytKey()?`<div class="lbl">My public playlists</div><label class="ylb" for="yC">Your YouTube channel name (handle) - type it once</label><div class="rform" style="grid-template-columns:1fr auto"><input id="yC" type="text" placeholder="@yourchannel" value="${esc(me)}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="opt primary" id="yCs" style="margin:0;padding:0 18px;width:auto;justify-content:center">Show</button></div><div id="yMine" aria-live="polite"></div>`:'')+
+    `<div class="lbl">Saved playlists</div><div id="yOth"></div><p class="note">Unlisted playlist? Paste its link. Private playlists and Watch Later can’t be shown here - set a playlist to Unlisted or Public on YouTube to use it.</p>${ytKeyBox()}<button class="opt" id="yTo" style="justify-content:center">Search or paste a link</button>${ytLegal()}`,m=>{
+    const q=x=>m.querySelector(x),sheet=q('.sheet'),oth=()=>R.yts.filter(s=>s.list);let sn=0;
+    const show=()=>{if(q('#yMine'))q('#yMine').innerHTML=(YV.mineMsg?`<p class="note">${esc(YV.mineMsg)}</p>`:'')+(YV.mine||[]).map((s,i)=>ytRow(s,i,'m')).join('');
+      q('#yOth').innerHTML=oth().map((s,i)=>ytRow(s,i,'o')).join('')||'<p class="note">Empty - tap ☆ on a playlist to save it.</p>';rMark()};
+    const load=async()=>{
+      const n=++sn,t=q('#yC').value.trim();if(!t)return q('#yC').focus();
+      const id=t.match(/(?:channel\/)?(UC[\w-]{22})/)?.[1],h=(t.match(/@([^\s/?#]+)/)?.[1]||t.replace(/^.*\//,'').replace(/\s+/g,'')).slice(0,60);
+      YV.mine=null;YV.mineMsg='Looking…';show();
+      try{const c=(await ytApi('channels',{part:'snippet,contentDetails',...(id?{id}:{forHandle:'@'+h})})).items?.[0];
+        if(!c)throw Object.assign(new Error('none'),{say:'No channel with that name. Look in the YouTube app: tap your picture and copy the name that starts with @.'});
+        let A=[],pt='';do{const j=await ytApi('playlists',{part:'snippet,contentDetails',channelId:c.id,maxResults:50,...(pt?{pageToken:pt}:{})});A=A.concat((j.items||[]).map(ytShow).filter(Boolean));pt=j.nextPageToken||''}while(pt&&A.length<200);
+        if(n!==sn)return;LS.set('ytme',id||'@'+h);YV.mine=A;YV.mineMsg=A.length?`From ${ytTxt(c.snippet?.title)}`:`${ytTxt(c.snippet?.title)} has no public playlists. Set one to Public on YouTube, or paste the link to an unlisted one.`}
+      catch(e){if(n!==sn)return;YV.mineMsg=ytOops(e)}
+      if(m.contains(sheet))show()};
+    if(q('#yCs')){q('#yCs').onclick=load;q('#yC').onkeydown=e=>{if(e.key==='Enter'){e.target.blur();load()}}}
+    q('#yTo').onclick=()=>openYt();sheet.addEventListener('click',e=>ytTap(e,k=>k==='m'?YV.mine||[]:oth(),show));ytBind(m,openYtLists);
+    show();if(me&&ytKey()&&!YV.mine)load();ytFresh().then(c=>{if(c&&m.contains(sheet))show()});
   });
 }
 
@@ -4658,13 +4875,13 @@ addEventListener('resize',()=>{AMP.key=''});
 /* ================= GRÅ: grey hi-fi, own design ================= */
 PAL.gra={amber:{name:'Amber',c:'#ffc552',vars:{'--lamp':'#ffc552'}},red:{name:'Red',c:'#ff5a45',vars:{'--lamp':'#ff5a45'}},green:{name:'Green',c:'#5dea7c',vars:{'--lamp':'#5dea7c'}}};
 const GRA={b:LS.get('gbass',0),t:LS.get('gtreb',0),msg:'',until:0,vol:null,pk:[0,0],lv:[0,0],warned:false};
-const graSrc=()=>R.on?(R.st?.file?'files':R.st?.mix?'mixcloud':'radio'):'spotify';
+const graSrc=()=>R.on?(R.st?.file?'files':R.st?.mix?'mixcloud':R.st?.yt?'youtube':'radio'):'spotify';
 const graVal=k=>k==='bal'?Math.round(AMP.bal/10):GRA[k];
 const graTxt=(k,v)=>k==='bal'?(v?`BALANCE ${v<0?'L':'R'}${Math.abs(v)}`:'BALANCE MID'):`${k==='b'?'BASS':'TREBLE'} ${v>0?'+':''}${v}`;
 function graMsg(t){GRA.msg=t;GRA.until=performance.now()+1500}
 function graSet(k,v){v=Math.max(-10,Math.min(10,v));if(k==='bal')AMP.bal=Math.round(v)*10;else{GRA[k]=Math.round(v);LS.set(k==='b'?'gbass':'gtreb',GRA[k])}
   graMsg(graTxt(k,graVal(k)));eqApply();graKnobs()}
-function graWarn(){if(GRA.warned)return;const t=rMix()?'Mixcloud plays in its own player - bass, treble and balance can’t reach it':!R.on?'Spotify doesn’t let other apps change its sound - these knobs work on radio and your own files':R.mode==='plain'?(R.useEq?'This station doesn’t let web apps change its sound':'Real EQ is off - turn it on under Radio'):'';if(t){GRA.warned=true;toast(t)}}
+function graWarn(){if(GRA.warned)return;const t=rYt()?'YouTube plays in its own player - bass, treble and balance can’t reach it':rMix()?'Mixcloud plays in its own player - bass, treble and balance can’t reach it':!R.on?'Spotify doesn’t let other apps change its sound - these knobs work on radio and your own files':R.mode==='plain'?(R.useEq?'This station doesn’t let web apps change its sound':'Real EQ is off - turn it on under Radio'):'';if(t){GRA.warned=true;toast(t)}}
 function graKnobs(){document.querySelectorAll('.gkn').forEach(e=>{const v=graVal(e.dataset.gk);e.style.setProperty('--rot',v*13.5+'deg');e.setAttribute('aria-valuenow',v)});
   document.querySelectorAll('[data-gl]').forEach(e=>{e.value=graVal(e.dataset.gl)});document.querySelectorAll('[data-gv]').forEach(e=>{const v=graVal(e.dataset.gv);e.textContent=e.dataset.gv==='bal'?(v?(v<0?'L ':'R ')+Math.abs(v):'middle'):(v>0?'+':'')+v})}
 document.addEventListener('input',e=>{const k=e.target.dataset?.gl;if(k)graSet(k,+e.target.value)});
@@ -4683,7 +4900,7 @@ document.addEventListener('change',e=>{if(e.target.dataset?.gl)graWarn()});
 /* what GRÅ and the two cars share: volume read-out, lit source and station buttons, level */
 function graTick(root,src,p){const vol=p?.device?.volume_percent;
   if(vol!=null&&GRA.vol!=null&&vol!==GRA.vol)graMsg('VOLUME '+vol);if(vol!=null)GRA.vol=vol;
-  if(R.on&&!R.st.file&&GRA.last!==R.st.id){GRA.last=R.st.id;LS.set(R.st.mix?'mxlast':'glast',R.st.id)}
+  if(R.on&&!R.st.file&&GRA.last!==R.st.id){GRA.last=R.st.id;LS.set(R.st.mix?'mxlast':R.st.yt?'ytlast':'glast',R.st.id)}
   const L=R.on?rList():null,ci=L?L.findIndex(f=>f.id===R.st.id):SRC.pls.findIndex(x=>x.uri===p?.context?.uri),key=src+ci;
   if(root._gk!==key){root._gk=key;root.querySelectorAll('[data-act=gsrc]').forEach(b=>b.classList.toggle('on',b.dataset.k===src));root.querySelectorAll('[data-act=gpre]').forEach((b,i)=>b.classList.toggle('on',i===ci))}
 }
@@ -4691,9 +4908,9 @@ function graLv(i,t,on){const v=(AU.an?Math.max(0,Math.min(1,(20*Math.log10(AU.rm
 /* hold a station button: the station that plays moves there (they swap places) */
 function graStore(n){const s=R.st,L=rList(),i=L.findIndex(f=>f.id===s.id||f.url===s.url);if(i===n)return toast(`${s.name} is already on button ${n+1}`);
   if(i>=0){n=Math.min(n,L.length-1);[L[i],L[n]]=[L[n],L[i]]}else if(n<L.length){const o=L[n];L[n]=s;L.push(o)}else{L.push(s);n=L.length-1}
-  s.mix?mxSave():rSaveFavs();toast(`${s.name} is now on button ${n+1}`)}
+  s.mix?mxSave():s.yt?ytSave():rSaveFavs();toast(`${s.name} is now on button ${n+1}`)}
 (function(){let tm=0,held=false,x=0,y=0;const off=()=>clearTimeout(tm);
-  document.addEventListener('pointerdown',e=>{held=false;off();const b=e.target.closest('[data-act=gpre]');if(!b||!/radio|mixcloud/.test(graSrc()))return;x=e.clientX;y=e.clientY;tm=setTimeout(()=>{held=true;try{navigator.vibrate?.(30)}catch{}graStore(+b.dataset.n)},650)});
+  document.addEventListener('pointerdown',e=>{held=false;off();const b=e.target.closest('[data-act=gpre]');if(!b||!/radio|mixcloud|youtube/.test(graSrc()))return;x=e.clientX;y=e.clientY;tm=setTimeout(()=>{held=true;try{navigator.vibrate?.(30)}catch{}graStore(+b.dataset.n)},650)});
   document.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>12)off()});document.addEventListener('pointerup',off);document.addEventListener('pointercancel',off);
   document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-act=gpre]'))e.preventDefault()});
   document.addEventListener('click',e=>{if(held){held=false;if(e.target.closest('[data-act=gpre]')){e.stopPropagation();e.preventDefault()}}},true)})();
@@ -4766,7 +4983,8 @@ function drawGra(root,t,dt){
   if(GRA.pal!==getPal('gra')||!GRA.init){GRA.init=true;GRA.pal=getPal('gra');graKnobs();root.querySelectorAll('[data-act=glamp]').forEach(b=>b.classList.toggle('on',b.dataset.k===GRA.pal))}
   const mx=rMix();if(GRA.mx!==mx){GRA.mx=mx;root.classList.toggle('mixed',mx);tx('#gVl',mx?'Position in show':'Volume');root.querySelector('.gvol').title=mx?'Position in show - turn and let go to jump. Tap: play / pause':'Volume - turn. Tap: play / pause'}
   if(mx){const i=R.mixes.findIndex(f=>f.id===R.st.id),d=R.st.dur;tx('#gQ',(i>=0?'SHOW '+(i+1)+'  ':'')+(d?hms(d):''));root.querySelector('.gvol i').style.setProperty('--rot',(-135+270*(d?mxPos()/d:0)).toFixed(1)+'deg')}
-  tx('#gSrc',src.toUpperCase());if(!mx)tx('#gQ',R.on?rQual(R.st):'STEREO');tx('#gSt',mx?(on?(MX.go?'PLAY':'LOADING'):'PAUSE'):R.on&&!R.st.file?(on?(R.t0?'LIVE':'TUNING'):'STOP'):on?'PLAY':p?'PAUSE':'STOP');
+  const yt=rYt();tx('#gHd',yt?'Video player':'Stereo player');if(yt)tx('#gQ',R.st.list&&YV.cnt?`${YV.idx+1}/${YV.cnt}`:'');
+  tx('#gSrc',src.toUpperCase());if(!mx&&!yt)tx('#gQ',R.on?rQual(R.st):'STEREO');tx('#gSt',mx||yt?(on?((yt?YV:MX).go?'PLAY':'LOADING'):'PAUSE'):R.on&&!R.st.file?(on?(R.t0?'LIVE':'TUNING'):'STOP'):on?'PLAY':p?'PAUSE':'STOP');
   const nm=tr?.name||'Nothing playing',te=$('#gTit');
   if(GRA.nm!==nm||GRA.w!==te.parentNode.clientWidth||now-GRA.mt>5000&&!GRA.scr){GRA.nm=nm;GRA.w=te.parentNode.clientWidth;te.textContent=nm;GRA.scr=te.offsetWidth>GRA.w;GRA.mt=now;GRA.mi=-1}
   if(GRA.scr){const f=nm+'   ·   ',i=Math.max(0,Math.floor((now-GRA.mt-1500)/260))%f.length;if(i!==GRA.mi){GRA.mi=i;te.textContent=(f+f).slice(i,i+f.length)}}
@@ -5209,12 +5427,14 @@ const ACT={
 Object.assign(ACT,{
   tnight:()=>{$('#sk-troll').classList.remove('wake');LS.set('tnight',!LS.get('tnight',false))},
   glamp:b=>setPal('gra',b.dataset.k),
-  gsrc:b=>{const k=b.dataset.k;if(k===graSrc())return k==='mixcloud'?openMix():openList();GRA.warned=false;
+  ytsearch:()=>openYt(),ytpaste:()=>openYt('link'),ytlists:()=>openYtLists(),
+  gsrc:b=>{const k=b.dataset.k;if(k===graSrc())return k==='mixcloud'?openMix():k==='youtube'?openYt():openList();GRA.warned=false;
     if(k==='spotify')loadSource('auto');
     else if(k==='radio')R.favs.length?radioPlay(R.favs.find(f=>f.id===LS.get('glast',''))||R.favs[0]):openRadio();
     else if(k==='mixcloud')R.mixes.length?radioPlay(R.mixes.find(f=>f.id===LS.get('mxlast',''))||R.mixes[0]):openMix();
+    else if(k==='youtube')R.yts.length?radioPlay(R.yts.find(f=>f.id===LS.get('ytlast',''))||R.yts[0]):openYt();
     else R.files.length?radioPlay(R.files[0]):filePick()},
-  gpre:b=>{const n=+b.dataset.n,k=graSrc();if(k==='spotify')return preset(n);const L=rList();L[n]?radioPlay(L[n]):toast(k!=='files'?`Button ${n+1} is empty - hold it while a ${k==='radio'?'station':'show'} plays to store it`:`No file on button ${n+1}`)}
+  gpre:b=>{const n=+b.dataset.n,k=graSrc();if(k==='spotify')return preset(n);const L=rList();L[n]?radioPlay(L[n]):toast(k!=='files'?`Button ${n+1} is empty - hold it while a ${k==='radio'?'station':k==='youtube'?'video':'show'} plays to store it`:`No file on button ${n+1}`)}
 });
 Object.assign(ACT,{
   spacc:()=>{const ks=Object.keys(SPACC),n=ks[(ks.indexOf(LS.get('spacc','green'))+1)%ks.length];LS.set('spacc',n);proExtras('studio');proExtras('djstudio');toast('LED colour: '+SPACC[n][0])},
@@ -5875,7 +6095,7 @@ function renderProgress(){
 function openSheet(title,html,bind){
   const m=$('#modal');
   m.innerHTML=`<div class="sheet"><h3>${esc(title)}</h3>${html}<button class="opt close" style="justify-content:center">Close</button></div>`;
-  m.classList.remove('hidden');
+  m.classList.remove('hidden');ytFit();
   m.onclick=e=>{if(e.target===m||e.target.classList.contains('close'))closeSheet()};
   bind&&bind(m);
 }
@@ -5890,7 +6110,7 @@ async function openDevices(msg){
     '<button class="opt" id="dRef">Refresh<span>↻</span></button>';
   openSheet('Play on…',h,m=>{
     m.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{
-      LS.set('device',b.dataset.id);closeSheet();activateSdk();const wasR=R.on;radioOff();if(wasR&&(SRC.val==='radio'||SRC.val==='files'||SRC.val==='mix'))loadSource('auto');
+      LS.set('device',b.dataset.id);closeSheet();activateSdk();const wasR=R.on;radioOff();if(wasR&&(SRC.val==='radio'||SRC.val==='files'||SRC.val==='mix'||SRC.val==='yt'))loadSource('auto');
       cmd(()=>api('/me/player',{method:'PUT',body:{device_ids:[b.dataset.id],play:!!S.pb?.is_playing}}));
     });
     m.querySelector('#dRef').onclick=()=>openDevices();
@@ -5931,12 +6151,12 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now(
    awake to send the stop: on a phone the screen is kept on, and goes almost black after a while. */
 const SL={at:0,min:0,fade:1,lock:null,want:false,idle:0,busy:false,shown:''};
 const slLeft=()=>Math.max(0,SL.at-Date.now());
-const slAwake=()=>!!SL.at&&IS_MOBILE&&(!R.on||rMix())&&!!S.pb?.is_playing;
+const slAwake=()=>!!SL.at&&IS_MOBILE&&(!R.on||rMix()||rYt())&&!!S.pb?.is_playing;
 function slFade(f){if(f===SL.fade)return;SL.fade=f;if(R.on)radioVol(R.vol)}
 async function slLock(on){
   if(on&&!SL.lock&&!SL.want&&!document.hidden){
     SL.want=true;try{const l=await navigator.wakeLock.request('screen');SL.lock=l;l.addEventListener('release',()=>{if(SL.lock===l)SL.lock=null});if(!slAwake())slLock(false)}
-    catch{if(!SL.warned){SL.warned=true;toast(`Keep the screen on, or the timer can’t stop ${rMix()?'Mixcloud':'Spotify'}`)}}
+    catch{if(!SL.warned){SL.warned=true;toast(`Keep the screen on, or the timer can’t stop ${rMix()?'Mixcloud':rYt()?'YouTube':'Spotify'}`)}}
     SL.want=false}
   else if(!on&&SL.lock){const l=SL.lock;SL.lock=null;l.release().catch(()=>{})}
 }
@@ -5957,7 +6177,7 @@ function slTick(){
   if(!SL.at)return;
   if(!left)return void slStop();
   slFade(R.on?Math.min(1,Math.max(.02,left/2e4)):1);
-  const aw=slAwake();slLock(aw);const dim=aw&&!!SL.lock&&Date.now()-SL.idle>3e4&&$('#modal').classList.contains('hidden'),d=$('#sdim');
+  const aw=slAwake();slLock(aw);const dim=aw&&!rYt()&&!!SL.lock&&Date.now()-SL.idle>3e4&&$('#modal').classList.contains('hidden'),d=$('#sdim');
   if(d.classList.contains('on')!==dim)d.classList.toggle('on',dim);
   if(dim){const h=`Music stops in ${n} min<br>Tap to wake the screen`;if(d._h!==h)d.firstChild.innerHTML=d._h=h}
 }
@@ -5966,7 +6186,7 @@ function openSleep(){
     `<div class="grid2" style="margin-bottom:8px">${[20,30,45,60].map(m=>`<button class="opt${SL.at&&SL.min===m?' on':''}" data-sl="${m}" style="justify-content:center;min-height:52px;font-weight:600">${m} minutes</button>`).join('')}</div>`+
     (SL.at?'<button class="opt" id="slOff" style="justify-content:center">Turn off the timer</button>':'')+
     `<p class="note"><b>Radio and your own files:</b> you can lock the screen. The sound fades out at the end.</p>`+
-    (IS_MOBILE?'<p class="note"><b>Spotify and Mixcloud:</b> leave RetroSpin open and don’t lock the screen, or it can’t stop the music. The screen stays on and goes almost black after 30 seconds.</p>':'<p class="note"><b>Spotify and Mixcloud:</b> leave RetroSpin open in the browser.</p>'),
+    (IS_MOBILE?'<p class="note"><b>Spotify, Mixcloud and YouTube:</b> leave RetroSpin open and don’t lock the screen, or it can’t stop the music. The screen stays on and goes almost black after 30 seconds (not with YouTube, where the video must stay visible).</p>':'<p class="note"><b>Spotify, Mixcloud and YouTube:</b> leave RetroSpin open in the browser.</p>'),
     m=>{m.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>{const n=+b.dataset.sl;slSet(n);closeSheet();toast(`Music stops in ${n} minutes`)});
       const o=m.querySelector('#slOff');if(o)o.onclick=()=>{slSet(0);closeSheet();toast('Sleep timer off')}})}
 (function(){
@@ -6071,7 +6291,7 @@ function openSettings(){
 }
 function setSkin(s){
   if(!SKINS[s])s='deck';
-  if(s!=='gra'){if(rMix()){radioOff();soon();toast('Mixcloud is only in GRÅ so far')}if(SRC.val==='mix')loadSource(R.on?graSrc():'auto')}
+  if(s!=='gra'){if(rMix()||rYt()){toast((rYt()?'YouTube':'Mixcloud')+' is only in GRÅ so far');radioOff();soon()}if(SRC.val==='mix'||SRC.val==='yt')loadSource(R.on?graSrc():'auto')}
   S.skin=s;LS.set('skin3',s);document.body.dataset.skin=s;
   applyPal(s);
   if(s.startsWith('dj')||s==='termdj'){lastQUri=undefined;maybeQueue()}
